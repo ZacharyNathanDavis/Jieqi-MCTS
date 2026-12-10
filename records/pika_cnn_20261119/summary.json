@@ -1,0 +1,40 @@
+{
+  "complete": true,
+  "games": 300,
+  "wins": 192,
+  "losses": 104,
+  "draws": 4,
+  "score_points": 194.0,
+  "score_rate": 0.6466666666666666,
+  "elo_estimate": 104.99834586618229,
+  "search_decisions": 13933,
+  "search_time_ms_mean": 1056.9995881002017,
+  "search_time_ms_median": 1050.2763000004052,
+  "pika_decisions": 13890,
+  "pika_time_ms_mean": 922.3545619942357,
+  "pika_time_ms_median": 1000.1335500001005,
+  "average_plies": 92.74333333333334,
+  "by_our_color": {
+    "red": {
+      "games": 150,
+      "score_points": 105.5
+    },
+    "black": {
+      "games": 150,
+      "score_points": 88.5
+    }
+  },
+  "limitations": [
+    "Pika receives a fresh observer-view FEN snapshot each turn; full repetition history and RNG state are not shared.",
+    "Scoring uses this package's tiantian_jieqi rulespec; complete official long-check/long-chase conformance is not certified.",
+    "Only terminal games independently replayed by the CPU referee are scored; failures and unfinished games are not draws."
+  ],
+  "utc": "2026-11-19T03:07:55.553417+00:00",
+  "target_games": 300,
+  "failures": [],
+  "files_unchanged": true,
+  "all_replayed": true,
+  "search_movetime_ms": 1000,
+  "pika_movetime_ms": 1000,
+  "workers": 2
+}

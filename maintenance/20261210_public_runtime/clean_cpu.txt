@@ -1,0 +1,59 @@
+{
+  "python": "3.11.16",
+  "platform": "win32",
+  "errors": [],
+  "onnxruntime": "1.20.1",
+  "providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "torch": "not installed; native play works without PyTorch",
+  "selected_device": "cpu",
+  "engine": "<repository>\\.runtime\\native\\a58602b81f59-2f92a249542d\\jieqi_engine.exe"
+}
+
+{"stage": "engine_ready", "device": "cpu", "provider_evidence": ["[jieqi_uci] cuda_ep=0 tensorrt_ep=0 trt_fixed_batch=0 io_binding=0 worlds=1 sims=10000000 ismcts=1 graph_chance=1 graph_depth=16 graph_recursive_q=1 mask_true=0 balanced=0"], "startup_tail": ["id name Jieqi Belief-MCTS v0.1", "id author jieqi-ai", "info string configuration via CLI; query jqconfig", "uciok", "uciok", "readyok"]}
+{
+  "status": "PASS",
+  "device": "cpu",
+  "model": "SP1",
+  "checks": [
+    "new game",
+    "human move",
+    "network reply",
+    "undo",
+    "continuous analysis update/stop",
+    "custom setup",
+    "invalid setup preserves game",
+    "public state hides seed/truth"
+  ],
+  "seconds": 3.11,
+  "training_updates": 0,
+  "new_arena_games": 0
+}
+
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "command": [
+        "tools/doctor.py",
+        "--device",
+        "cpu"
+      ],
+      "exit_code": 0,
+      "seconds": 0.422
+    },
+    {
+      "command": [
+        "tools/smoke_test.py",
+        "--device",
+        "cpu"
+      ],
+      "exit_code": 0,
+      "seconds": 3.25
+    }
+  ],
+  "new_arena_games": 0,
+  "training_updates": 0
+}

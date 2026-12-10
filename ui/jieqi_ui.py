@@ -1,4 +1,4 @@
-"""Local human play and observer-correct analysis using our epoch04 network.
+"""Local human play and observer-correct analysis using the published SP1 network.
 
 One live engine, one serial job. Browser payloads never contain deal seeds,
 true hidden boards, true pools, or another player's private capture identities.
@@ -10,11 +10,11 @@ from flask import Flask,jsonify,render_template,request
 
 ROOT=Path(__file__).resolve().parents[1]
 UI=ROOT/'ui'
-PRODUCTION=ROOT/'search/production_v2_20261114'
-ENGINE=ROOT/'maintenance/20261208_board_editor/build/jieqi_root_policy.exe'
-RULES=PRODUCTION/'rulespec.yaml'
-RUNTIME_RECORD=ROOT/'maintenance/20261207_chance_fast_plan/FAST_RUNTIME.json'
-MODEL_NAME='第 4 轮 · 我们的网络'
+import sys
+sys.path.insert(0,str(ROOT))
+from runtime.engine import EngineProcess, identity, runtime_dir
+DATA=runtime_dir()
+MODEL_NAME='NBT3 ABJ6 → SP1 · 对砍 jqe 网络'
 app=Flask(__name__,static_folder='static',template_folder='templates')
 GLYPHS=dict(R='车',N='马',C='炮',B='相',A='仕',K='帅',P='兵',r='車',n='馬',c='砲',b='象',a='士',k='将',p='卒',X='暗',x='暗')
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -27,61 +27,6 @@ def memory_exhausted():
     if os.name!='nt':return False
     status=MemoryStatus();status.length=ctypes.sizeof(status)
     return bool(ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)) and status.available<1024**3)
-
-class EngineProcess:
-    def __init__(self):
-        self.process=None;self.lines=queue.Queue();self.tail=[];self.startup=[]
-        self.stop_file=Path('D:/JieqiUIRuntime')/f'analysis_{os.getpid()}.stop'
-        self.stop_file.parent.mkdir(exist_ok=True)
-    def start(self):
-        runtime=json.loads(RUNTIME_RECORD.read_text(encoding='utf-8'))
-        production=json.loads((ROOT/'PRODUCTION.json').read_text(encoding='utf-8'))
-        stream=json.loads((ROOT/'maintenance/20261208_board_editor/identity.json').read_text(encoding='utf-8'))
-        for path,digest in [(ENGINE,stream['exe_sha256']),(PRODUCTION/'jieqi_root_policy.exe',production['search_sha256']),(RULES,production['rulespec_sha256']),
-            (runtime['model'],runtime['model_sha256']),(runtime['engine']['engine'],runtime['engine']['engine_sha256'])]:
-            if sha(path)!=digest:raise RuntimeError('网络或引擎文件校验失败，请检查本地文件')
-        env=os.environ.copy()
-        for k in list(env):
-            if k.startswith('JIEQI_'):env.pop(k)
-        for k in runtime.get('remove_environment',[]):env.pop(k,None)
-        env.update(runtime['environment'])
-        env['JIEQI_UI_STOP_FILE']=str(self.stop_file)
-        env['JIEQI_UI_CONTINUOUS']='0'
-        env['PATH']=os.pathsep.join([str(PRODUCTION),r'D:\JieqiTensorRT_ort1202\runtime\tensorrt_libs',r'D:\cuda_dll',
-            r'C:\Users\64907\anaconda3\envs\jieqi\Lib\site-packages\torch\lib',env.get('PATH','')])
-        args=[str(ENGINE),'--model',runtime['model'],'--rulespec',str(RULES),'--network-v2','--graph-chance',
-            '--worlds','1','--sims','10000','--movetime','1000','--graph-depth','16','--batch-rounds','32',
-            '--graph-recursive-q','--no-graph-transposition-stop','--tensorrt-fixed-batch','32','--ort-io-binding',
-            '--warmup-joint-batches','--graph-release-policy-logits','--graph-fast-q-cache','--graph-observer-policy',
-            '--graph-arena','--graph-history-text-cache','--graph-reuse-leaf-material','--graph-feedback-pipeline']
-        self.process=subprocess.Popen(args,cwd=ROOT,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',bufsize=1,
-            creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-        threading.Thread(target=self._read,daemon=True).start()
-        self.startup=self.command('uci','uciok',120)+self.command('isready','readyok',120)
-        if not any('tensorrt_ep=1' in x for x in self.startup):raise RuntimeError('GPU 推理未成功启用')
-        self.command('jqcapabilities','capabilities')
-    def _read(self):
-        for raw in self.process.stdout:
-            line=raw.rstrip('\r\n');self.tail.append(line);del self.tail[:-100];self.lines.put(line)
-        self.lines.put(None)
-    def command(self,command,prefix,timeout=30,on_line=None):
-        if not self.process or self.process.poll() is not None:raise RuntimeError('引擎未就绪，请重新开局')
-        self.process.stdin.write(command+'\n');self.process.stdin.flush();deadline=time.monotonic()+timeout if timeout is not None else float('inf');lines=[]
-        while time.monotonic()<deadline:
-            try:line=self.lines.get(timeout=min(.2,max(.001,deadline-time.monotonic())))
-            except queue.Empty:continue
-            if line is None:raise RuntimeError('引擎意外退出，请重新开局')
-            if not line.startswith('uianalysis '):lines.append(line)
-            if on_line:on_line(line)
-            if line.startswith(prefix):return lines
-        self.close();raise TimeoutError('引擎响应超时，请重新开局')
-    def close(self):
-        process=self.process
-        if process and process.poll() is None:
-            try:process.stdin.write('quit\n');process.stdin.flush();process.wait(timeout=4)
-            except Exception:process.kill();process.wait(timeout=4)
-        self.process=None
 
 class GameSession:
     def __init__(self):
@@ -98,7 +43,7 @@ class GameSession:
                 moves=list(self.moves),records=copy.deepcopy(self.records),cursor=self.cursor,result=self.result,
                 busy=self.busy,job=self.job,error=self.error,engine_ready=ready,analysis=copy.deepcopy(self.analysis),analysis_running=self.analysis_running,
                 last_engine=copy.deepcopy(self.last_engine),movetime_ms=self.movetime_ms,revision=self.revision,
-                network=MODEL_NAME,network_short='Epoch 04',game_id=self.game_id,setup=copy.deepcopy(self.setup),base_side=self.base_side,
+                backend=self.engine.device if ready else None,network=MODEL_NAME,network_short='ABJ6 → SP1',game_id=self.game_id,setup=copy.deepcopy(self.setup),base_side=self.base_side,
                 rules='暗子首步按原位走法，揭开后按真身走；5 次重复裁决，80 半回合无吃子判和')
     def state(self):
         with self.state_lock:return copy.deepcopy(self.snapshot)
@@ -114,7 +59,7 @@ class GameSession:
                 try:getattr(self,'_'+action)(body)
                 except Exception as exc:
                     self.error=str(exc)
-                    (UI/'last_error.log').write_text(repr(exc)+'\n'+'\n'.join(self.engine.tail[-30:] if self.engine else []),encoding='utf-8')
+                    (DATA/'last_error.log').write_text(repr(exc)+'\n'+'\n'.join(self.engine.tail[-30:] if self.engine else []),encoding='utf-8')
                 finally:self.busy=False;self.job='';self.analysis_running=False;self._publish()
             threading.Thread(target=work,daemon=True).start()
             return self.state()
@@ -131,12 +76,12 @@ class GameSession:
         if self.result:self.legal=[]
     def _save(self):
         if self.seed is None:return
-        folder=UI/'local_games';folder.mkdir(exist_ok=True);path=folder/(self.game_id+'.json')
+        folder=DATA/'local_games';folder.mkdir(exist_ok=True);path=folder/(self.game_id+'.json')
         data=dict(seed=self.seed,human=self.human,mode=self.mode,moves=self.moves,cursor=self.cursor,records=self.records,game_id=self.game_id,setup=self.setup,base_side=self.base_side,
-            network=MODEL_NAME,model_sha256=json.loads(RUNTIME_RECORD.read_text(encoding='utf-8'))['model_sha256'])
+            network=MODEL_NAME,model_sha256=identity()['network_sha256'])
         text=json.dumps(data,ensure_ascii=False,indent=2)
         temp=path.with_suffix('.tmp');temp.write_text(text,encoding='utf-8');os.replace(temp,path)
-        temp=UI/'resume.tmp';temp.write_text(text,encoding='utf-8');os.replace(temp,UI/'resume.json')
+        temp=DATA/'resume.tmp';temp.write_text(text,encoding='utf-8');os.replace(temp,UI/'resume.json')
     def _new(self,body):
         human=body.get('human','red');mode=body.get('mode','play')
         if human not in ('red','black') or mode not in ('play','analysis'):raise ValueError('请选择有效的执棋方与模式')
@@ -282,7 +227,7 @@ class GameSession:
         if mode=='play' and self.side!=self.human and not self.result:self._computer_move();self._save()
 
     def _restore(self,body):
-        saved=json.loads((UI/'resume.json').read_text(encoding='utf-8'))
+        saved=json.loads((DATA/'resume.json').read_text(encoding='utf-8'))
         self.engine=EngineProcess()
         try:self.engine.start()
         except Exception:self.engine.close();self.engine=None;raise
@@ -309,5 +254,5 @@ def operation(action):
 for path,action in [('new-game','new'),('move','move'),('analyze','analyze'),('undo','undo'),('seek','seek'),('mode','mode'),('setup','setup')]:
     app.add_url_rule('/api/'+path,'api_'+action,lambda name=action:operation(name),methods=['POST'])
 if __name__=='__main__':
-    if (UI/'resume.json').exists():SESSION.submit('restore',{})
+    if (DATA/'resume.json').exists():SESSION.submit('restore',{})
     app.run(host='127.0.0.1',port=int(os.environ.get('JIEQI_UI_PORT','8765')),debug=False,threaded=True)

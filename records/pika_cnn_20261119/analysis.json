@@ -1,0 +1,104 @@
+{
+  "utc": "2026-11-19T03:07:57.533204+00:00",
+  "complete": true,
+  "status": {
+    "state": "COMPLETE",
+    "completed": 300,
+    "target": 300,
+    "wins": 192,
+    "losses": 104,
+    "draws": 4,
+    "failures": 0
+  },
+  "records_audited": 300,
+  "all_record_contracts_passed": true,
+  "wins": 192,
+  "losses": 104,
+  "draws": 4,
+  "score_rate": 0.6466666666666666,
+  "completed_pairs": 150,
+  "paired_score_rate": 0.6466666666666666,
+  "paired_bootstrap_95_percent_score_interval": [
+    0.595,
+    0.6983333333333334
+  ],
+  "paired_bootstrap_method": "resample complete two-game deal pairs 20000 times; seed 20261118",
+  "search_time_ms": {
+    "n": 13933,
+    "mean": 1056.9995881002017,
+    "median": 1050.2763000004052,
+    "min": 1000.9946999998647,
+    "max": 1204.2333999997936
+  },
+  "pika_time_ms": {
+    "n": 13890,
+    "mean": 922.3545619942357,
+    "median": 1000.1335500001005,
+    "min": 1.102900000205409,
+    "max": 1007.8123000000687
+  },
+  "simulations": {
+    "n": 13933,
+    "mean": 7838.245819277973,
+    "median": 7040,
+    "min": 2869,
+    "max": 72572
+  },
+  "nn_evals": {
+    "n": 13933,
+    "mean": 2809.5924065169024,
+    "median": 2762,
+    "min": 1,
+    "max": 7343
+  },
+  "phases": {
+    "opening": {
+      "simulations": {
+        "n": 4103,
+        "mean": 6961.753351206435,
+        "median": 6528,
+        "min": 3360,
+        "max": 25056
+      },
+      "time_ms": {
+        "n": 4103,
+        "mean": 1077.6369962466633,
+        "median": 1079.1737999998077,
+        "min": 1003.4683000001223,
+        "max": 1204.2333999997936
+      }
+    },
+    "middlegame": {
+      "simulations": {
+        "n": 6972,
+        "mean": 7566.302782558807,
+        "median": 7136.0,
+        "min": 3226,
+        "max": 33808
+      },
+      "time_ms": {
+        "n": 6972,
+        "mean": 1053.252564357432,
+        "median": 1048.5521499999777,
+        "min": 1002.6796000001923,
+        "max": 1160.5562000004284
+      }
+    },
+    "endgame": {
+      "simulations": {
+        "n": 2858,
+        "mean": 9759.951714485655,
+        "median": 7808.0,
+        "min": 2869,
+        "max": 72572
+      },
+      "time_ms": {
+        "n": 2858,
+        "mean": 1036.5128714835669,
+        "median": 1028.1470500012801,
+        "min": 1000.9946999998647,
+        "max": 1166.3832000000411
+      }
+    }
+  }
+}

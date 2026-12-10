@@ -1,13 +1,17 @@
-# 外部材料与身份
+# 材料与身份
 
-本仓库只提交指定SP1 PT/ONNX，不提交其他模型、训练数据、DLL/SO/EXE、TensorRT计划、编译OBJ、原始大轨迹或个人棋局。
-缺少大文件的原始证据链接不代表文件在作者本机被删除；全部本地原件保持。
+公开内容：选定SP1的PT/ONNX、便携原生引擎完整源码、Windows可执行文件与构建SHA、网页/启动工具、717局已结束的研究棋谱和选入原报告。
 
-- BASELINE.json：冻结基线指针；基线目录只收录身份与SHA清单，没有完整snapshot二进制。
-- PUBLISHED_NETWORK.json：真正发布的SP1身份；模型文件在models/sp1/。
-- PRODUCTION.json：独立生产身份，不等于当前研究网络。
-- maintenance/20261207_chance_fast_plan/FAST_RUNTIME.json：后续第4轮的历史记录，不是本次发布网络；其权重不包含。
-- maintenance/20261208_board_editor/identity.json：派生网页引擎源码身份。
+- PUBLISHED_NETWORK.json：SP1权重和历史比赛身份；models/sp1为原始模型字节。
+- bin/windows-x64/build.json：便携引擎SHA及逐源文件SHA，区别于历史比赛exe。
+- native/source_provenance.json：源码原件路径、原SHA和便携修改。
+- records/identity.json：三个已结束事件及逐局原SHA，不含对手程序。
+- BASELINE.json：冻结CNN身份；基线目录仅有元数据及清单，没有完整二进制快照。
+- PRODUCTION.json、旧FAST_RUNTIME.json和历史identity.json：原报告版本证据，不是新公开运行入口。
+- PUBLIC_REPOSITORY_MANIFEST.json：实际发布文件的Git规范化字节SHA，不包含清单自身及原手机传输文件。
 
-需要复现实验时，请在Issue中指明目标版本、材料和预期复现，不要用随机权重替代训练结果后宣称复现棋力。
-原训练库与全部实验数据不随这个研究仓库公开；本轮也没有自动上传外部D盘材料。
+不公开训练数据、其他模型、设备TensorRT计划、ORT/CUDA/TRT运行库、编译OBJ、全部大轨迹或用户个人棋局。.runtime和.venv*均忽略。运行库从官方依赖安装，设备缓存现场构建。
+
+新原生exe链接GPL规则依赖，对应完整源码、构建方式与原许可已提供，见THIRD_PARTY_NOTICES.md。其他文件保留各自声明，不设新的统一许可。
+
+缺少大文件的历史证据链接不代表本地原件被删除。提出复现时请注明版本和所需材料，勿将随机模型或本次工程smoke称为原棋力复现。

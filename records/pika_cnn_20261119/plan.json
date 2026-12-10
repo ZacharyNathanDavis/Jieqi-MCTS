@@ -1,0 +1,46 @@
+{
+  "protocol": "graph_chance_vs_mistboard_pikajieqi_actual_movetime_legal_roots_v2",
+  "target_games": 300,
+  "deals": 150,
+  "workers": 2,
+  "seed_base": 419180000,
+  "paired_colors": true,
+  "search_movetime_ms": 1000,
+  "pika_movetime_ms": 1000,
+  "simulation_ceiling": 10000000,
+  "fixed_simulations": null,
+  "network": "epoch03 historical 61 percent score",
+  "hashes": {
+    "search_exe": "4f8050039a1971542c34fee7098cbf5a656dd67db252a5ef8eb28bbfb91f1bca",
+    "model": "f48941a940e460ce03c8660f73344a635900540add081f9aaae3ecd67fe1bc4a",
+    "rulespec": "532b3fc2524b6d08c5513ef2d87aaf477464b4b6a3674c45dd71b3dca7ecfab5",
+    "pika_exe": "28cca63405a7ea069359c19dd1a9885851ccf2e0b6543a12ea8ca61a27586452"
+  },
+  "paths": {
+    "search_exe": "C:\\Users\\64907\\Desktop\\新建文件夹 (14)\\揭棋_第二组网络与搜索_20261019\\search\\production_v2_20261114\\jieqi_root_policy.exe",
+    "model": "C:\\Users\\64907\\Desktop\\新建文件夹 (14)\\揭棋_第二组网络与搜索_20261019\\search\\production_v2_20261114\\cnn128x6_lambda07_policy.onnx",
+    "rulespec": "C:\\Users\\64907\\Desktop\\新建文件夹 (14)\\揭棋_第二组网络与搜索_20261019\\search\\production_v2_20261114\\rulespec.yaml",
+    "pika_exe": "C:\\Users\\64907\\Desktop\\新建文件夹 (14)\\揭棋_第二组网络与搜索_20261019\\search\\pikafish-jieqi-bcc83f88\\src\\PikaJieQi.exe"
+  },
+  "pika_source_commit": "bcc83f88ee18760e60903d1a3aaa61ef6f70f2c9",
+  "pika_source_repository": "https://github.com/brianhliou/pikafish-jieqi-wasm",
+  "pika_source_branch": "jieqi_old-mistboard",
+  "pika_threads": 1,
+  "pika_hash_mb": 16,
+  "pika_ponder": false,
+  "worlds": 1,
+  "graph_depth": 16,
+  "batch_rounds": 32,
+  "pika_root_searchmoves": "all current local-rule legal moves on every opponent turn",
+  "graph_prepare_threads": 8,
+  "inference": "TensorRT FP16 + CUDA Graph + fixed batch32",
+  "simultaneous_searches": 2,
+  "live_cpu_referee": true,
+  "terminal_replay_required": true,
+  "limitations": [
+    "Pika receives observer-view FEN snapshots, without synchronized complete repetition history.",
+    "Scoring uses local tiantian_jieqi rules; official long-check/long-chase equivalence is not certified.",
+    "Deadline checks occur between batches; final batch and cleanup can exceed nominal one second.",
+    "Parallel games share CPU/GPU resources; fixed-time simulation counts are recorded per decision."
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "python": "3.11.16",
+  "platform": "win32",
+  "errors": [],
+  "onnxruntime": "1.20.2",
+  "providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "torch": "2.6.0+cu124",
+  "cuda_available": true,
+  "torch_cuda": "12.4",
+  "selected_device": "cpu",
+  "engine": "<repository>\\.runtime\\native\\a58602b81f59-3451a4d43561\\jieqi_engine.exe"
+}
+
+{
+  "device": "cpu",
+  "device_requested": "cpu",
+  "gpu": null,
+  "backend": "PyTorch FP32 inspection",
+  "random_weights": false,
+  "published_network": "NBT3_ABJ_epoch06_SP_epoch01_vs_jqe_20261130",
+  "optimizer_updates": 0,
+  "parameters": 2542545,
+  "value_shape": [
+    1
+  ],
+  "policy_shape": [
+    1,
+    2550
+  ]
+}
+
+{
+  "status": "PASS",
+  "provider": "CPUExecutionProvider",
+  "changed_inputs": [
+    {
+      "batch": 1,
+      "value_max_abs": 8.940696716308594e-08,
+      "logits_max_abs": 2.288818359375e-05
+    },
+    {
+      "batch": 3,
+      "value_max_abs": 5.960464477539062e-07,
+      "logits_max_abs": 3.24249267578125e-05
+    }
+  ],
+  "weights_changed": false
+}
+
+
+{"stage": "engine_ready", "device": "cpu", "provider_evidence": ["[jieqi_uci] cuda_ep=0 tensorrt_ep=0 trt_fixed_batch=0 io_binding=0 worlds=1 sims=10000000 ismcts=1 graph_chance=1 graph_depth=16 graph_recursive_q=1 mask_true=0 balanced=0"], "startup_tail": ["id name Jieqi Belief-MCTS v0.1", "id author jieqi-ai", "info string configuration via CLI; query jqconfig", "uciok", "uciok", "readyok"]}
+{
+  "status": "PASS",
+  "device": "cpu",
+  "model": "SP1",
+  "checks": [
+    "new game",
+    "human move",
+    "network reply",
+    "undo",
+    "continuous analysis update/stop",
+    "custom setup",
+    "invalid setup preserves game",
+    "public state hides seed/truth"
+  ],
+  "seconds": 5.06,
+  "training_updates": 0,
+  "new_arena_games": 0
+}
+
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "command": [
+        "tools/doctor.py",
+        "--device",
+        "cpu"
+      ],
+      "exit_code": 0,
+      "seconds": 2.86
+    },
+    {
+      "command": [
+        "tools/inspect_model.py",
+        "--device",
+        "cpu"
+      ],
+      "exit_code": 0,
+      "seconds": 2.781
+    },
+    {
+      "command": [
+        "tools/check_onnx.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.062
+    },
+    {
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "search/tests",
+        "-p",
+        "test_nbt3_network.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.625
+    },
+    {
+      "command": [
+        "tools/smoke_test.py",
+        "--device",
+        "cpu"
+      ],
+      "exit_code": 0,
+      "seconds": 5.5
+    }
+  ],
+  "new_arena_games": 0,
+  "training_updates": 0
+}
+
+......
+----------------------------------------------------------------------
+Ran 6 tests in 1.118s
+
+OK

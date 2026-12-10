@@ -1,0 +1,179 @@
+# Mistboard 揭棋规则，页面最近更新于 2026-11-12。
+# https://mistboard.com/zh-hans/rules/jieqi#section-5
+meta:
+  game: "jieqi"
+  game_name_cn: "揭棋"
+  version: "1.1"
+  spec_revision: "mistboard-20261112-repetition5-20261127"
+  frozen: true
+  frozen_date: "2026-11-12"
+  rule_family: "mistboard_jieqi"
+
+board:
+  rows: 10
+  cols: 9
+  river_row: 4
+  red_palace:
+    rows: [7, 8, 9]
+    cols: [3, 4, 5]
+  black_palace:
+    rows: [0, 1, 2]
+    cols: [3, 4, 5]
+
+pieces:
+  type_order: ["R", "N", "C", "B", "A", "K", "P"]
+  types:
+    - {id: "R", name_cn: "车", value: 9}
+    - {id: "N", name_cn: "马", value: 4}
+    - {id: "C", name_cn: "炮", value: 4.5}
+    - {id: "B", name_cn: "相", value: 2}
+    - {id: "A", name_cn: "士", value: 2}
+    - {id: "K", name_cn: "将", value: 100}
+    - {id: "P", name_cn: "兵", value: 1}
+
+initial_setup:
+  king_revealed_at_start: true
+  dark_count_per_side: 15
+  identity_assignment: "random_shuffle_within_side"
+  shuffle:
+    algorithm: "fisher_yates"
+    rng: "mt19937_64"
+    seed_source: "game_seed"
+
+  standard_layout:
+    red:
+      - {row: 9, col: 0, fake: "R"}
+      - {row: 9, col: 1, fake: "N"}
+      - {row: 9, col: 2, fake: "B"}
+      - {row: 9, col: 3, fake: "A"}
+      - {row: 9, col: 4, fake: "K"}
+      - {row: 9, col: 5, fake: "A"}
+      - {row: 9, col: 6, fake: "B"}
+      - {row: 9, col: 7, fake: "N"}
+      - {row: 9, col: 8, fake: "R"}
+      - {row: 7, col: 1, fake: "C"}
+      - {row: 7, col: 7, fake: "C"}
+      - {row: 6, col: 0, fake: "P"}
+      - {row: 6, col: 2, fake: "P"}
+      - {row: 6, col: 4, fake: "P"}
+      - {row: 6, col: 6, fake: "P"}
+      - {row: 6, col: 8, fake: "P"}
+    black:
+      - {row: 0, col: 0, fake: "R"}
+      - {row: 0, col: 1, fake: "N"}
+      - {row: 0, col: 2, fake: "B"}
+      - {row: 0, col: 3, fake: "A"}
+      - {row: 0, col: 4, fake: "K"}
+      - {row: 0, col: 5, fake: "A"}
+      - {row: 0, col: 6, fake: "B"}
+      - {row: 0, col: 7, fake: "N"}
+      - {row: 0, col: 8, fake: "R"}
+      - {row: 2, col: 1, fake: "C"}
+      - {row: 2, col: 7, fake: "C"}
+      - {row: 3, col: 0, fake: "P"}
+      - {row: 3, col: 2, fake: "P"}
+      - {row: 3, col: 4, fake: "P"}
+      - {row: 3, col: 6, fake: "P"}
+      - {row: 3, col: 8, fake: "P"}
+
+  full_pool: {R: 2, N: 2, C: 2, B: 2, A: 2, K: 1, P: 5}
+  dark_pool: {R: 2, N: 2, C: 2, B: 2, A: 2, K: 0, P: 5}
+
+dark_piece_rules:
+  dark_can_move: true
+  dark_first_move_uses: "positional_fake_type"
+  reveal_trigger: "after_first_move"
+  in_place_uncover_action: false
+  uncover_consumes_turn: false
+  dark_gives_check: true
+  dark_blocks_sliders: true
+  dark_can_be_cannon_screen: true
+  dark_can_be_captured: true
+  can_move_opponent_dark: false
+
+revealed_piece_rules:
+  revealed_advisor:
+    step: "diagonal_1"
+    restricted_to_palace: false
+  revealed_bishop:
+    step: "diagonal_2"
+    eye_blocking: true
+    restricted_to_own_half: false
+    can_cross_river: true
+  fake_advisor_restricted_to_palace: true
+  fake_bishop_restricted_to_own_half: true
+
+capture_visibility:
+  policy: "capturer_only"
+  allowed: ["capturer_only"]
+  revealed_capture_is_public: true
+  mover_reveal_is_public: true
+
+movement:
+  standard_xiangqi: true
+  rook: {type: "orthogonal_slide", can_jump: false}
+  knight: {type: "l_shape", blocked_by_leg: true}
+  cannon:
+    type: "orthogonal_slide"
+    quiet_no_jump: true
+    capture_requires_exactly_one_screen: true
+  bishop: {type: "diagonal_2", blocked_by_eye: true}
+  advisor: {type: "diagonal_1"}
+  king: {type: "orthogonal_1", restricted_to_palace: true}
+  pawn:
+    forward_only_before_river: true
+    forward_or_sideways_after_river: true
+    never_backward: true
+
+check_rules:
+  check_only_from_revealed: false
+  dark_pieces_cannot_check: false
+  must_respond_to_check: true
+  checkmate_ends_game: true
+  stalemate_ends_game: true
+  stalemate_result: "loss_for_side_to_move"
+  flying_general:
+    enabled: true
+    both_kings_always_revealed: true
+    any_piece_blocks_including_dark: true
+    violation_result: "illegal_move"
+
+terminal_order:
+  - {rank: 1, test: "king_captured", result: "win_for_capturer"}
+  - {rank: 2, test: "checkmate", result: "win_for_checkmating_player"}
+  - {rank: 3, test: "stalemate", result: "loss_for_side_to_move"}
+  - {rank: 4, test: "repetition", result: "adjudicate_cycle"}
+  - {rank: 5, test: "natural_limit", result: "draw"}
+
+repetition:
+  threshold: 5
+  result: "adjudicate_cycle"
+  hash_includes:
+    - "revealed_piece_positions"
+    - "revealed_piece_identities"
+    - "dark_piece_positions_as_unknown_blobs"
+    - "side_to_move"
+  hash_excludes:
+    - "dark_true_identities"
+
+natural_limit:
+  threshold_plies: 80
+  reset_on: ["capture"]
+
+# 循环中单方每步将军时，该方负。若双方均无将军且仅一方每步追捉同一目标，该方负。
+perpetual:
+  single_continuous_checker: "checker_loses"
+  no_checks_single_continuous_chaser: "same_victim_chaser_loses"
+  other_cycles: "draw"
+
+rng:
+  default_game_seed: "0x12345678"
+  require_deterministic_seed: true
+
+anti_cheat:
+  truth_only_in_true_state: true
+  observation_no_truth_reference: true
+  belief_no_hidden_identity_access: true
+  sampler_no_truth_access: true
+  no_global_hidden_identity: true
+  production_debug_interface_separation: true

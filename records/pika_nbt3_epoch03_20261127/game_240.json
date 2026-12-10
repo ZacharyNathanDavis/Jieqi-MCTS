@@ -1,0 +1,5883 @@
+{
+  "deal": 120,
+  "game_id": 240,
+  "seed": 420130280,
+  "search_seed": 420130280,
+  "our_color": "red",
+  "winner": "OUR",
+  "score": 1.0,
+  "terminal_result": 1,
+  "plies": 119,
+  "moves": [
+    "a3a4",
+    "c6c5",
+    "i3i4",
+    "e6e5",
+    "e3e4",
+    "g9e7",
+    "e4e5",
+    "a6a5",
+    "e5c5",
+    "a5c3",
+    "b2b9",
+    "b7c7",
+    "g3g4",
+    "c3e5",
+    "h0g2",
+    "h9f8",
+    "h2h6",
+    "a9b9",
+    "c5d5",
+    "e5c3",
+    "a4c6",
+    "f8f6",
+    "d0e1",
+    "f9e8",
+    "c6e8",
+    "d9e8",
+    "e0d0",
+    "f6f9",
+    "e1e3",
+    "e7e6",
+    "d5d8",
+    "c7e5",
+    "b0c2",
+    "i9i7",
+    "c2c3",
+    "e8g7",
+    "g4e6",
+    "g6g5",
+    "e6g4",
+    "e5c3",
+    "g4e6",
+    "g5e5",
+    "e3e0",
+    "f9g9",
+    "g0e2",
+    "e5g5",
+    "e2f3",
+    "e9f9",
+    "e0e2",
+    "g9h9",
+    "d8h8",
+    "g5d5",
+    "d0e0",
+    "c9e7",
+    "h8h7",
+    "h9h6",
+    "h7g7",
+    "f9f8",
+    "g7e7",
+    "d5d2",
+    "f0e1",
+    "h6h5",
+    "e7e8",
+    "f8f9",
+    "e8e9",
+    "f9f8",
+    "e9e8",
+    "f8f9",
+    "e8e9",
+    "f9f8",
+    "e9e8",
+    "f8f9",
+    "e8e9",
+    "f9f8",
+    "e9e8",
+    "f8f9",
+    "e8c8",
+    "h5e5",
+    "c8c3",
+    "f9e9",
+    "e6g4",
+    "e9d9",
+    "c0a2",
+    "e5e8",
+    "c3e3",
+    "e8a8",
+    "e1c2",
+    "d2c2",
+    "e3d3",
+    "d9e9",
+    "a0d0",
+    "a8h8",
+    "d3e3",
+    "e9f9",
+    "i4i5",
+    "i6i5",
+    "i0i5",
+    "h8b8",
+    "e0e1",
+    "b8f8",
+    "i5h5",
+    "f8f7",
+    "h5g5",
+    "f7f8",
+    "g5g6",
+    "c2a2",
+    "g6g7",
+    "i7i6",
+    "g7g8",
+    "a2a1",
+    "e1e0",
+    "a1e1",
+    "e0e1",
+    "f8f4",
+    "e3e8",
+    "f4e4",
+    "f3e4",
+    "i6i5",
+    "g8f8"
+  ],
+  "trace": [
+    {
+      "ply": 0,
+      "side": "red",
+      "actor": "search",
+      "move": "a3a4",
+      "decision_seconds": 1.0355522999961977,
+      "movetime_ms": 1000,
+      "simulations": 5530,
+      "nn_evals": 5262,
+      "nn_us": 801159,
+      "node_visit_leaves": 5261,
+      "transposition_stops": 269,
+      "feedback": {
+        "submissions": "173",
+        "early": "32",
+        "polls": "5430",
+        "wait_us": "279071",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "a3a4",
+          "visits": "2948",
+          "mean": "0.0872",
+          "stddev": "0.0000",
+          "score": "0.0872"
+        },
+        {
+          "move": "i3i4",
+          "visits": "2324",
+          "mean": "0.0792",
+          "stddev": "0.0000",
+          "score": "0.0792"
+        },
+        {
+          "move": "b2b4",
+          "visits": "23",
+          "mean": "0.0726",
+          "stddev": "0.0000",
+          "score": "0.0726"
+        },
+        {
+          "move": "h0g2",
+          "visits": "18",
+          "mean": "0.0781",
+          "stddev": "0.0000",
+          "score": "0.0781"
+        },
+        {
+          "move": "h2h6",
+          "visits": "15",
+          "mean": "0.0533",
+          "stddev": "0.0000",
+          "score": "0.0533"
+        }
+      ]
+    },
+    {
+      "ply": 1,
+      "side": "black",
+      "actor": "pika",
+      "move": "c6c5",
+      "decision_seconds": 1.0006343999993987,
+      "movetime_ms": 1000,
+      "fen": "xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/B8/2X1X1X1X/1X5X1/9/XXXXKXXXX b R2A2C2P5N2B1r2a2c2p5n2b2 1 1",
+      "legal_searchmoves": [
+        "a9a8",
+        "a9a7",
+        "b9a7",
+        "b9c7",
+        "c9a7",
+        "c9e7",
+        "d9e8",
+        "e9e8",
+        "f9e8",
+        "g9e7",
+        "g9i7",
+        "h9g7",
+        "h9i7",
+        "i9i8",
+        "i9i7",
+        "b7b8",
+        "b7b6",
+        "b7b5",
+        "b7b4",
+        "b7b3",
+        "b7b0",
+        "b7a7",
+        "b7c7",
+        "b7d7",
+        "b7e7",
+        "b7f7",
+        "b7g7",
+        "h7h8",
+        "h7h6",
+        "h7h5",
+        "h7h4",
+        "h7h3",
+        "h7h0",
+        "h7g7",
+        "h7f7",
+        "h7e7",
+        "h7d7",
+        "h7c7",
+        "h7i7",
+        "a6a5",
+        "c6c5",
+        "e6e5",
+        "g6g5",
+        "i6i5"
+      ],
+      "last_info": "info depth 7 seldepth 5 multipv 1 score cp -250 upperbound nodes 1742734 nps 1740993 hashfull 563 tbhits 0 time 1001 pv c6c5"
+    },
+    {
+      "ply": 2,
+      "side": "red",
+      "actor": "search",
+      "move": "i3i4",
+      "decision_seconds": 1.0323944999981904,
+      "movetime_ms": 1000,
+      "simulations": 5760,
+      "nn_evals": 5487,
+      "nn_us": 868225,
+      "node_visit_leaves": 5486,
+      "transposition_stops": 274,
+      "feedback": {
+        "submissions": "180",
+        "early": "11",
+        "polls": "5849",
+        "wait_us": "417039",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "i3i4",
+          "visits": "5457",
+          "mean": "0.1007",
+          "stddev": "0.0000",
+          "score": "0.1007"
+        },
+        {
+          "move": "g0e2",
+          "visits": "42",
+          "mean": "0.0916",
+          "stddev": "0.0000",
+          "score": "0.0916"
+        },
+        {
+          "move": "c0e2",
+          "visits": "21",
+          "mean": "0.0860",
+          "stddev": "0.0000",
+          "score": "0.0860"
+        },
+        {
+          "move": "b2b6",
+          "visits": "20",
+          "mean": "0.0827",
+          "stddev": "0.0000",
+          "score": "0.0827"
+        },
+        {
+          "move": "b2b4",
+          "visits": "16",
+          "mean": "0.0801",
+          "stddev": "0.0000",
+          "score": "0.0801"
+        }
+      ]
+    },
+    {
+      "ply": 3,
+      "side": "black",
+      "actor": "pika",
+      "move": "e6e5",
+      "decision_seconds": 0.9997580000053858,
+      "movetime_ms": 1000,
+      "fen": "xxxxkxxxx/9/1x5x1/x3x1x1x/2p6/B7P/2X1X1X2/1X5X1/9/XXXXKXXXX b R2A2C2P4N2B1r2a2c2p4n2b2 3 2",
+      "legal_searchmoves": [
+        "a9a8",
+        "a9a7",
+        "b9a7",
+        "b9c7",
+        "c9a7",
+        "c9e7",
+        "d9e8",
+        "e9e8",
+        "f9e8",
+        "g9e7",
+        "g9i7",
+        "h9g7",
+        "h9i7",
+        "i9i8",
+        "i9i7",
+        "b7b8",
+        "b7b6",
+        "b7b5",
+        "b7b4",
+        "b7b3",
+        "b7b0",
+        "b7a7",
+        "b7c7",
+        "b7d7",
+        "b7e7",
+        "b7f7",
+        "b7g7",
+        "h7h8",
+        "h7h6",
+        "h7h5",
+        "h7h4",
+        "h7h3",
+        "h7h0",
+        "h7g7",
+        "h7f7",
+        "h7e7",
+        "h7d7",
+        "h7c7",
+        "h7i7",
+        "a6a5",
+        "e6e5",
+        "g6g5",
+        "i6i5",
+        "c5c4"
+      ],
+      "last_info": "info depth 6 seldepth 4 multipv 1 score cp -181 lowerbound nodes 1788849 nps 1787061 hashfull 610 tbhits 0 time 1001 pv e6e5"
+    },
+    {
+      "ply": 4,
+      "side": "red",
+      "actor": "search",
+      "move": "e3e4",
+      "decision_seconds": 1.027433100003691,
+      "movetime_ms": 1000,
+      "simulations": 5685,
+      "nn_evals": 5623,
+      "nn_us": 877152,
+      "node_visit_leaves": 5622,
+      "transposition_stops": 63,
+      "feedback": {
+        "submissions": "178",
+        "early": "4",
+        "polls": "5802",
+        "wait_us": "465047",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e3e4",
+          "visits": "4433",
+          "mean": "0.0706",
+          "stddev": "0.0000",
+          "score": "0.0706"
+        },
+        {
+          "move": "g0e2",
+          "visits": "946",
+          "mean": "0.0891",
+          "stddev": "0.0000",
+          "score": "0.0891"
+        },
+        {
+          "move": "f0e1",
+          "visits": "77",
+          "mean": "0.0516",
+          "stddev": "0.0000",
+          "score": "0.0516"
+        },
+        {
+          "move": "b0a2",
+          "visits": "15",
+          "mean": "0.0746",
+          "stddev": "0.0000",
+          "score": "0.0746"
+        },
+        {
+          "move": "a4c2",
+          "visits": "15",
+          "mean": "0.0616",
+          "stddev": "0.0000",
+          "score": "0.0616"
+        }
+      ]
+    },
+    {
+      "ply": 5,
+      "side": "black",
+      "actor": "pika",
+      "move": "g9e7",
+      "decision_seconds": 1.0003639999995357,
+      "movetime_ms": 1000,
+      "fen": "xxxxkxxxx/9/1x5x1/x5x1x/2p1n4/B3R3P/2X3X2/1X5X1/9/XXXXKXXXX b R1A2C2P4N2B1r2a2c2p4n1b2 5 3",
+      "legal_searchmoves": [
+        "a9a8",
+        "a9a7",
+        "b9a7",
+        "b9c7",
+        "c9a7",
+        "c9e7",
+        "d9e8",
+        "e9e8",
+        "f9e8",
+        "g9e7",
+        "g9i7",
+        "h9g7",
+        "h9i7",
+        "i9i8",
+        "i9i7",
+        "b7b8",
+        "b7b6",
+        "b7b5",
+        "b7b4",
+        "b7b3",
+        "b7b0",
+        "b7a7",
+        "b7c7",
+        "b7d7",
+        "b7e7",
+        "b7f7",
+        "b7g7",
+        "h7h8",
+        "h7h6",
+        "h7h5",
+        "h7h4",
+        "h7h3",
+        "h7h0",
+        "h7g7",
+        "h7f7",
+        "h7e7",
+        "h7d7",
+        "h7c7",
+        "h7i7",
+        "a6a5",
+        "g6g5",
+        "i6i5",
+        "c5c4"
+      ],
+      "last_info": "info depth 9 seldepth 7 multipv 1 score cp -825 nodes 1866462 nps 1864597 hashfull 634 tbhits 0 time 1001 pv g9e7"
+    },
+    {
+      "ply": 6,
+      "side": "red",
+      "actor": "search",
+      "move": "e4e5",
+      "decision_seconds": 1.0201149999993504,
+      "movetime_ms": 1000,
+      "simulations": 5889,
+      "nn_evals": 3853,
+      "nn_us": 910530,
+      "node_visit_leaves": 3852,
+      "transposition_stops": 2037,
+      "feedback": {
+        "submissions": "185",
+        "early": "0",
+        "polls": "6043",
+        "wait_us": "615372",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e4e5",
+          "visits": "5269",
+          "mean": "0.5602",
+          "stddev": "0.0000",
+          "score": "0.5602"
+        },
+        {
+          "move": "g0e2",
+          "visits": "256",
+          "mean": "0.5129",
+          "stddev": "0.0000",
+          "score": "0.5129"
+        },
+        {
+          "move": "b2b9",
+          "visits": "157",
+          "mean": "0.4575",
+          "stddev": "0.0000",
+          "score": "0.4575"
+        },
+        {
+          "move": "f0e1",
+          "visits": "21",
+          "mean": "0.5022",
+          "stddev": "0.0000",
+          "score": "0.5022"
+        },
+        {
+          "move": "a4c6",
+          "visits": "18",
+          "mean": "0.5020",
+          "stddev": "0.0000",
+          "score": "0.5020"
+        }
+      ]
+    },
+    {
+      "ply": 7,
+      "side": "black",
+      "actor": "pika",
+      "move": "a6a5",
+      "decision_seconds": 1.000444699995569,
+      "movetime_ms": 1000,
+      "fen": "xxxxkx1xx/9/1x2p2x1/x5x1x/2p1R4/B7P/2X3X2/1X5X1/9/XXXXKXXXX b R1A2C2P4N2B1r2a2c2p3n1b2 0 4",
+      "legal_searchmoves": [
+        "a9a8",
+        "a9a7",
+        "b9a7",
+        "b9c7",
+        "c9a7",
+        "d9e8",
+        "e9e8",
+        "f9e8",
+        "h9g7",
+        "h9i7",
+        "h9f8",
+        "i9i8",
+        "i9i7",
+        "b7b8",
+        "b7b6",
+        "b7b5",
+        "b7b4",
+        "b7b3",
+        "b7b0",
+        "b7a7",
+        "b7c7",
+        "b7d7",
+        "e7e6",
+        "h7h8",
+        "h7h6",
+        "h7h5",
+        "h7h4",
+        "h7h3",
+        "h7h0",
+        "h7g7",
+        "h7f7",
+        "h7i7",
+        "a6a5",
+        "g6g5",
+        "i6i5",
+        "c5c4"
+      ],
+      "last_info": "info depth 12 seldepth 9 multipv 1 score cp -1336 nodes 1785456 nps 1783672 hashfull 617 tbhits 0 time 1001 pv a6a5"
+    },
+    {
+      "ply": 8,
+      "side": "red",
+      "actor": "search",
+      "move": "e5c5",
+      "decision_seconds": 1.0253852000023471,
+      "movetime_ms": 1000,
+      "simulations": 5736,
+      "nn_evals": 5303,
+      "nn_us": 892776,
+      "node_visit_leaves": 5302,
+      "transposition_stops": 434,
+      "feedback": {
+        "submissions": "180",
+        "early": "1",
+        "polls": "5880",
+        "wait_us": "564586",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e5c5",
+          "visits": "4107",
+          "mean": "0.6632",
+          "stddev": "0.0000",
+          "score": "0.6632"
+        },
+        {
+          "move": "g0e2",
+          "visits": "496",
+          "mean": "0.6509",
+          "stddev": "0.0000",
+          "score": "0.6509"
+        },
+        {
+          "move": "f0e1",
+          "visits": "410",
+          "mean": "0.6631",
+          "stddev": "0.0000",
+          "score": "0.6631"
+        },
+        {
+          "move": "e5d5",
+          "visits": "122",
+          "mean": "0.6177",
+          "stddev": "0.0000",
+          "score": "0.6177"
+        },
+        {
+          "move": "e5f5",
+          "visits": "84",
+          "mean": "0.6015",
+          "stddev": "0.0000",
+          "score": "0.6015"
+        }
+      ]
+    },
+    {
+      "ply": 9,
+      "side": "black",
+      "actor": "pika",
+      "move": "a5c3",
+      "decision_seconds": 1.0007230000046548,
+      "movetime_ms": 1000,
+      "fen": "xxxxkx1xx/9/1x2p2x1/6x1x/b1R6/B7P/2X3X2/1X5X1/9/XXXXKXXXX b R1A2C2P4N2B1r2a2c2p3n1b1 0 5",
+      "legal_searchmoves": [
+        "a9a8",
+        "a9a7",
+        "a9a6",
+        "b9a7",
+        "b9c7",
+        "c9a7",
+        "d9e8",
+        "e9e8",
+        "f9e8",
+        "h9g7",
+        "h9i7",
+        "h9f8",
+        "i9i8",
+        "i9i7",
+        "b7b8",
+        "b7b6",
+        "b7b5",
+        "b7b4",
+        "b7b3",
+        "b7b0",
+        "b7a7",
+        "b7c7",
+        "b7d7",
+        "e7e6",
+        "h7h8",
+        "h7h6",
+        "h7h5",
+        "h7h4",
+        "h7h3",
+        "h7h0",
+        "h7g7",
+        "h7f7",
+        "h7i7",
+        "g6g5",
+        "i6i5",
+        "a5c7",
+        "a5c3"
+      ],
+      "last_info": "info depth 9 seldepth 8 multipv 1 score cp -1419 nodes 1840014 nps 1838175 hashfull 641 tbhits 0 time 1001 pv a5c3 c5c3 b9c7 b0c2"
+    },
+    {
+      "ply": 10,
+      "side": "red",
+      "actor": "search",
+      "move": "b2b9",
+      "decision_seconds": 1.0148423000064213,
+      "movetime_ms": 1000,
+      "simulations": 5856,
+      "nn_evals": 1584,
+      "nn_us": 927746,
+      "node_visit_leaves": 1583,
+      "transposition_stops": 4273,
+      "feedback": {
+        "submissions": "183",
+        "early": "0",
+        "polls": "6007",
+        "wait_us": "790622",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "b2b9",
+          "visits": "4661",
+          "mean": "0.6713",
+          "stddev": "0.0000",
+          "score": "0.6713"
+        },
+        {
+          "move": "c5c9",
+          "visits": "495",
+          "mean": "0.6620",
+          "stddev": "0.0000",
+          "score": "0.6620"
+        },
+        {
+          "move": "g0e2",
+          "visits": "151",
+          "mean": "0.5896",
+          "stddev": "0.0000",
+          "score": "0.5896"
+        },
+        {
+          "move": "g3g4",
+          "visits": "107",
+          "mean": "0.6131",
+          "stddev": "0.0000",
+          "score": "0.6131"
+        },
+        {
+          "move": "b0c2",
+          "visits": "100",
+          "mean": "0.6206",
+          "stddev": "0.0000",
+          "score": "0.6206"
+        }
+      ]
+    },
+    {
+      "ply": 11,
+      "side": "black",
+      "actor": "pika",
+      "move": "b7c7",
+      "decision_seconds": 1.0003321999975014,
+      "movetime_ms": 1000,
+      "fen": "xAxxkx1xx/9/1x2p2x1/6x1x/2R6/B7P/2b3X2/7X1/9/XXXXKXXXX b A1C2P4N2B1r2a2c2p3n1b1 0 6",
+      "legal_searchmoves": [
+        "a9a8",
+        "a9a7",
+        "a9a6",
+        "a9a5",
+        "a9a4",
+        "a9b9",
+        "c9a7",
+        "d9e8",
+        "e9e8",
+        "f9e8",
+        "h9g7",
+        "h9i7",
+        "h9f8",
+        "i9i8",
+        "i9i7",
+        "b7b8",
+        "b7b6",
+        "b7b5",
+        "b7b4",
+        "b7b3",
+        "b7b2",
+        "b7b1",
+        "b7a7",
+        "b7c7",
+        "b7d7",
+        "e7e6",
+        "h7h8",
+        "h7h6",
+        "h7h5",
+        "h7h4",
+        "h7h3",
+        "h7h0",
+        "h7g7",
+        "h7f7",
+        "h7i7",
+        "g6g5",
+        "i6i5",
+        "c3a5",
+        "c3e5",
+        "c3a1",
+        "c3e1"
+      ],
+      "last_info": "info depth 14 seldepth 9 multipv 1 score cp -1304 nodes 1844848 nps 1843004 hashfull 591 tbhits 0 time 1001 pv b7c7 c5c3 a9b9 c3b3 d9e8"
+    },
+    {
+      "ply": 12,
+      "side": "red",
+      "actor": "search",
+      "move": "g3g4",
+      "decision_seconds": 1.017322100000456,
+      "movetime_ms": 1000,
+      "simulations": 5952,
+      "nn_evals": 3130,
+      "nn_us": 913255,
+      "node_visit_leaves": 3129,
+      "transposition_stops": 2823,
+      "feedback": {
+        "submissions": "186",
+        "early": "0",
+        "polls": "6106",
+        "wait_us": "692234",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "g3g4",
+          "visits": "2296",
+          "mean": "0.9185",
+          "stddev": "0.0000",
+          "score": "0.9185"
+        },
+        {
+          "move": "g0e2",
+          "visits": "1988",
+          "mean": "0.9177",
+          "stddev": "0.0000",
+          "score": "0.9177"
+        },
+        {
+          "move": "h0g2",
+          "visits": "1056",
+          "mean": "0.9223",
+          "stddev": "0.0000",
+          "score": "0.9223"
+        },
+        {
+          "move": "c5c3",
+          "visits": "228",
+          "mean": "0.9172",
+          "stddev": "0.0000",
+          "score": "0.9172"
+        },
+        {
+          "move": "a4c6",
+          "visits": "78",
+          "mean": "0.8990",
+          "stddev": "0.0000",
+          "score": "0.8990"
+        }
+      ]
+    },
+    {
+      "ply": 13,
+      "side": "black",
+      "actor": "pika",
+      "move": "c3e5",
+      "decision_seconds": 1.000798200002464,
+      "movetime_ms": 1000,
+      "fen": "xAxxkx1xx/9/2b1p2x1/6x1x/2R6/B5B1P/2b6/7X1/9/XXXXKXXXX b A1C2P4N2r2a2c2p3n1 2 7",
+      "legal_searchmoves": [
+        "a9a8",
+        "a9a7",
+        "a9a6",
+        "a9a5",
+        "a9a4",
+        "a9b9",
+        "c9a7",
+        "d9e8",
+        "e9e8",
+        "f9e8",
+        "h9g7",
+        "h9i7",
+        "h9f8",
+        "i9i8",
+        "i9i7",
+        "c7a5",
+        "c7e5",
+        "e7e6",
+        "h7h8",
+        "h7h6",
+        "h7h5",
+        "h7h4",
+        "h7h3",
+        "h7h0",
+        "h7g7",
+        "h7f7",
+        "h7i7",
+        "g6g5",
+        "i6i5",
+        "c3a5",
+        "c3e5",
+        "c3a1",
+        "c3e1"
+      ],
+      "last_info": "info depth 16 seldepth 10 multipv 1 score cp -1340 nodes 1780705 nps 1778926 hashfull 604 tbhits 0 time 1001 pv c3e5 h2h9 g6g5"
+    },
+    {
+      "ply": 14,
+      "side": "red",
+      "actor": "search",
+      "move": "h0g2",
+      "decision_seconds": 1.013137200003257,
+      "movetime_ms": 1000,
+      "simulations": 6016,
+      "nn_evals": 3057,
+      "nn_us": 905507,
+      "node_visit_leaves": 3056,
+      "transposition_stops": 2960,
+      "feedback": {
+        "submissions": "188",
+        "early": "0",
+        "polls": "6172",
+        "wait_us": "680357",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "h0g2",
+          "visits": "3247",
+          "mean": "0.9053",
+          "stddev": "0.0000",
+          "score": "0.9053"
+        },
+        {
+          "move": "g0e2",
+          "visits": "1246",
+          "mean": "0.9064",
+          "stddev": "0.0000",
+          "score": "0.9064"
+        },
+        {
+          "move": "c5d5",
+          "visits": "690",
+          "mean": "0.8835",
+          "stddev": "0.0000",
+          "score": "0.8835"
+        },
+        {
+          "move": "a4c6",
+          "visits": "243",
+          "mean": "0.8987",
+          "stddev": "0.0000",
+          "score": "0.8987"
+        },
+        {
+          "move": "d0e1",
+          "visits": "183",
+          "mean": "0.8657",
+          "stddev": "0.0000",
+          "score": "0.8657"
+        }
+      ]
+    },
+    {
+      "ply": 15,
+      "side": "black",
+      "actor": "pika",
+      "move": "h9f8",
+      "decision_seconds": 1.0005420000015874,
+      "movetime_ms": 1000,
+      "fen": "xAxxkx1xx/9/2b1p2x1/6x1x/2R1b4/B5B1P/9/6PX1/9/XXXXKXX1X b A1C2P3N2r2a2c2p3n1 4 8",
+      "legal_searchmoves": [
+        "a9a8",
+        "a9a7",
+        "a9a6",
+        "a9a5",
+        "a9a4",
+        "a9b9",
+        "c9a7",
+        "d9e8",
+        "e9e8",
+        "f9e8",
+        "h9g7",
+        "h9i7",
+        "h9f8",
+        "i9i8",
+        "i9i7",
+        "c7a5",
+        "e7e6",
+        "h7h8",
+        "h7h6",
+        "h7h5",
+        "h7h4",
+        "h7h3",
+        "h7g7",
+        "h7f7",
+        "h7i7",
+        "g6g5",
+        "i6i5",
+        "e5g7",
+        "e5c3",
+        "e5g3"
+      ],
+      "last_info": "info depth 16 seldepth 11 multipv 1 score cp -1207 nodes 1749841 nps 1748092 hashfull 587 tbhits 0 time 1001 pv h9f8 h2h6 f8f4"
+    },
+    {
+      "ply": 16,
+      "side": "red",
+      "actor": "search",
+      "move": "h2h6",
+      "decision_seconds": 1.0134156999993138,
+      "movetime_ms": 1000,
+      "simulations": 5536,
+      "nn_evals": 2547,
+      "nn_us": 923822,
+      "node_visit_leaves": 2546,
+      "transposition_stops": 2990,
+      "feedback": {
+        "submissions": "173",
+        "early": "0",
+        "polls": "5677",
+        "wait_us": "724823",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "h2h6",
+          "visits": "3011",
+          "mean": "0.8751",
+          "stddev": "0.0000",
+          "score": "0.8751"
+        },
+        {
+          "move": "d0e1",
+          "visits": "789",
+          "mean": "0.8880",
+          "stddev": "0.0000",
+          "score": "0.8880"
+        },
+        {
+          "move": "h2h5",
+          "visits": "715",
+          "mean": "0.8690",
+          "stddev": "0.0000",
+          "score": "0.8690"
+        },
+        {
+          "move": "c5d5",
+          "visits": "563",
+          "mean": "0.8634",
+          "stddev": "0.0000",
+          "score": "0.8634"
+        },
+        {
+          "move": "g0e2",
+          "visits": "208",
+          "mean": "0.8594",
+          "stddev": "0.0000",
+          "score": "0.8594"
+        }
+      ]
+    },
+    {
+      "ply": 17,
+      "side": "black",
+      "actor": "pika",
+      "move": "a9b9",
+      "decision_seconds": 1.0005282999991323,
+      "movetime_ms": 1000,
+      "fen": "xAxxkx2x/5c3/2b1p2x1/6xNx/2R1b4/B5B1P/9/6P2/9/XXXXKXX1X b A1C2P3N1r2a2c1p3n1 6 9",
+      "legal_searchmoves": [
+        "a9a8",
+        "a9a7",
+        "a9a6",
+        "a9a5",
+        "a9a4",
+        "a9b9",
+        "c9a7",
+        "d9e8",
+        "e9e8",
+        "f9e8",
+        "i9i8",
+        "i9i7",
+        "i9h9",
+        "i9g9",
+        "f8f7",
+        "f8f6",
+        "f8f5",
+        "f8f4",
+        "f8f3",
+        "f8f2",
+        "f8f1",
+        "f8e8",
+        "f8d8",
+        "f8c8",
+        "f8b8",
+        "f8a8",
+        "f8g8",
+        "f8h8",
+        "f8i8",
+        "c7a5",
+        "e7e6",
+        "h7h8",
+        "h7h9",
+        "h7g7",
+        "h7f7",
+        "h7i7",
+        "g6g5",
+        "i6i5",
+        "e5g7",
+        "e5c3",
+        "e5g3"
+      ],
+      "last_info": "info depth 16 seldepth 14 multipv 1 score cp -840 nodes 1471228 nps 1469758 hashfull 532 tbhits 0 time 1001 pv a9b9 c5b5 b9a7 b5b6 g6g5 a4c6"
+    },
+    {
+      "ply": 18,
+      "side": "red",
+      "actor": "search",
+      "move": "c5d5",
+      "decision_seconds": 1.0181093999999575,
+      "movetime_ms": 1000,
+      "simulations": 11001,
+      "nn_evals": 4781,
+      "nn_us": 867643,
+      "node_visit_leaves": 4780,
+      "transposition_stops": 6221,
+      "feedback": {
+        "submissions": "344",
+        "early": "3",
+        "polls": "11274",
+        "wait_us": "450449",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "c5d5",
+          "visits": "3531",
+          "mean": "0.9022",
+          "stddev": "0.0000",
+          "score": "0.9022"
+        },
+        {
+          "move": "d0e1",
+          "visits": "3480",
+          "mean": "0.8908",
+          "stddev": "0.0000",
+          "score": "0.8908"
+        },
+        {
+          "move": "a4c6",
+          "visits": "2078",
+          "mean": "0.8803",
+          "stddev": "0.0000",
+          "score": "0.8803"
+        },
+        {
+          "move": "c5c6",
+          "visits": "756",
+          "mean": "0.8921",
+          "stddev": "0.0000",
+          "score": "0.8921"
+        },
+        {
+          "move": "g0e2",
+          "visits": "492",
+          "mean": "0.8932",
+          "stddev": "0.0000",
+          "score": "0.8932"
+        }
+      ]
+    },
+    {
+      "ply": 19,
+      "side": "black",
+      "actor": "pika",
+      "move": "e5c3",
+      "decision_seconds": 1.0009804000001168,
+      "movetime_ms": 1000,
+      "fen": "1pxxkx2x/5c3/2b1p2x1/6xNx/3Rb4/B5B1P/9/6P2/9/XXXXKXX1X b A1C2P3N1r2a2c1p2n1 1 10",
+      "legal_searchmoves": [
+        "b9b8",
+        "c9a7",
+        "d9e8",
+        "e9e8",
+        "f9e8",
+        "i9i8",
+        "i9i7",
+        "i9h9",
+        "i9g9",
+        "f8f7",
+        "f8f6",
+        "f8f5",
+        "f8f4",
+        "f8f3",
+        "f8f2",
+        "f8f1",
+        "f8e8",
+        "f8d8",
+        "f8c8",
+        "f8b8",
+        "f8a8",
+        "f8g8",
+        "f8h8",
+        "f8i8",
+        "c7a9",
+        "c7a5",
+        "e7e6",
+        "h7h8",
+        "h7h9",
+        "h7g7",
+        "h7f7",
+        "h7i7",
+        "g6g5",
+        "i6i5",
+        "e5g7",
+        "e5c3",
+        "e5g3"
+      ],
+      "last_info": "info depth 15 seldepth 17 multipv 1 score cp -971 nodes 1404714 nps 1403310 hashfull 504 tbhits 0 time 1001 pv e5c3 d5d6 g6g5 a4c6 h7g7 h6f5 i9g9"
+    },
+    {
+      "ply": 20,
+      "side": "red",
+      "actor": "search",
+      "move": "a4c6",
+      "decision_seconds": 1.01140039999882,
+      "movetime_ms": 1000,
+      "simulations": 8577,
+      "nn_evals": 3804,
+      "nn_us": 876541,
+      "node_visit_leaves": 3808,
+      "transposition_stops": 4769,
+      "feedback": {
+        "submissions": "268",
+        "early": "1",
+        "polls": "8808",
+        "wait_us": "525588",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "a4c6",
+          "visits": "4466",
+          "mean": "0.9351",
+          "stddev": "0.0000",
+          "score": "0.9351"
+        },
+        {
+          "move": "b0c2",
+          "visits": "1506",
+          "mean": "0.9203",
+          "stddev": "0.0000",
+          "score": "0.9203"
+        },
+        {
+          "move": "d0e1",
+          "visits": "1281",
+          "mean": "0.9264",
+          "stddev": "0.0000",
+          "score": "0.9264"
+        },
+        {
+          "move": "g0e2",
+          "visits": "781",
+          "mean": "0.9201",
+          "stddev": "0.0000",
+          "score": "0.9201"
+        },
+        {
+          "move": "c0e2",
+          "visits": "357",
+          "mean": "0.9180",
+          "stddev": "0.0000",
+          "score": "0.9180"
+        }
+      ]
+    },
+    {
+      "ply": 21,
+      "side": "black",
+      "actor": "pika",
+      "move": "f8f6",
+      "decision_seconds": 1.0006253000028664,
+      "movetime_ms": 1000,
+      "fen": "1pxxkx2x/5c3/2b1p2x1/2B3xNx/3R5/6B1P/2b6/6P2/9/XXXXKXX1X b A1C2P3N1r2a2c1p2n1 3 11",
+      "legal_searchmoves": [
+        "b9b8",
+        "c9a7",
+        "d9e8",
+        "f9e8",
+        "i9i8",
+        "i9i7",
+        "i9h9",
+        "i9g9",
+        "f8f7",
+        "f8f6",
+        "f8f5",
+        "f8f4",
+        "f8f3",
+        "f8f2",
+        "f8f1",
+        "f8e8",
+        "f8d8",
+        "f8c8",
+        "f8b8",
+        "f8a8",
+        "f8g8",
+        "f8h8",
+        "f8i8",
+        "c7a9",
+        "c7a5",
+        "c7e5",
+        "e7e6",
+        "h7h8",
+        "h7h9",
+        "h7g7",
+        "h7f7",
+        "h7i7",
+        "g6g5",
+        "i6i5",
+        "c3a5",
+        "c3e5",
+        "c3a1",
+        "c3e1"
+      ],
+      "last_info": "info depth 17 seldepth 20 multipv 1 score cp -983 nodes 1336846 nps 1335510 hashfull 539 tbhits 0 time 1001 pv f8f6 d5d6 f6h6 d6g6 h6h5 b0c2 h5e5"
+    },
+    {
+      "ply": 22,
+      "side": "red",
+      "actor": "search",
+      "move": "d0e1",
+      "decision_seconds": 1.0144545000002836,
+      "movetime_ms": 1000,
+      "simulations": 8460,
+      "nn_evals": 3254,
+      "nn_us": 881016,
+      "node_visit_leaves": 3529,
+      "transposition_stops": 4931,
+      "feedback": {
+        "submissions": "265",
+        "early": "5",
+        "polls": "8667",
+        "wait_us": "508125",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "d0e1",
+          "visits": "5505",
+          "mean": "0.9495",
+          "stddev": "0.0000",
+          "score": "0.9495"
+        },
+        {
+          "move": "b0c2",
+          "visits": "1547",
+          "mean": "0.9285",
+          "stddev": "0.0000",
+          "score": "0.9285"
+        },
+        {
+          "move": "d5d6",
+          "visits": "617",
+          "mean": "0.9488",
+          "stddev": "0.0000",
+          "score": "0.9488"
+        },
+        {
+          "move": "g0e2",
+          "visits": "450",
+          "mean": "0.9152",
+          "stddev": "0.0000",
+          "score": "0.9152"
+        },
+        {
+          "move": "c0e2",
+          "visits": "116",
+          "mean": "0.8626",
+          "stddev": "0.0000",
+          "score": "0.8626"
+        }
+      ]
+    },
+    {
+      "ply": 23,
+      "side": "black",
+      "actor": "pika",
+      "move": "f9e8",
+      "decision_seconds": 1.0006609999982174,
+      "movetime_ms": 1000,
+      "fen": "1pxxkx2x/9/2b1p2x1/2B2cxNx/3R5/6B1P/2b6/6P2/4C4/XXX1KXX1X b A1C1P3N1r2a2c1p2n1 5 12",
+      "legal_searchmoves": [
+        "d9e8",
+        "f9e8",
+        "c7e5",
+        "f6e6",
+        "c3e5",
+        "c3e1"
+      ],
+      "last_info": "info depth 18 seldepth 19 multipv 1 score cp -1573 nodes 1335622 nps 1334287 hashfull 488 tbhits 0 time 1001 pv f9e8 e0d0 f6f9 e1d1 c7e5 d5d8"
+    },
+    {
+      "ply": 24,
+      "side": "red",
+      "actor": "search",
+      "move": "c6e8",
+      "decision_seconds": 1.0128469999981462,
+      "movetime_ms": 1000,
+      "simulations": 8417,
+      "nn_evals": 3216,
+      "nn_us": 871669,
+      "node_visit_leaves": 3219,
+      "transposition_stops": 5198,
+      "feedback": {
+        "submissions": "263",
+        "early": "7",
+        "polls": "8610",
+        "wait_us": "499468",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "c6e8",
+          "visits": "6204",
+          "mean": "0.9655",
+          "stddev": "0.0000",
+          "score": "0.9655"
+        },
+        {
+          "move": "e1e8",
+          "visits": "1160",
+          "mean": "0.9562",
+          "stddev": "0.0000",
+          "score": "0.9562"
+        },
+        {
+          "move": "e0d0",
+          "visits": "259",
+          "mean": "0.9652",
+          "stddev": "0.0000",
+          "score": "0.9652"
+        },
+        {
+          "move": "e1e4",
+          "visits": "222",
+          "mean": "0.9513",
+          "stddev": "0.0000",
+          "score": "0.9513"
+        },
+        {
+          "move": "e1e2",
+          "visits": "179",
+          "mean": "0.9536",
+          "stddev": "0.0000",
+          "score": "0.9536"
+        }
+      ]
+    },
+    {
+      "ply": 25,
+      "side": "black",
+      "actor": "pika",
+      "move": "d9e8",
+      "decision_seconds": 1.0007397000008496,
+      "movetime_ms": 1000,
+      "fen": "1pxxk3x/4B4/2b1p2x1/5cxNx/3R5/6B1P/2b6/6P2/4C4/XXX1KXX1X b A1C1P3N1r2a1c1p2n1 0 13",
+      "legal_searchmoves": [
+        "b9b8",
+        "c9a7",
+        "d9e8",
+        "e9f9",
+        "i9i8",
+        "i9i7",
+        "i9h9",
+        "i9g9",
+        "i9f9",
+        "c7a9",
+        "c7a5",
+        "c7e5",
+        "e7e6",
+        "h7h8",
+        "h7h9",
+        "h7g7",
+        "h7f7",
+        "h7i7",
+        "f6f7",
+        "f6f8",
+        "f6f9",
+        "f6f5",
+        "f6f4",
+        "f6f3",
+        "f6f2",
+        "f6f1",
+        "f6e6",
+        "f6d6",
+        "f6c6",
+        "f6b6",
+        "f6a6",
+        "f6h6",
+        "g6g5",
+        "i6i5",
+        "c3a5",
+        "c3e5",
+        "c3a1",
+        "c3e1"
+      ],
+      "last_info": "info depth 16 seldepth 15 multipv 1 score cp -1090 nodes 1355911 nps 1354556 hashfull 501 tbhits 0 time 1001 pv d9e8 e0d0 f6f9 e1e2 h7f7"
+    },
+    {
+      "ply": 26,
+      "side": "red",
+      "actor": "search",
+      "move": "e0d0",
+      "decision_seconds": 1.014788000000408,
+      "movetime_ms": 1000,
+      "simulations": 7721,
+      "nn_evals": 3380,
+      "nn_us": 855513,
+      "node_visit_leaves": 3418,
+      "transposition_stops": 4303,
+      "feedback": {
+        "submissions": "242",
+        "early": "17",
+        "polls": "7814",
+        "wait_us": "466684",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e0d0",
+          "visits": "4499",
+          "mean": "0.9609",
+          "stddev": "0.0000",
+          "score": "0.9609"
+        },
+        {
+          "move": "e1e2",
+          "visits": "781",
+          "mean": "0.9390",
+          "stddev": "0.0000",
+          "score": "0.9390"
+        },
+        {
+          "move": "e1e3",
+          "visits": "729",
+          "mean": "0.9385",
+          "stddev": "0.0000",
+          "score": "0.9385"
+        },
+        {
+          "move": "e1e8",
+          "visits": "689",
+          "mean": "0.9324",
+          "stddev": "0.0000",
+          "score": "0.9324"
+        },
+        {
+          "move": "e1e4",
+          "visits": "489",
+          "mean": "0.9403",
+          "stddev": "0.0000",
+          "score": "0.9403"
+        }
+      ]
+    },
+    {
+      "ply": 27,
+      "side": "black",
+      "actor": "pika",
+      "move": "f6f9",
+      "decision_seconds": 1.0001728999995976,
+      "movetime_ms": 1000,
+      "fen": "1px1k3x/4n4/2b1p2x1/5cxNx/3R5/6B1P/2b6/6P2/4C4/XXXK1XX1X b A1C1P3N1r2a1c1p2 1 14",
+      "legal_searchmoves": [
+        "b9b8",
+        "c9a7",
+        "e9f9",
+        "i9i8",
+        "i9i7",
+        "i9h9",
+        "i9g9",
+        "i9f9",
+        "c7a9",
+        "c7a5",
+        "c7e5",
+        "e7e6",
+        "h7h8",
+        "h7h9",
+        "h7g7",
+        "h7f7",
+        "h7i7",
+        "f6f7",
+        "f6f8",
+        "f6f9",
+        "f6f5",
+        "f6f4",
+        "f6f3",
+        "f6f2",
+        "f6f1",
+        "f6e6",
+        "f6d6",
+        "f6c6",
+        "f6b6",
+        "f6a6",
+        "f6h6",
+        "g6g5",
+        "i6i5",
+        "c3a5",
+        "c3e5",
+        "c3a1",
+        "c3e1"
+      ],
+      "last_info": "info depth 17 seldepth 20 multipv 1 score cp -1119 nodes 1270843 nps 1269573 hashfull 468 tbhits 0 time 1001 pv f6f9 e1e2"
+    },
+    {
+      "ply": 28,
+      "side": "red",
+      "actor": "search",
+      "move": "e1e3",
+      "decision_seconds": 1.0150315999999293,
+      "movetime_ms": 1000,
+      "simulations": 8345,
+      "nn_evals": 3887,
+      "nn_us": 890337,
+      "node_visit_leaves": 3896,
+      "transposition_stops": 4449,
+      "feedback": {
+        "submissions": "261",
+        "early": "1",
+        "polls": "8558",
+        "wait_us": "536522",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e1e3",
+          "visits": "2283",
+          "mean": "0.9672",
+          "stddev": "0.0000",
+          "score": "0.9672"
+        },
+        {
+          "move": "e1e2",
+          "visits": "2017",
+          "mean": "0.9680",
+          "stddev": "0.0000",
+          "score": "0.9680"
+        },
+        {
+          "move": "e1e4",
+          "visits": "1155",
+          "mean": "0.9633",
+          "stddev": "0.0000",
+          "score": "0.9633"
+        },
+        {
+          "move": "e1e8",
+          "visits": "897",
+          "mean": "0.9635",
+          "stddev": "0.0000",
+          "score": "0.9635"
+        },
+        {
+          "move": "d5d8",
+          "visits": "881",
+          "mean": "0.9514",
+          "stddev": "0.0000",
+          "score": "0.9514"
+        }
+      ]
+    },
+    {
+      "ply": 29,
+      "side": "black",
+      "actor": "pika",
+      "move": "e7e6",
+      "decision_seconds": 0.9998625000007451,
+      "movetime_ms": 1000,
+      "fen": "1px1kc2x/4n4/2b1p2x1/6xNx/3R5/6B1P/2b1C4/6P2/9/XXXK1XX1X b A1C1P3N1r2a1c1p2 3 15",
+      "legal_searchmoves": [
+        "b9b8",
+        "c9a7",
+        "f9f8",
+        "f9f7",
+        "f9f6",
+        "f9f5",
+        "f9f4",
+        "f9f3",
+        "f9f2",
+        "f9f1",
+        "f9g9",
+        "f9h9",
+        "i9i8",
+        "i9i7",
+        "i9h9",
+        "i9g9",
+        "c7a9",
+        "c7a5",
+        "c7e5",
+        "e7e6",
+        "h7h8",
+        "h7h9",
+        "h7g7",
+        "h7f7",
+        "h7i7",
+        "g6g5",
+        "i6i5",
+        "c3a5",
+        "c3e5",
+        "c3a1",
+        "c3e1"
+      ],
+      "last_info": "info depth 17 seldepth 22 multipv 1 score cp -1219 nodes 1364946 nps 1363582 hashfull 522 tbhits 0 time 1001 pv e7e6"
+    },
+    {
+      "ply": 30,
+      "side": "red",
+      "actor": "search",
+      "move": "d5d8",
+      "decision_seconds": 1.0152569999991101,
+      "movetime_ms": 1000,
+      "simulations": 8211,
+      "nn_evals": 3701,
+      "nn_us": 890990,
+      "node_visit_leaves": 3877,
+      "transposition_stops": 4334,
+      "feedback": {
+        "submissions": "257",
+        "early": "7",
+        "polls": "8412",
+        "wait_us": "553449",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "d5d8",
+          "visits": "3743",
+          "mean": "0.9734",
+          "stddev": "0.0000",
+          "score": "0.9734"
+        },
+        {
+          "move": "g4e6",
+          "visits": "1788",
+          "mean": "0.9743",
+          "stddev": "0.0000",
+          "score": "0.9743"
+        },
+        {
+          "move": "b0c2",
+          "visits": "1137",
+          "mean": "0.9743",
+          "stddev": "0.0000",
+          "score": "0.9743"
+        },
+        {
+          "move": "d5d7",
+          "visits": "659",
+          "mean": "0.9845",
+          "stddev": "0.0000",
+          "score": "0.9845"
+        },
+        {
+          "move": "g0e2",
+          "visits": "463",
+          "mean": "0.9741",
+          "stddev": "0.0000",
+          "score": "0.9741"
+        }
+      ]
+    },
+    {
+      "ply": 31,
+      "side": "black",
+      "actor": "pika",
+      "move": "c7e5",
+      "decision_seconds": 1.000248999996984,
+      "movetime_ms": 1000,
+      "fen": "1px1kc2x/3Rn4/2b4x1/4p1xNx/9/6B1P/2b1C4/6P2/9/XXXK1XX1X b A1C1P3N1r2a1c1p2 5 16",
+      "legal_searchmoves": [
+        "b9b8",
+        "c9a7",
+        "f9f8",
+        "f9f7",
+        "f9f6",
+        "f9f5",
+        "f9f4",
+        "f9f3",
+        "f9f2",
+        "f9f1",
+        "f9g9",
+        "f9h9",
+        "i9i8",
+        "i9i7",
+        "i9h9",
+        "i9g9",
+        "c7a9",
+        "c7a5",
+        "c7e5",
+        "h7h8",
+        "h7h9",
+        "h7g7",
+        "h7f7",
+        "h7e7",
+        "h7d7",
+        "h7i7",
+        "e6e5",
+        "g6g5",
+        "i6i5",
+        "c3a5",
+        "c3e5",
+        "c3a1",
+        "c3e1"
+      ],
+      "last_info": "info depth 19 seldepth 17 multipv 1 score cp -1303 nodes 1367597 nps 1366230 hashfull 517 tbhits 0 time 1001 pv c7e5 g4e6 e8f6 e6g4 f6e4 g0e2 i9h9"
+    },
+    {
+      "ply": 32,
+      "side": "red",
+      "actor": "search",
+      "move": "b0c2",
+      "decision_seconds": 1.0136935999980778,
+      "movetime_ms": 1000,
+      "simulations": 7191,
+      "nn_evals": 3422,
+      "nn_us": 877879,
+      "node_visit_leaves": 3497,
+      "transposition_stops": 3694,
+      "feedback": {
+        "submissions": "225",
+        "early": "9",
+        "polls": "7332",
+        "wait_us": "512815",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "b0c2",
+          "visits": "3062",
+          "mean": "0.9708",
+          "stddev": "0.0000",
+          "score": "0.9708"
+        },
+        {
+          "move": "g4e6",
+          "visits": "1974",
+          "mean": "0.9708",
+          "stddev": "0.0000",
+          "score": "0.9708"
+        },
+        {
+          "move": "g0e2",
+          "visits": "1028",
+          "mean": "0.9662",
+          "stddev": "0.0000",
+          "score": "0.9662"
+        },
+        {
+          "move": "e3e6",
+          "visits": "367",
+          "mean": "0.9467",
+          "stddev": "0.0000",
+          "score": "0.9467"
+        },
+        {
+          "move": "c0e2",
+          "visits": "323",
+          "mean": "0.9668",
+          "stddev": "0.0000",
+          "score": "0.9668"
+        }
+      ]
+    },
+    {
+      "ply": 33,
+      "side": "black",
+      "actor": "pika",
+      "move": "i9i7",
+      "decision_seconds": 1.000430399995821,
+      "movetime_ms": 1000,
+      "fen": "1px1kc2x/3Rn4/7x1/4p1xNx/4b4/6B1P/2b1C4/2P3P2/9/X1XK1XX1X b A1C1P2N1r2a1c1p2 7 17",
+      "legal_searchmoves": [
+        "b9b8",
+        "c9a7",
+        "f9f8",
+        "f9f7",
+        "f9f6",
+        "f9f5",
+        "f9f4",
+        "f9f3",
+        "f9f2",
+        "f9f1",
+        "f9g9",
+        "f9h9",
+        "i9i8",
+        "i9i7",
+        "i9h9",
+        "i9g9",
+        "e8d6",
+        "e8f6",
+        "e8g9",
+        "e8g7",
+        "h7h8",
+        "h7h9",
+        "h7g7",
+        "h7f7",
+        "h7e7",
+        "h7d7",
+        "h7c7",
+        "h7b7",
+        "h7a7",
+        "h7i7",
+        "g6g5",
+        "i6i5",
+        "e5c7",
+        "e5g7",
+        "e5g3",
+        "c3a5",
+        "c3a1",
+        "c3e1"
+      ],
+      "last_info": "info depth 17 seldepth 16 multipv 1 score cp -1228 nodes 1338057 nps 1336720 hashfull 520 tbhits 0 time 1001 pv i9i7 g4e6"
+    },
+    {
+      "ply": 34,
+      "side": "red",
+      "actor": "search",
+      "move": "c2c3",
+      "decision_seconds": 1.01267970000481,
+      "movetime_ms": 1000,
+      "simulations": 7553,
+      "nn_evals": 2648,
+      "nn_us": 909319,
+      "node_visit_leaves": 2855,
+      "transposition_stops": 4698,
+      "feedback": {
+        "submissions": "237",
+        "early": "0",
+        "polls": "7759",
+        "wait_us": "628427",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "c2c3",
+          "visits": "2437",
+          "mean": "0.9928",
+          "stddev": "0.0000",
+          "score": "0.9928"
+        },
+        {
+          "move": "g4e6",
+          "visits": "2384",
+          "mean": "0.9932",
+          "stddev": "0.0000",
+          "score": "0.9932"
+        },
+        {
+          "move": "g0e2",
+          "visits": "1374",
+          "mean": "0.9884",
+          "stddev": "0.0000",
+          "score": "0.9884"
+        },
+        {
+          "move": "e3e6",
+          "visits": "610",
+          "mean": "0.9807",
+          "stddev": "0.0000",
+          "score": "0.9807"
+        },
+        {
+          "move": "d8d7",
+          "visits": "200",
+          "mean": "0.9910",
+          "stddev": "0.0000",
+          "score": "0.9910"
+        }
+      ]
+    },
+    {
+      "ply": 35,
+      "side": "black",
+      "actor": "pika",
+      "move": "e8g7",
+      "decision_seconds": 0.9999106000032043,
+      "movetime_ms": 1000,
+      "fen": "1px1kc3/3Rn4/7xp/4p1xNx/4b4/6B1P/2P1C4/6P2/9/X1XK1XX1X b A1C1P2N1r2a1c1p1 0 18",
+      "legal_searchmoves": [
+        "b9b8",
+        "c9a7",
+        "f9f8",
+        "f9f7",
+        "f9f6",
+        "f9f5",
+        "f9f4",
+        "f9f3",
+        "f9f2",
+        "f9f1",
+        "f9g9",
+        "f9h9",
+        "f9i9",
+        "e8d6",
+        "e8f6",
+        "e8g9",
+        "e8g7",
+        "h7h8",
+        "h7h9",
+        "h7g7",
+        "h7f7",
+        "h7e7",
+        "h7d7",
+        "h7c7",
+        "h7b7",
+        "h7a7",
+        "g6g5",
+        "i6i5",
+        "e5c7",
+        "e5g7",
+        "e5c3",
+        "e5g3"
+      ],
+      "last_info": "info depth 20 seldepth 22 multipv 1 score cp -1643 nodes 1232931 nps 1231699 hashfull 463 tbhits 0 time 1001 pv e8g7 g4e6 g6g5 c3c4"
+    },
+    {
+      "ply": 36,
+      "side": "red",
+      "actor": "search",
+      "move": "g4e6",
+      "decision_seconds": 1.0167182000004686,
+      "movetime_ms": 1000,
+      "simulations": 7808,
+      "nn_evals": 2831,
+      "nn_us": 910923,
+      "node_visit_leaves": 2876,
+      "transposition_stops": 4932,
+      "feedback": {
+        "submissions": "244",
+        "early": "0",
+        "polls": "8020",
+        "wait_us": "632669",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "g4e6",
+          "visits": "4496",
+          "mean": "0.9884",
+          "stddev": "0.0000",
+          "score": "0.9884"
+        },
+        {
+          "move": "g0e2",
+          "visits": "1002",
+          "mean": "0.9824",
+          "stddev": "0.0000",
+          "score": "0.9824"
+        },
+        {
+          "move": "d8h8",
+          "visits": "801",
+          "mean": "0.9777",
+          "stddev": "0.0000",
+          "score": "0.9777"
+        },
+        {
+          "move": "f0e1",
+          "visits": "777",
+          "mean": "0.9846",
+          "stddev": "0.0000",
+          "score": "0.9846"
+        },
+        {
+          "move": "d8g8",
+          "visits": "172",
+          "mean": "0.9713",
+          "stddev": "0.0000",
+          "score": "0.9713"
+        }
+      ]
+    },
+    {
+      "ply": 37,
+      "side": "black",
+      "actor": "pika",
+      "move": "g6g5",
+      "decision_seconds": 0.9995494000031613,
+      "movetime_ms": 1000,
+      "fen": "1px1kc3/3R5/6nxp/4B1xNx/4b4/8P/2P1C4/6P2/9/X1XK1XX1X b A1C1P2N1r2a1c1p1 0 19",
+      "legal_searchmoves": [
+        "b9b8",
+        "c9a7",
+        "f9f8",
+        "f9f7",
+        "f9f6",
+        "f9f5",
+        "f9f4",
+        "f9f3",
+        "f9f2",
+        "f9f1",
+        "f9g9",
+        "f9h9",
+        "f9i9",
+        "g7h9",
+        "g7e8",
+        "g7e6",
+        "h7h8",
+        "h7h9",
+        "g6g5",
+        "i6i5"
+      ],
+      "last_info": "info depth 18 seldepth 23 multipv 1 score cp -1745 nodes 1481816 nps 1480335 hashfull 591 tbhits 0 time 1001 pv g6g5 c3c4 b9b8 e3a3 b8b7 a3a9 c9a7 a9f9 g7f9 d8d9"
+    },
+    {
+      "ply": 38,
+      "side": "red",
+      "actor": "search",
+      "move": "e6g4",
+      "decision_seconds": 1.0144555000006221,
+      "movetime_ms": 1000,
+      "simulations": 8385,
+      "nn_evals": 2929,
+      "nn_us": 918908,
+      "node_visit_leaves": 3065,
+      "transposition_stops": 5320,
+      "feedback": {
+        "submissions": "263",
+        "early": "1",
+        "polls": "8611",
+        "wait_us": "622187",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e6g4",
+          "visits": "2796",
+          "mean": "0.9672",
+          "stddev": "0.0000",
+          "score": "0.9672"
+        },
+        {
+          "move": "e6c4",
+          "visits": "2287",
+          "mean": "0.9716",
+          "stddev": "0.0000",
+          "score": "0.9716"
+        },
+        {
+          "move": "f0e1",
+          "visits": "1050",
+          "mean": "0.9783",
+          "stddev": "0.0000",
+          "score": "0.9783"
+        },
+        {
+          "move": "g0e2",
+          "visits": "970",
+          "mean": "0.9663",
+          "stddev": "0.0000",
+          "score": "0.9663"
+        },
+        {
+          "move": "e6g8",
+          "visits": "424",
+          "mean": "0.9554",
+          "stddev": "0.0000",
+          "score": "0.9554"
+        }
+      ]
+    },
+    {
+      "ply": 39,
+      "side": "black",
+      "actor": "pika",
+      "move": "e5c3",
+      "decision_seconds": 0.9996056999952998,
+      "movetime_ms": 1000,
+      "fen": "1px1kc3/3R5/6nxp/7Nx/4b1r2/6B1P/2P1C4/6P2/9/X1XK1XX1X b A1C1P2N1r1a1c1p1 2 20",
+      "legal_searchmoves": [
+        "g7e8",
+        "g7e6",
+        "e5c7",
+        "e5c3",
+        "e5g3"
+      ],
+      "last_info": "info depth 35 seldepth 17 multipv 1 score cp -1609 nodes 1399482 nps 1398083 hashfull 552 tbhits 0 time 1001 pv e5c3 c0e2"
+    },
+    {
+      "ply": 40,
+      "side": "red",
+      "actor": "search",
+      "move": "g4e6",
+      "decision_seconds": 1.0101614000013797,
+      "movetime_ms": 1000,
+      "simulations": 8319,
+      "nn_evals": 2772,
+      "nn_us": 915310,
+      "node_visit_leaves": 3256,
+      "transposition_stops": 5063,
+      "feedback": {
+        "submissions": "260",
+        "early": "0",
+        "polls": "8548",
+        "wait_us": "622964",
+        "peak_pending": "63",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "g4e6",
+          "visits": "3841",
+          "mean": "0.9587",
+          "stddev": "0.0000",
+          "score": "0.9587"
+        },
+        {
+          "move": "g0e2",
+          "visits": "2485",
+          "mean": "0.9555",
+          "stddev": "0.0000",
+          "score": "0.9555"
+        },
+        {
+          "move": "e3e0",
+          "visits": "999",
+          "mean": "0.9638",
+          "stddev": "0.0000",
+          "score": "0.9638"
+        },
+        {
+          "move": "d8d6",
+          "visits": "695",
+          "mean": "0.9683",
+          "stddev": "0.0000",
+          "score": "0.9683"
+        },
+        {
+          "move": "c0e2",
+          "visits": "94",
+          "mean": "0.9314",
+          "stddev": "0.0000",
+          "score": "0.9314"
+        }
+      ]
+    },
+    {
+      "ply": 41,
+      "side": "black",
+      "actor": "pika",
+      "move": "g5e5",
+      "decision_seconds": 1.0008828000063659,
+      "movetime_ms": 1000,
+      "fen": "1px1kc3/3R5/6nxp/4B2Nx/6r2/8P/2b1C4/6P2/9/X1XK1XX1X b A1C1P2N1r1a1c1p1 1 21",
+      "legal_searchmoves": [
+        "g7e8",
+        "g5e5",
+        "c3e5"
+      ],
+      "last_info": "info depth 19 seldepth 21 multipv 1 score cp -1119 nodes 1586188 nps 1583021 hashfull 566 tbhits 0 time 1002 pv g5e5 h6g4 e5e3 g4e3 g7e6 d8d7 e6f8 d7d3 c3e5 f0e1"
+    },
+    {
+      "ply": 42,
+      "side": "red",
+      "actor": "search",
+      "move": "e3e0",
+      "decision_seconds": 1.0138330999980099,
+      "movetime_ms": 1000,
+      "simulations": 8288,
+      "nn_evals": 2962,
+      "nn_us": 916187,
+      "node_visit_leaves": 2978,
+      "transposition_stops": 5310,
+      "feedback": {
+        "submissions": "259",
+        "early": "1",
+        "polls": "8514",
+        "wait_us": "644542",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e3e0",
+          "visits": "3174",
+          "mean": "0.9679",
+          "stddev": "0.0000",
+          "score": "0.9679"
+        },
+        {
+          "move": "h6g4",
+          "visits": "3035",
+          "mean": "0.9687",
+          "stddev": "0.0000",
+          "score": "0.9687"
+        },
+        {
+          "move": "e3e2",
+          "visits": "1111",
+          "mean": "0.9526",
+          "stddev": "0.0000",
+          "score": "0.9526"
+        },
+        {
+          "move": "d8d3",
+          "visits": "477",
+          "mean": "0.9427",
+          "stddev": "0.0000",
+          "score": "0.9427"
+        },
+        {
+          "move": "g0e2",
+          "visits": "251",
+          "mean": "0.9317",
+          "stddev": "0.0000",
+          "score": "0.9317"
+        }
+      ]
+    },
+    {
+      "ply": 43,
+      "side": "black",
+      "actor": "pika",
+      "move": "f9g9",
+      "decision_seconds": 0.9999201000027824,
+      "movetime_ms": 1000,
+      "fen": "1px1kc3/3R5/6nxp/4B2Nx/4r4/8P/2b6/6P2/9/X1XKCXX1X b A1C1P2N1r1a1c1p1 3 22",
+      "legal_searchmoves": [
+        "b9b8",
+        "c9a7",
+        "f9f8",
+        "f9f7",
+        "f9f6",
+        "f9f5",
+        "f9f4",
+        "f9f3",
+        "f9f2",
+        "f9f1",
+        "f9g9",
+        "f9h9",
+        "f9i9",
+        "g7h9",
+        "g7f5",
+        "g7h5",
+        "g7e8",
+        "g7e6",
+        "h7h8",
+        "h7h9",
+        "i6i5",
+        "e5e4",
+        "e5e3",
+        "e5e2",
+        "e5e1",
+        "e5e0",
+        "c3a5",
+        "c3a1",
+        "c3e1"
+      ],
+      "last_info": "info depth 20 seldepth 18 multipv 1 score cp -978 nodes 1429464 nps 1428035 hashfull 547 tbhits 0 time 1001 pv f9g9 d8g8 c9e7 g8g9"
+    },
+    {
+      "ply": 44,
+      "side": "red",
+      "actor": "search",
+      "move": "g0e2",
+      "decision_seconds": 1.0145718999992823,
+      "movetime_ms": 1000,
+      "simulations": 8092,
+      "nn_evals": 2933,
+      "nn_us": 904837,
+      "node_visit_leaves": 2962,
+      "transposition_stops": 5130,
+      "feedback": {
+        "submissions": "253",
+        "early": "2",
+        "polls": "8295",
+        "wait_us": "605422",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "g0e2",
+          "visits": "5504",
+          "mean": "0.9496",
+          "stddev": "0.0000",
+          "score": "0.9496"
+        },
+        {
+          "move": "c0e2",
+          "visits": "1580",
+          "mean": "0.9531",
+          "stddev": "0.0000",
+          "score": "0.9531"
+        },
+        {
+          "move": "d8g8",
+          "visits": "553",
+          "mean": "0.9168",
+          "stddev": "0.0000",
+          "score": "0.9168"
+        },
+        {
+          "move": "f0e1",
+          "visits": "182",
+          "mean": "0.9358",
+          "stddev": "0.0000",
+          "score": "0.9358"
+        },
+        {
+          "move": "e0e2",
+          "visits": "21",
+          "mean": "0.9132",
+          "stddev": "0.0000",
+          "score": "0.9132"
+        }
+      ]
+    },
+    {
+      "ply": 45,
+      "side": "black",
+      "actor": "pika",
+      "move": "e5g5",
+      "decision_seconds": 1.0008595999970566,
+      "movetime_ms": 1000,
+      "fen": "1px1k1c2/3R5/6nxp/4B2Nx/4r4/8P/2b6/4A1P2/9/X1XKCX2X b C1P2N1r1a1c1p1 5 23",
+      "legal_searchmoves": [
+        "b9b8",
+        "c9a7",
+        "e9f9",
+        "g9g8",
+        "g9g2",
+        "g9f9",
+        "g9h9",
+        "g9i9",
+        "g7f9",
+        "g7h9",
+        "g7f5",
+        "g7h5",
+        "g7e8",
+        "g7e6",
+        "h7h8",
+        "h7h9",
+        "i6i5",
+        "e5e6",
+        "e5e4",
+        "e5e3",
+        "e5e2",
+        "e5d5",
+        "e5c5",
+        "e5b5",
+        "e5a5",
+        "e5f5",
+        "e5g5",
+        "e5h5",
+        "e5i5",
+        "c3a5",
+        "c3a1",
+        "c3e1"
+      ],
+      "last_info": "info depth 20 seldepth 17 multipv 1 score cp -1039 nodes 1186842 nps 1185656 hashfull 489 tbhits 0 time 1001 pv e5g5 e6g4 c3e5 e2f3"
+    },
+    {
+      "ply": 46,
+      "side": "red",
+      "actor": "search",
+      "move": "e2f3",
+      "decision_seconds": 1.0117531000068993,
+      "movetime_ms": 1000,
+      "simulations": 7607,
+      "nn_evals": 3015,
+      "nn_us": 889425,
+      "node_visit_leaves": 3146,
+      "transposition_stops": 4461,
+      "feedback": {
+        "submissions": "238",
+        "early": "1",
+        "polls": "7812",
+        "wait_us": "557520",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e2f3",
+          "visits": "1899",
+          "mean": "0.9618",
+          "stddev": "0.0000",
+          "score": "0.9618"
+        },
+        {
+          "move": "e6g8",
+          "visits": "1729",
+          "mean": "0.9754",
+          "stddev": "0.0000",
+          "score": "0.9754"
+        },
+        {
+          "move": "e6g4",
+          "visits": "1464",
+          "mean": "0.9531",
+          "stddev": "0.0000",
+          "score": "0.9531"
+        },
+        {
+          "move": "e6c4",
+          "visits": "1159",
+          "mean": "0.9570",
+          "stddev": "0.0000",
+          "score": "0.9570"
+        },
+        {
+          "move": "e6c8",
+          "visits": "314",
+          "mean": "0.9584",
+          "stddev": "0.0000",
+          "score": "0.9584"
+        }
+      ]
+    },
+    {
+      "ply": 47,
+      "side": "black",
+      "actor": "pika",
+      "move": "e9f9",
+      "decision_seconds": 1.0007297999982256,
+      "movetime_ms": 1000,
+      "fen": "1px1k1c2/3R5/6nxp/4B2Nx/6r2/8P/2b2A3/6P2/9/X1XKCX2X b C1P2N1r1a1c1p1 7 24",
+      "legal_searchmoves": [
+        "e9f9",
+        "g7e8",
+        "g5e5",
+        "c3e5",
+        "c3e1"
+      ],
+      "last_info": "info depth 23 seldepth 23 multipv 1 score cp -925 nodes 1242938 nps 1241696 hashfull 511 tbhits 0 time 1001 pv e9f9 e0e2 g9h9 e2f2 f9e9 h6f7 h7f7"
+    },
+    {
+      "ply": 48,
+      "side": "red",
+      "actor": "search",
+      "move": "e0e2",
+      "decision_seconds": 1.0129142000005231,
+      "movetime_ms": 1000,
+      "simulations": 7744,
+      "nn_evals": 3349,
+      "nn_us": 897370,
+      "node_visit_leaves": 3355,
+      "transposition_stops": 4389,
+      "feedback": {
+        "submissions": "242",
+        "early": "3",
+        "polls": "7946",
+        "wait_us": "590530",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e0e2",
+          "visits": "3392",
+          "mean": "0.9790",
+          "stddev": "0.0000",
+          "score": "0.9790"
+        },
+        {
+          "move": "c0e2",
+          "visits": "894",
+          "mean": "0.9310",
+          "stddev": "0.0000",
+          "score": "0.9310"
+        },
+        {
+          "move": "e6g8",
+          "visits": "629",
+          "mean": "0.9467",
+          "stddev": "0.0000",
+          "score": "0.9467"
+        },
+        {
+          "move": "f0e1",
+          "visits": "597",
+          "mean": "0.9655",
+          "stddev": "0.0000",
+          "score": "0.9655"
+        },
+        {
+          "move": "e6c4",
+          "visits": "500",
+          "mean": "0.9595",
+          "stddev": "0.0000",
+          "score": "0.9595"
+        }
+      ]
+    },
+    {
+      "ply": 49,
+      "side": "black",
+      "actor": "pika",
+      "move": "g9h9",
+      "decision_seconds": 1.0005868000007467,
+      "movetime_ms": 1000,
+      "fen": "1px2kc2/3R5/6nxp/4B2Nx/6r2/8P/2b2A3/4C1P2/9/X1XK1X2X b C1P2N1r1a1c1p1 9 25",
+      "legal_searchmoves": [
+        "b9b8",
+        "c9a7",
+        "g9g8",
+        "g9h9",
+        "g9i9",
+        "g7h9",
+        "g7f5",
+        "g7h5",
+        "g7e8",
+        "g7e6",
+        "h7h8",
+        "h7h9",
+        "i6i5",
+        "g5g6",
+        "g5g4",
+        "g5g3",
+        "g5g2",
+        "g5f5",
+        "g5e5",
+        "g5d5",
+        "g5c5",
+        "g5b5",
+        "g5a5",
+        "g5h5",
+        "g5i5",
+        "c3a5",
+        "c3e5",
+        "c3a1",
+        "c3e1"
+      ],
+      "last_info": "info depth 19 seldepth 21 multipv 1 score cp -1209 upperbound nodes 1296014 nps 1294719 hashfull 533 tbhits 0 time 1001 pv g9h9 d8h8"
+    },
+    {
+      "ply": 50,
+      "side": "red",
+      "actor": "search",
+      "move": "d8h8",
+      "decision_seconds": 1.0133182999998098,
+      "movetime_ms": 1000,
+      "simulations": 7936,
+      "nn_evals": 2898,
+      "nn_us": 905268,
+      "node_visit_leaves": 2897,
+      "transposition_stops": 5039,
+      "feedback": {
+        "submissions": "248",
+        "early": "0",
+        "polls": "8152",
+        "wait_us": "606985",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "d8h8",
+          "visits": "2719",
+          "mean": "0.9802",
+          "stddev": "0.0000",
+          "score": "0.9802"
+        },
+        {
+          "move": "h6g4",
+          "visits": "2586",
+          "mean": "0.9706",
+          "stddev": "0.0000",
+          "score": "0.9706"
+        },
+        {
+          "move": "e2f2",
+          "visits": "2054",
+          "mean": "0.9698",
+          "stddev": "0.0000",
+          "score": "0.9698"
+        },
+        {
+          "move": "d8g8",
+          "visits": "149",
+          "mean": "0.9239",
+          "stddev": "0.0000",
+          "score": "0.9239"
+        },
+        {
+          "move": "h6f7",
+          "visits": "118",
+          "mean": "0.9349",
+          "stddev": "0.0000",
+          "score": "0.9349"
+        }
+      ]
+    },
+    {
+      "ply": 51,
+      "side": "black",
+      "actor": "pika",
+      "move": "g5d5",
+      "decision_seconds": 1.0000233000027947,
+      "movetime_ms": 1000,
+      "fen": "1px2k1c1/7R1/6nxp/4B2Nx/6r2/8P/2b2A3/4C1P2/9/X1XK1X2X b C1P2N1r1a1c1p1 11 26",
+      "legal_searchmoves": [
+        "b9b8",
+        "c9a7",
+        "c9e7",
+        "h9g9",
+        "h9i9",
+        "g7f5",
+        "g7h5",
+        "g7e8",
+        "g7e6",
+        "i6i5",
+        "g5g6",
+        "g5g4",
+        "g5g3",
+        "g5g2",
+        "g5f5",
+        "g5e5",
+        "g5d5",
+        "g5c5",
+        "g5b5",
+        "g5a5",
+        "g5h5",
+        "g5i5",
+        "c3a5",
+        "c3e5",
+        "c3a1",
+        "c3e1"
+      ],
+      "last_info": "info depth 18 seldepth 23 multipv 1 score cp -1507 nodes 1325858 nps 1324533 hashfull 514 tbhits 0 time 1001 pv g5d5 d0e0 c9e7 e6g8"
+    },
+    {
+      "ply": 52,
+      "side": "red",
+      "actor": "search",
+      "move": "d0e0",
+      "decision_seconds": 1.0078046999988146,
+      "movetime_ms": 1000,
+      "simulations": 8154,
+      "nn_evals": 1771,
+      "nn_us": 923855,
+      "node_visit_leaves": 1772,
+      "transposition_stops": 6382,
+      "feedback": {
+        "submissions": "255",
+        "early": "0",
+        "polls": "8378",
+        "wait_us": "708016",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "d0e0",
+          "visits": "8151",
+          "mean": "0.9809",
+          "stddev": "0.0000",
+          "score": "0.9809"
+        },
+        {
+          "move": "e2d2",
+          "visits": "3",
+          "mean": "0.4964",
+          "stddev": "0.0000",
+          "score": "0.4964"
+        }
+      ]
+    },
+    {
+      "ply": 53,
+      "side": "black",
+      "actor": "pika",
+      "move": "c9e7",
+      "decision_seconds": 1.000474899999972,
+      "movetime_ms": 1000,
+      "fen": "1px2k1c1/7R1/6nxp/4B2Nx/3r5/8P/2b2A3/4C1P2/9/X1X1KX2X b C1P2N1r1a1c1p1 13 27",
+      "legal_searchmoves": [
+        "b9b8",
+        "c9a7",
+        "c9e7",
+        "h9g9",
+        "h9i9",
+        "g7f5",
+        "g7h5",
+        "g7e8",
+        "g7e6",
+        "i6i5",
+        "d5d6",
+        "d5d7",
+        "d5d8",
+        "d5d9",
+        "d5d4",
+        "d5d3",
+        "d5d2",
+        "d5d1",
+        "d5d0",
+        "d5c5",
+        "d5b5",
+        "d5a5",
+        "d5e5",
+        "d5f5",
+        "d5g5",
+        "d5h5",
+        "d5i5",
+        "c3a5",
+        "c3e5",
+        "c3a1",
+        "c3e1"
+      ],
+      "last_info": "info depth 19 seldepth 30 multipv 1 score cp -1648 nodes 1416824 nps 1415408 hashfull 531 tbhits 0 time 1001 pv c9e7 e6g8 h9g9 h8h7 i6i5 i4i5"
+    },
+    {
+      "ply": 54,
+      "side": "red",
+      "actor": "search",
+      "move": "h8h7",
+      "decision_seconds": 1.0100696999943466,
+      "movetime_ms": 1000,
+      "simulations": 8352,
+      "nn_evals": 1833,
+      "nn_us": 914940,
+      "node_visit_leaves": 1844,
+      "transposition_stops": 6508,
+      "feedback": {
+        "submissions": "255",
+        "early": "0",
+        "polls": "8383",
+        "wait_us": "693162",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "h8h7",
+          "visits": "6297",
+          "mean": "0.9938",
+          "stddev": "0.0000",
+          "score": "0.9938"
+        },
+        {
+          "move": "e2f2",
+          "visits": "811",
+          "mean": "0.9925",
+          "stddev": "0.0000",
+          "score": "0.9925"
+        },
+        {
+          "move": "e6g4",
+          "visits": "311",
+          "mean": "0.9939",
+          "stddev": "0.0000",
+          "score": "0.9939"
+        },
+        {
+          "move": "e6g8",
+          "visits": "267",
+          "mean": "0.9960",
+          "stddev": "0.0000",
+          "score": "0.9960"
+        },
+        {
+          "move": "h8g8",
+          "visits": "213",
+          "mean": "0.9877",
+          "stddev": "0.0000",
+          "score": "0.9877"
+        }
+      ]
+    },
+    {
+      "ply": 55,
+      "side": "black",
+      "actor": "pika",
+      "move": "h9h6",
+      "decision_seconds": 1.0005124999952386,
+      "movetime_ms": 1000,
+      "fen": "1p3k1c1/9/4p1nRp/4B2Nx/3r5/8P/2b2A3/4C1P2/9/X1X1KX2X b C1P2N1r1a1c1 0 28",
+      "legal_searchmoves": [
+        "b9b8",
+        "f9f8",
+        "f9e9",
+        "h9h8",
+        "h9h6",
+        "h9g9",
+        "h9i9",
+        "e7e6",
+        "g7f5",
+        "g7h5",
+        "g7e8",
+        "g7e6",
+        "i6i5",
+        "d5d6",
+        "d5d7",
+        "d5d8",
+        "d5d9",
+        "d5d4",
+        "d5d3",
+        "d5d2",
+        "d5d1",
+        "d5d0",
+        "d5c5",
+        "d5b5",
+        "d5a5",
+        "d5e5",
+        "d5f5",
+        "d5g5",
+        "d5h5",
+        "d5i5",
+        "c3a5",
+        "c3e5",
+        "c3a1",
+        "c3e1"
+      ],
+      "last_info": "info depth 20 seldepth 30 multipv 1 score cp -1924 nodes 1355968 nps 1354613 hashfull 525 tbhits 0 time 1001 pv h9h6 h7h6 g7f5 h6h9"
+    },
+    {
+      "ply": 56,
+      "side": "red",
+      "actor": "search",
+      "move": "h7g7",
+      "decision_seconds": 1.0129238000008627,
+      "movetime_ms": 1000,
+      "simulations": 7869,
+      "nn_evals": 3227,
+      "nn_us": 906817,
+      "node_visit_leaves": 3263,
+      "transposition_stops": 4606,
+      "feedback": {
+        "submissions": "246",
+        "early": "0",
+        "polls": "8084",
+        "wait_us": "625268",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "h7g7",
+          "visits": "4725",
+          "mean": "0.9936",
+          "stddev": "0.0000",
+          "score": "0.9936"
+        },
+        {
+          "move": "h7h6",
+          "visits": "2110",
+          "mean": "0.9903",
+          "stddev": "0.0000",
+          "score": "0.9903"
+        },
+        {
+          "move": "e2f2",
+          "visits": "296",
+          "mean": "0.9928",
+          "stddev": "0.0000",
+          "score": "0.9928"
+        },
+        {
+          "move": "e6g4",
+          "visits": "208",
+          "mean": "0.9958",
+          "stddev": "0.0000",
+          "score": "0.9958"
+        },
+        {
+          "move": "e6g8",
+          "visits": "143",
+          "mean": "0.9953",
+          "stddev": "0.0000",
+          "score": "0.9953"
+        }
+      ]
+    },
+    {
+      "ply": 57,
+      "side": "black",
+      "actor": "pika",
+      "move": "f9f8",
+      "decision_seconds": 0.9999463000058313,
+      "movetime_ms": 1000,
+      "fen": "1p3k3/9/4p1R1p/4B2cx/3r5/8P/2b2A3/4C1P2/9/X1X1KX2X b C1P2N1r1a1c1 0 29",
+      "legal_searchmoves": [
+        "b9b8",
+        "f9f8",
+        "f9e9",
+        "e7e6",
+        "h6h7",
+        "h6h8",
+        "h6h9",
+        "h6h5",
+        "h6h4",
+        "h6h3",
+        "h6h2",
+        "h6h1",
+        "h6h0",
+        "h6g6",
+        "h6f6",
+        "i6i5",
+        "d5d6",
+        "d5d7",
+        "d5d8",
+        "d5d9",
+        "d5d4",
+        "d5d3",
+        "d5d2",
+        "d5d1",
+        "d5d0",
+        "d5c5",
+        "d5b5",
+        "d5a5",
+        "d5e5",
+        "d5f5",
+        "d5g5",
+        "d5h5",
+        "d5i5",
+        "c3a5",
+        "c3e5",
+        "c3a1",
+        "c3e1"
+      ],
+      "last_info": "info depth 20 seldepth 22 multipv 1 score cp -1965 nodes 1397167 nps 1395771 hashfull 530 tbhits 0 time 1001 pv f9f8 g7e7 d5e5 e7i7 i6i5 i7i5"
+    },
+    {
+      "ply": 58,
+      "side": "red",
+      "actor": "search",
+      "move": "g7e7",
+      "decision_seconds": 1.0120472000053269,
+      "movetime_ms": 1000,
+      "simulations": 7779,
+      "nn_evals": 3306,
+      "nn_us": 904388,
+      "node_visit_leaves": 3312,
+      "transposition_stops": 4467,
+      "feedback": {
+        "submissions": "244",
+        "early": "0",
+        "polls": "7992",
+        "wait_us": "615920",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "g7e7",
+          "visits": "2876",
+          "mean": "0.9978",
+          "stddev": "0.0000",
+          "score": "0.9978"
+        },
+        {
+          "move": "g7g8",
+          "visits": "1481",
+          "mean": "0.9953",
+          "stddev": "0.0000",
+          "score": "0.9953"
+        },
+        {
+          "move": "g7g6",
+          "visits": "682",
+          "mean": "0.9938",
+          "stddev": "0.0000",
+          "score": "0.9938"
+        },
+        {
+          "move": "e2f2",
+          "visits": "626",
+          "mean": "0.9957",
+          "stddev": "0.0000",
+          "score": "0.9957"
+        },
+        {
+          "move": "f0e1",
+          "visits": "488",
+          "mean": "0.9973",
+          "stddev": "0.0000",
+          "score": "0.9973"
+        }
+      ]
+    },
+    {
+      "ply": 59,
+      "side": "black",
+      "actor": "pika",
+      "move": "d5d2",
+      "decision_seconds": 1.001134700003604,
+      "movetime_ms": 1000,
+      "fen": "1p7/5k3/4R3p/4B2cx/3r5/8P/2b2A3/4C1P2/9/X1X1KX2X b C1P2N1r1a1c1 0 30",
+      "legal_searchmoves": [
+        "b9b8",
+        "f8f9",
+        "h6h7",
+        "h6h8",
+        "h6h9",
+        "h6h5",
+        "h6h4",
+        "h6h3",
+        "h6h2",
+        "h6h1",
+        "h6h0",
+        "h6g6",
+        "h6f6",
+        "i6i5",
+        "d5d6",
+        "d5d7",
+        "d5d8",
+        "d5d9",
+        "d5d4",
+        "d5d3",
+        "d5d2",
+        "d5d1",
+        "d5d0",
+        "d5c5",
+        "d5b5",
+        "d5a5",
+        "d5e5",
+        "d5f5",
+        "d5g5",
+        "d5h5",
+        "d5i5",
+        "c3a5",
+        "c3e5",
+        "c3a1",
+        "c3e1"
+      ],
+      "last_info": "info depth 20 seldepth 23 multipv 1 score cp -2012 nodes 1349582 nps 1348233 hashfull 540 tbhits 0 time 1001 pv d5d2 e7h7 i6i5"
+    },
+    {
+      "ply": 60,
+      "side": "red",
+      "actor": "search",
+      "move": "f0e1",
+      "decision_seconds": 1.0140093000009074,
+      "movetime_ms": 1000,
+      "simulations": 7878,
+      "nn_evals": 3311,
+      "nn_us": 902732,
+      "node_visit_leaves": 3342,
+      "transposition_stops": 4536,
+      "feedback": {
+        "submissions": "247",
+        "early": "1",
+        "polls": "8090",
+        "wait_us": "620795",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "f0e1",
+          "visits": "2337",
+          "mean": "0.9986",
+          "stddev": "0.0000",
+          "score": "0.9986"
+        },
+        {
+          "move": "e7e8",
+          "visits": "1488",
+          "mean": "0.9980",
+          "stddev": "0.0000",
+          "score": "0.9980"
+        },
+        {
+          "move": "e7c7",
+          "visits": "831",
+          "mean": "0.9969",
+          "stddev": "0.0000",
+          "score": "0.9969"
+        },
+        {
+          "move": "e6g4",
+          "visits": "703",
+          "mean": "0.9980",
+          "stddev": "0.0000",
+          "score": "0.9980"
+        },
+        {
+          "move": "e6g8",
+          "visits": "612",
+          "mean": "0.9978",
+          "stddev": "0.0000",
+          "score": "0.9978"
+        }
+      ]
+    },
+    {
+      "ply": 61,
+      "side": "black",
+      "actor": "pika",
+      "move": "h6h5",
+      "decision_seconds": 0.9994399999995949,
+      "movetime_ms": 1000,
+      "fen": "1p7/5k3/4R3p/4B2cx/9/8P/2b2A3/3rC1P2/4N4/X1X1K3X b C1P2r1a1c1 2 31",
+      "legal_searchmoves": [
+        "b9b8",
+        "f8f9",
+        "h6h7",
+        "h6h8",
+        "h6h9",
+        "h6h5",
+        "h6h4",
+        "h6h3",
+        "h6h2",
+        "h6h1",
+        "h6h0",
+        "h6g6",
+        "h6f6",
+        "i6i5",
+        "c3a5",
+        "c3e5",
+        "c3a1",
+        "d2d3",
+        "d2d4",
+        "d2d5",
+        "d2d6",
+        "d2d7",
+        "d2d8",
+        "d2d9",
+        "d2d1",
+        "d2d0",
+        "d2c2",
+        "d2b2",
+        "d2a2",
+        "d2e2"
+      ],
+      "last_info": "info depth 24 seldepth 18 multipv 1 score cp -2203 upperbound nodes 1336475 nps 1335139 hashfull 543 tbhits 0 time 1001 pv h6h5 e7e8"
+    },
+    {
+      "ply": 62,
+      "side": "red",
+      "actor": "search",
+      "move": "e7e8",
+      "decision_seconds": 1.0131733999951393,
+      "movetime_ms": 1000,
+      "simulations": 7732,
+      "nn_evals": 4025,
+      "nn_us": 902481,
+      "node_visit_leaves": 4045,
+      "transposition_stops": 3687,
+      "feedback": {
+        "submissions": "242",
+        "early": "1",
+        "polls": "7942",
+        "wait_us": "581912",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e7e8",
+          "visits": "2212",
+          "mean": "0.9981",
+          "stddev": "0.0000",
+          "score": "0.9981"
+        },
+        {
+          "move": "e7c7",
+          "visits": "1382",
+          "mean": "0.9988",
+          "stddev": "0.0000",
+          "score": "0.9988"
+        },
+        {
+          "move": "e6g8",
+          "visits": "682",
+          "mean": "0.9980",
+          "stddev": "0.0000",
+          "score": "0.9980"
+        },
+        {
+          "move": "e6c4",
+          "visits": "645",
+          "mean": "0.9987",
+          "stddev": "0.0000",
+          "score": "0.9987"
+        },
+        {
+          "move": "e6g4",
+          "visits": "639",
+          "mean": "0.9986",
+          "stddev": "0.0000",
+          "score": "0.9986"
+        }
+      ]
+    },
+    {
+      "ply": 63,
+      "side": "black",
+      "actor": "pika",
+      "move": "f8f9",
+      "decision_seconds": 0.9999986999973771,
+      "movetime_ms": 1000,
+      "fen": "1p7/4Rk3/8p/4B3x/7c1/8P/2b2A3/3rC1P2/4N4/X1X1K3X b C1P2r1a1c1 4 32",
+      "legal_searchmoves": [
+        "f8f9",
+        "f8f7"
+      ],
+      "last_info": "info depth 23 seldepth 31 multipv 1 score cp -2174 nodes 1344343 nps 1343000 hashfull 526 tbhits 0 time 1001 pv f8f9 e8e9 f9f8 e9c9 c3e5 c9h9"
+    },
+    {
+      "ply": 64,
+      "side": "red",
+      "actor": "search",
+      "move": "e8e9",
+      "decision_seconds": 1.0130696000051103,
+      "movetime_ms": 1000,
+      "simulations": 7718,
+      "nn_evals": 3852,
+      "nn_us": 900300,
+      "node_visit_leaves": 3890,
+      "transposition_stops": 3828,
+      "feedback": {
+        "submissions": "242",
+        "early": "0",
+        "polls": "7929",
+        "wait_us": "596334",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e8e9",
+          "visits": "1652",
+          "mean": "0.9931",
+          "stddev": "0.0000",
+          "score": "0.9931"
+        },
+        {
+          "move": "e8c8",
+          "visits": "1624",
+          "mean": "0.9988",
+          "stddev": "0.0000",
+          "score": "0.9988"
+        },
+        {
+          "move": "e8e7",
+          "visits": "963",
+          "mean": "0.9959",
+          "stddev": "0.0000",
+          "score": "0.9959"
+        },
+        {
+          "move": "e6g4",
+          "visits": "782",
+          "mean": "0.9985",
+          "stddev": "0.0000",
+          "score": "0.9985"
+        },
+        {
+          "move": "e6g8",
+          "visits": "740",
+          "mean": "0.9982",
+          "stddev": "0.0000",
+          "score": "0.9982"
+        }
+      ]
+    },
+    {
+      "ply": 65,
+      "side": "black",
+      "actor": "pika",
+      "move": "f9f8",
+      "decision_seconds": 1.0007048000043142,
+      "movetime_ms": 1000,
+      "fen": "1p2Rk3/9/8p/4B3x/7c1/8P/2b2A3/3rC1P2/4N4/X1X1K3X b C1P2r1a1c1 6 33",
+      "legal_searchmoves": [
+        "f9f8"
+      ],
+      "last_info": "info depth 21 seldepth 31 multipv 1 score cp -2031 nodes 1435323 nps 1433889 hashfull 536 tbhits 0 time 1001 pv f9f8 e9c9 h5e5 c9c3 f8e8 c3e3 e5e2 f3e2"
+    },
+    {
+      "ply": 66,
+      "side": "red",
+      "actor": "search",
+      "move": "e9e8",
+      "decision_seconds": 1.0141679999942426,
+      "movetime_ms": 1000,
+      "simulations": 7713,
+      "nn_evals": 3970,
+      "nn_us": 904467,
+      "node_visit_leaves": 3979,
+      "transposition_stops": 3734,
+      "feedback": {
+        "submissions": "242",
+        "early": "0",
+        "polls": "7924",
+        "wait_us": "584841",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e9e8",
+          "visits": "2253",
+          "mean": "0.9921",
+          "stddev": "0.0000",
+          "score": "0.9921"
+        },
+        {
+          "move": "e9c9",
+          "visits": "1741",
+          "mean": "0.9988",
+          "stddev": "0.0000",
+          "score": "0.9988"
+        },
+        {
+          "move": "e9b9",
+          "visits": "594",
+          "mean": "0.9972",
+          "stddev": "0.0000",
+          "score": "0.9972"
+        },
+        {
+          "move": "e6g8",
+          "visits": "471",
+          "mean": "0.9983",
+          "stddev": "0.0000",
+          "score": "0.9983"
+        },
+        {
+          "move": "e6g4",
+          "visits": "458",
+          "mean": "0.9983",
+          "stddev": "0.0000",
+          "score": "0.9983"
+        }
+      ]
+    },
+    {
+      "ply": 67,
+      "side": "black",
+      "actor": "pika",
+      "move": "f8f9",
+      "decision_seconds": 1.0005543000006583,
+      "movetime_ms": 1000,
+      "fen": "1p7/4Rk3/8p/4B3x/7c1/8P/2b2A3/3rC1P2/4N4/X1X1K3X b C1P2r1a1c1 8 34",
+      "legal_searchmoves": [
+        "f8f9",
+        "f8f7"
+      ],
+      "last_info": "info depth 20 seldepth 29 multipv 1 score cp -2150 nodes 1298200 nps 1296903 hashfull 520 tbhits 0 time 1001 pv f8f9 e8e9 f9f8 e9c9 h5e5 c9c8 f8f7"
+    },
+    {
+      "ply": 68,
+      "side": "red",
+      "actor": "search",
+      "move": "e8e9",
+      "decision_seconds": 1.0145407000018167,
+      "movetime_ms": 1000,
+      "simulations": 7706,
+      "nn_evals": 3907,
+      "nn_us": 902853,
+      "node_visit_leaves": 3948,
+      "transposition_stops": 3758,
+      "feedback": {
+        "submissions": "241",
+        "early": "1",
+        "polls": "7915",
+        "wait_us": "597717",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e8e9",
+          "visits": "1693",
+          "mean": "0.9930",
+          "stddev": "0.0000",
+          "score": "0.9930"
+        },
+        {
+          "move": "e8c8",
+          "visits": "1598",
+          "mean": "0.9988",
+          "stddev": "0.0000",
+          "score": "0.9988"
+        },
+        {
+          "move": "e8e7",
+          "visits": "1105",
+          "mean": "0.9960",
+          "stddev": "0.0000",
+          "score": "0.9960"
+        },
+        {
+          "move": "e6g4",
+          "visits": "733",
+          "mean": "0.9986",
+          "stddev": "0.0000",
+          "score": "0.9986"
+        },
+        {
+          "move": "e6g8",
+          "visits": "633",
+          "mean": "0.9983",
+          "stddev": "0.0000",
+          "score": "0.9983"
+        }
+      ]
+    },
+    {
+      "ply": 69,
+      "side": "black",
+      "actor": "pika",
+      "move": "f9f8",
+      "decision_seconds": 1.000304799999867,
+      "movetime_ms": 1000,
+      "fen": "1p2Rk3/9/8p/4B3x/7c1/8P/2b2A3/3rC1P2/4N4/X1X1K3X b C1P2r1a1c1 10 35",
+      "legal_searchmoves": [
+        "f9f8"
+      ],
+      "last_info": "info depth 19 seldepth 30 multipv 1 score cp -2556 nodes 1389479 nps 1388090 hashfull 539 tbhits 0 time 1001 pv f9f8 e9c9"
+    },
+    {
+      "ply": 70,
+      "side": "red",
+      "actor": "search",
+      "move": "e9e8",
+      "decision_seconds": 1.0153748000011547,
+      "movetime_ms": 1000,
+      "simulations": 7185,
+      "nn_evals": 3760,
+      "nn_us": 899284,
+      "node_visit_leaves": 3770,
+      "transposition_stops": 3415,
+      "feedback": {
+        "submissions": "225",
+        "early": "4",
+        "polls": "7364",
+        "wait_us": "589311",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e9e8",
+          "visits": "1861",
+          "mean": "0.9898",
+          "stddev": "0.0000",
+          "score": "0.9898"
+        },
+        {
+          "move": "e9c9",
+          "visits": "1559",
+          "mean": "0.9988",
+          "stddev": "0.0000",
+          "score": "0.9988"
+        },
+        {
+          "move": "e9b9",
+          "visits": "707",
+          "mean": "0.9973",
+          "stddev": "0.0000",
+          "score": "0.9973"
+        },
+        {
+          "move": "e6g8",
+          "visits": "424",
+          "mean": "0.9983",
+          "stddev": "0.0000",
+          "score": "0.9983"
+        },
+        {
+          "move": "e6g4",
+          "visits": "394",
+          "mean": "0.9983",
+          "stddev": "0.0000",
+          "score": "0.9983"
+        }
+      ]
+    },
+    {
+      "ply": 71,
+      "side": "black",
+      "actor": "pika",
+      "move": "f8f9",
+      "decision_seconds": 1.000257200001215,
+      "movetime_ms": 1000,
+      "fen": "1p7/4Rk3/8p/4B3x/7c1/8P/2b2A3/3rC1P2/4N4/X1X1K3X b C1P2r1a1c1 12 36",
+      "legal_searchmoves": [
+        "f8f9",
+        "f8f7"
+      ],
+      "last_info": "info depth 20 seldepth 27 multipv 1 score cp -2843 nodes 1368239 nps 1366872 hashfull 525 tbhits 0 time 1001 pv f8f9 e8e9 f9f8 e9c9 h5f5 c9c3 d2d8 c3c5 f5f7 e1c2 b9b8 c5f5 d8d7 i0f0 b8b7 e2f2 b7b6 f5f7 d7f7 f2f7 f8e8 f7f4 e8e9 f0f2 b6b5"
+    },
+    {
+      "ply": 72,
+      "side": "red",
+      "actor": "search",
+      "move": "e8e9",
+      "decision_seconds": 1.014190600006259,
+      "movetime_ms": 1000,
+      "simulations": 7641,
+      "nn_evals": 3918,
+      "nn_us": 900789,
+      "node_visit_leaves": 3958,
+      "transposition_stops": 3683,
+      "feedback": {
+        "submissions": "239",
+        "early": "1",
+        "polls": "7847",
+        "wait_us": "588019",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e8e9",
+          "visits": "1713",
+          "mean": "0.9917",
+          "stddev": "0.0000",
+          "score": "0.9917"
+        },
+        {
+          "move": "e8c8",
+          "visits": "1467",
+          "mean": "0.9988",
+          "stddev": "0.0000",
+          "score": "0.9988"
+        },
+        {
+          "move": "e8e7",
+          "visits": "1112",
+          "mean": "0.9938",
+          "stddev": "0.0000",
+          "score": "0.9938"
+        },
+        {
+          "move": "e6g4",
+          "visits": "679",
+          "mean": "0.9985",
+          "stddev": "0.0000",
+          "score": "0.9985"
+        },
+        {
+          "move": "e6g8",
+          "visits": "646",
+          "mean": "0.9983",
+          "stddev": "0.0000",
+          "score": "0.9983"
+        }
+      ]
+    },
+    {
+      "ply": 73,
+      "side": "black",
+      "actor": "pika",
+      "move": "f9f8",
+      "decision_seconds": 0.9997460000013234,
+      "movetime_ms": 1000,
+      "fen": "1p2Rk3/9/8p/4B3x/7c1/8P/2b2A3/3rC1P2/4N4/X1X1K3X b C1P2r1a1c1 14 37",
+      "legal_searchmoves": [
+        "f9f8"
+      ],
+      "last_info": "info depth 21 seldepth 26 multipv 1 score cp -2708 nodes 1455512 nps 1454057 hashfull 553 tbhits 0 time 1001 pv f9f8 e9e8 f8f9 i0i1 h5e5"
+    },
+    {
+      "ply": 74,
+      "side": "red",
+      "actor": "search",
+      "move": "e9e8",
+      "decision_seconds": 1.0149138999986462,
+      "movetime_ms": 1000,
+      "simulations": 7648,
+      "nn_evals": 3945,
+      "nn_us": 903209,
+      "node_visit_leaves": 3957,
+      "transposition_stops": 3691,
+      "feedback": {
+        "submissions": "239",
+        "early": "0",
+        "polls": "7855",
+        "wait_us": "594654",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e9e8",
+          "visits": "1831",
+          "mean": "0.9880",
+          "stddev": "0.0000",
+          "score": "0.9880"
+        },
+        {
+          "move": "e9c9",
+          "visits": "1614",
+          "mean": "0.9988",
+          "stddev": "0.0000",
+          "score": "0.9988"
+        },
+        {
+          "move": "e9b9",
+          "visits": "1002",
+          "mean": "0.9972",
+          "stddev": "0.0000",
+          "score": "0.9972"
+        },
+        {
+          "move": "e6g8",
+          "visits": "440",
+          "mean": "0.9980",
+          "stddev": "0.0000",
+          "score": "0.9980"
+        },
+        {
+          "move": "e6g4",
+          "visits": "426",
+          "mean": "0.9982",
+          "stddev": "0.0000",
+          "score": "0.9982"
+        }
+      ]
+    },
+    {
+      "ply": 75,
+      "side": "black",
+      "actor": "pika",
+      "move": "f8f9",
+      "decision_seconds": 1.0007781000022078,
+      "movetime_ms": 1000,
+      "fen": "1p7/4Rk3/8p/4B3x/7c1/8P/2b2A3/3rC1P2/4N4/X1X1K3X b C1P2r1a1c1 16 38",
+      "legal_searchmoves": [
+        "f8f9",
+        "f8f7"
+      ],
+      "last_info": "info depth 20 seldepth 25 multipv 1 score cp -2860 nodes 1318336 nps 1317018 hashfull 512 tbhits 0 time 1001 pv f8f9 i0i1"
+    },
+    {
+      "ply": 76,
+      "side": "red",
+      "actor": "search",
+      "move": "e8c8",
+      "decision_seconds": 1.0117093000008026,
+      "movetime_ms": 1000,
+      "simulations": 7776,
+      "nn_evals": 4005,
+      "nn_us": 905626,
+      "node_visit_leaves": 4047,
+      "transposition_stops": 3729,
+      "feedback": {
+        "submissions": "243",
+        "early": "1",
+        "polls": "7986",
+        "wait_us": "596659",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e8c8",
+          "visits": "1621",
+          "mean": "0.9988",
+          "stddev": "0.0000",
+          "score": "0.9988"
+        },
+        {
+          "move": "e8e7",
+          "visits": "1124",
+          "mean": "0.9921",
+          "stddev": "0.0000",
+          "score": "0.9921"
+        },
+        {
+          "move": "e8e9",
+          "visits": "1013",
+          "mean": "0.9765",
+          "stddev": "0.0000",
+          "score": "0.9765"
+        },
+        {
+          "move": "e6g4",
+          "visits": "726",
+          "mean": "0.9984",
+          "stddev": "0.0000",
+          "score": "0.9984"
+        },
+        {
+          "move": "e6g8",
+          "visits": "700",
+          "mean": "0.9982",
+          "stddev": "0.0000",
+          "score": "0.9982"
+        }
+      ]
+    },
+    {
+      "ply": 77,
+      "side": "black",
+      "actor": "pika",
+      "move": "h5e5",
+      "decision_seconds": 0.9999612999963574,
+      "movetime_ms": 1000,
+      "fen": "1p3k3/2R6/8p/4B3x/7c1/8P/2b2A3/3rC1P2/4N4/X1X1K3X b C1P2r1a1c1 18 39",
+      "legal_searchmoves": [
+        "b9b8",
+        "i6i5",
+        "h5h6",
+        "h5h7",
+        "h5h8",
+        "h5h9",
+        "h5h4",
+        "h5h3",
+        "h5h2",
+        "h5h1",
+        "h5h0",
+        "h5g5",
+        "h5f5",
+        "h5e5",
+        "h5d5",
+        "h5c5",
+        "h5b5",
+        "h5a5",
+        "h5i5",
+        "c3a5",
+        "c3e5",
+        "c3a1",
+        "d2d3",
+        "d2d4",
+        "d2d5",
+        "d2d6",
+        "d2d7",
+        "d2d8",
+        "d2d9",
+        "d2d1",
+        "d2d0",
+        "d2c2",
+        "d2b2",
+        "d2a2",
+        "d2e2"
+      ],
+      "last_info": "info depth 20 seldepth 36 multipv 1 score cp -2760 nodes 1466855 nps 1465389 hashfull 562 tbhits 0 time 1001 pv h5e5 c8c9 f9f8 c9c3 d2d5 e6g8 e5e7 c3c7"
+    },
+    {
+      "ply": 78,
+      "side": "red",
+      "actor": "search",
+      "move": "c8c3",
+      "decision_seconds": 1.0119647000028635,
+      "movetime_ms": 1000,
+      "simulations": 7488,
+      "nn_evals": 3888,
+      "nn_us": 902609,
+      "node_visit_leaves": 3895,
+      "transposition_stops": 3593,
+      "feedback": {
+        "submissions": "234",
+        "early": "1",
+        "polls": "7687",
+        "wait_us": "571949",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "c8c3",
+          "visits": "5773",
+          "mean": "0.9989",
+          "stddev": "0.0000",
+          "score": "0.9989"
+        },
+        {
+          "move": "c8c9",
+          "visits": "749",
+          "mean": "0.9987",
+          "stddev": "0.0000",
+          "score": "0.9987"
+        },
+        {
+          "move": "e6g4",
+          "visits": "212",
+          "mean": "0.9979",
+          "stddev": "0.0000",
+          "score": "0.9979"
+        },
+        {
+          "move": "f3e4",
+          "visits": "206",
+          "mean": "0.9974",
+          "stddev": "0.0000",
+          "score": "0.9974"
+        },
+        {
+          "move": "e6g8",
+          "visits": "97",
+          "mean": "0.9970",
+          "stddev": "0.0000",
+          "score": "0.9970"
+        }
+      ]
+    },
+    {
+      "ply": 79,
+      "side": "black",
+      "actor": "pika",
+      "move": "f9e9",
+      "decision_seconds": 0.9999188000001595,
+      "movetime_ms": 1000,
+      "fen": "1p3k3/9/8p/4B3x/4c4/8P/2R2A3/3rC1P2/4N4/X1X1K3X b C1P2r1a1c1 0 40",
+      "legal_searchmoves": [
+        "b9b8",
+        "f9f8",
+        "f9e9",
+        "i6i5",
+        "e5e4",
+        "e5e3",
+        "e5e1",
+        "e5d5",
+        "e5c5",
+        "e5b5",
+        "e5a5",
+        "e5f5",
+        "e5g5",
+        "e5h5",
+        "e5i5",
+        "d2d3",
+        "d2d4",
+        "d2d5",
+        "d2d6",
+        "d2d7",
+        "d2d8",
+        "d2d9",
+        "d2d1",
+        "d2d0",
+        "d2c2",
+        "d2b2",
+        "d2a2",
+        "d2e2"
+      ],
+      "last_info": "info depth 20 seldepth 28 multipv 1 score cp -2817 nodes 1376960 nps 1375584 hashfull 528 tbhits 0 time 1001 pv f9e9 a0a9 d2d1"
+    },
+    {
+      "ply": 80,
+      "side": "red",
+      "actor": "search",
+      "move": "e6g4",
+      "decision_seconds": 1.0146205000055488,
+      "movetime_ms": 1000,
+      "simulations": 6752,
+      "nn_evals": 3487,
+      "nn_us": 881627,
+      "node_visit_leaves": 3513,
+      "transposition_stops": 3239,
+      "feedback": {
+        "submissions": "211",
+        "early": "6",
+        "polls": "6908",
+        "wait_us": "513282",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e6g4",
+          "visits": "1413",
+          "mean": "0.9997",
+          "stddev": "0.0000",
+          "score": "0.9997"
+        },
+        {
+          "move": "f3e4",
+          "visits": "1318",
+          "mean": "0.9981",
+          "stddev": "0.0000",
+          "score": "0.9981"
+        },
+        {
+          "move": "c3e3",
+          "visits": "1279",
+          "mean": "0.9998",
+          "stddev": "0.0000",
+          "score": "0.9998"
+        },
+        {
+          "move": "e6g8",
+          "visits": "732",
+          "mean": "0.9994",
+          "stddev": "0.0000",
+          "score": "0.9994"
+        },
+        {
+          "move": "c0a2",
+          "visits": "576",
+          "mean": "0.9992",
+          "stddev": "0.0000",
+          "score": "0.9992"
+        }
+      ]
+    },
+    {
+      "ply": 81,
+      "side": "black",
+      "actor": "pika",
+      "move": "e9d9",
+      "decision_seconds": 1.0003021000011358,
+      "movetime_ms": 1000,
+      "fen": "1p2k4/9/8p/8x/4c4/6B1P/2R2A3/3rC1P2/4N4/X1X1K3X b C1P2r1a1c1 2 41",
+      "legal_searchmoves": [
+        "e9d9",
+        "e9f9",
+        "e5e1",
+        "e5d5",
+        "e5c5",
+        "e5b5",
+        "e5a5",
+        "e5f5",
+        "e5g5",
+        "e5h5",
+        "e5i5",
+        "d2e2"
+      ],
+      "last_info": "info depth 21 seldepth 27 multipv 1 score cp -2014 nodes 1282749 nps 1281467 hashfull 490 tbhits 0 time 1001 pv e9d9 c0a2 d9d8 c3e3"
+    },
+    {
+      "ply": 82,
+      "side": "red",
+      "actor": "search",
+      "move": "c0a2",
+      "decision_seconds": 1.0122757999997702,
+      "movetime_ms": 1000,
+      "simulations": 6966,
+      "nn_evals": 3236,
+      "nn_us": 919140,
+      "node_visit_leaves": 3630,
+      "transposition_stops": 3336,
+      "feedback": {
+        "submissions": "218",
+        "early": "0",
+        "polls": "7153",
+        "wait_us": "622866",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "c0a2",
+          "visits": "6440",
+          "mean": "0.9996",
+          "stddev": "0.0000",
+          "score": "0.9996"
+        },
+        {
+          "move": "e0f0",
+          "visits": "282",
+          "mean": "0.9988",
+          "stddev": "0.0000",
+          "score": "0.9988"
+        },
+        {
+          "move": "c3c9",
+          "visits": "193",
+          "mean": "0.9987",
+          "stddev": "0.0000",
+          "score": "0.9987"
+        },
+        {
+          "move": "c3e3",
+          "visits": "7",
+          "mean": "0.3688",
+          "stddev": "0.0000",
+          "score": "0.3688"
+        },
+        {
+          "move": "f3e4",
+          "visits": "6",
+          "mean": "0.1570",
+          "stddev": "0.0000",
+          "score": "0.1570"
+        }
+      ]
+    },
+    {
+      "ply": 83,
+      "side": "black",
+      "actor": "pika",
+      "move": "e5e8",
+      "decision_seconds": 1.0009215000027325,
+      "movetime_ms": 1000,
+      "fen": "1p1k5/9/8p/8x/4c4/6B1P/2R2A3/P2rC1P2/4N4/X3K3X b C1P1r1a1c1 4 42",
+      "legal_searchmoves": [
+        "b9b8",
+        "d9d8",
+        "i6i5",
+        "e5e6",
+        "e5e7",
+        "e5e8",
+        "e5e9",
+        "e5e4",
+        "e5e3",
+        "e5e1",
+        "e5d5",
+        "e5c5",
+        "e5b5",
+        "e5a5",
+        "e5f5",
+        "e5g5",
+        "e5h5",
+        "e5i5",
+        "d2d3",
+        "d2d4",
+        "d2d5",
+        "d2d6",
+        "d2d7",
+        "d2d8",
+        "d2d1",
+        "d2d0",
+        "d2c2",
+        "d2b2",
+        "d2a2",
+        "d2e2"
+      ],
+      "last_info": "info depth 20 seldepth 28 multipv 1 score cp -1977 nodes 1311767 nps 1310456 hashfull 470 tbhits 0 time 1001 pv e5e8 g4i6 i7i6 i0i3"
+    },
+    {
+      "ply": 84,
+      "side": "red",
+      "actor": "search",
+      "move": "c3e3",
+      "decision_seconds": 1.0194296999979997,
+      "movetime_ms": 1000,
+      "simulations": 9344,
+      "nn_evals": 3532,
+      "nn_us": 902475,
+      "node_visit_leaves": 3533,
+      "transposition_stops": 5811,
+      "feedback": {
+        "submissions": "292",
+        "early": "1",
+        "polls": "9602",
+        "wait_us": "581903",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "c3e3",
+          "visits": "2380",
+          "mean": "0.9994",
+          "stddev": "0.0000",
+          "score": "0.9994"
+        },
+        {
+          "move": "f3e4",
+          "visits": "1422",
+          "mean": "0.9986",
+          "stddev": "0.0000",
+          "score": "0.9986"
+        },
+        {
+          "move": "g4e6",
+          "visits": "976",
+          "mean": "0.9956",
+          "stddev": "0.0000",
+          "score": "0.9956"
+        },
+        {
+          "move": "c3c9",
+          "visits": "745",
+          "mean": "0.9969",
+          "stddev": "0.0000",
+          "score": "0.9969"
+        },
+        {
+          "move": "i4i5",
+          "visits": "688",
+          "mean": "0.9990",
+          "stddev": "0.0000",
+          "score": "0.9990"
+        }
+      ]
+    },
+    {
+      "ply": 85,
+      "side": "black",
+      "actor": "pika",
+      "move": "e8a8",
+      "decision_seconds": 1.0001187000016216,
+      "movetime_ms": 1000,
+      "fen": "1p1k5/4c4/8p/8x/9/6B1P/4RA3/P2rC1P2/4N4/X3K3X b C1P1r1a1c1 6 43",
+      "legal_searchmoves": [
+        "b9b8",
+        "d9d8",
+        "d9e9",
+        "e8e9",
+        "e8e7",
+        "e8e6",
+        "e8e5",
+        "e8e4",
+        "e8e2",
+        "e8d8",
+        "e8c8",
+        "e8b8",
+        "e8a8",
+        "e8f8",
+        "e8g8",
+        "e8h8",
+        "e8i8",
+        "i6i5",
+        "d2d3",
+        "d2d4",
+        "d2d5",
+        "d2d6",
+        "d2d7",
+        "d2d8",
+        "d2d1",
+        "d2d0",
+        "d2c2",
+        "d2b2",
+        "d2a2",
+        "d2e2"
+      ],
+      "last_info": "info depth 21 seldepth 17 multipv 1 score cp -2371 upperbound nodes 1280949 nps 1279669 hashfull 511 tbhits 0 time 1001 pv e8a8 e2f2"
+    },
+    {
+      "ply": 86,
+      "side": "red",
+      "actor": "search",
+      "move": "e1c2",
+      "decision_seconds": 1.0183469000039622,
+      "movetime_ms": 1000,
+      "simulations": 9952,
+      "nn_evals": 3368,
+      "nn_us": 902712,
+      "node_visit_leaves": 3447,
+      "transposition_stops": 6505,
+      "feedback": {
+        "submissions": "311",
+        "early": "0",
+        "polls": "10231",
+        "wait_us": "601495",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e1c2",
+          "visits": "5317",
+          "mean": "0.9993",
+          "stddev": "0.0000",
+          "score": "0.9993"
+        },
+        {
+          "move": "e3a3",
+          "visits": "2865",
+          "mean": "0.9990",
+          "stddev": "0.0000",
+          "score": "0.9990"
+        },
+        {
+          "move": "e2f2",
+          "visits": "543",
+          "mean": "0.9994",
+          "stddev": "0.0000",
+          "score": "0.9994"
+        },
+        {
+          "move": "i0f0",
+          "visits": "267",
+          "mean": "0.9982",
+          "stddev": "0.0000",
+          "score": "0.9982"
+        },
+        {
+          "move": "e1c0",
+          "visits": "206",
+          "mean": "0.9994",
+          "stddev": "0.0000",
+          "score": "0.9994"
+        }
+      ]
+    },
+    {
+      "ply": 87,
+      "side": "black",
+      "actor": "pika",
+      "move": "d2c2",
+      "decision_seconds": 1.0009428999983356,
+      "movetime_ms": 1000,
+      "fen": "1p1k5/c8/8p/8x/9/6B1P/4RA3/P1NrC1P2/9/X3K3X b C1P1r1a1c1 8 44",
+      "legal_searchmoves": [
+        "b9b8",
+        "d9d8",
+        "a8a9",
+        "a8a7",
+        "a8a6",
+        "a8a5",
+        "a8a4",
+        "a8a3",
+        "a8a0",
+        "a8b8",
+        "a8c8",
+        "a8d8",
+        "a8e8",
+        "a8f8",
+        "a8g8",
+        "a8h8",
+        "a8i8",
+        "i6i5",
+        "d2d3",
+        "d2d4",
+        "d2d5",
+        "d2d6",
+        "d2d7",
+        "d2d8",
+        "d2d1",
+        "d2d0",
+        "d2c2",
+        "d2e2"
+      ],
+      "last_info": "info depth 19 seldepth 25 multipv 1 score cp -1981 nodes 1347908 nps 1346561 hashfull 526 tbhits 0 time 1001 pv d2c2 e3d3 d9e9 i0i2"
+    },
+    {
+      "ply": 88,
+      "side": "red",
+      "actor": "search",
+      "move": "e3d3",
+      "decision_seconds": 1.0131747000050382,
+      "movetime_ms": 1000,
+      "simulations": 9440,
+      "nn_evals": 2902,
+      "nn_us": 902882,
+      "node_visit_leaves": 3606,
+      "transposition_stops": 5834,
+      "feedback": {
+        "submissions": "295",
+        "early": "0",
+        "polls": "9703",
+        "wait_us": "574105",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e3d3",
+          "visits": "4287",
+          "mean": "0.9991",
+          "stddev": "0.0000",
+          "score": "0.9991"
+        },
+        {
+          "move": "a0d0",
+          "visits": "3657",
+          "mean": "0.9989",
+          "stddev": "0.0000",
+          "score": "0.9989"
+        },
+        {
+          "move": "e3a3",
+          "visits": "610",
+          "mean": "0.9980",
+          "stddev": "0.0000",
+          "score": "0.9980"
+        },
+        {
+          "move": "e0e1",
+          "visits": "182",
+          "mean": "0.9972",
+          "stddev": "0.0000",
+          "score": "0.9972"
+        },
+        {
+          "move": "e2d2",
+          "visits": "131",
+          "mean": "0.9914",
+          "stddev": "0.0000",
+          "score": "0.9914"
+        }
+      ]
+    },
+    {
+      "ply": 89,
+      "side": "black",
+      "actor": "pika",
+      "move": "d9e9",
+      "decision_seconds": 1.0001577000002726,
+      "movetime_ms": 1000,
+      "fen": "1p1k5/c8/8p/8x/9/6B1P/3R1A3/P1r1C1P2/9/X3K3X b C1P1r1a1c1 1 45",
+      "legal_searchmoves": [
+        "d9e9",
+        "a8d8"
+      ],
+      "last_info": "info depth 24 seldepth 29 multipv 1 score cp -2009 nodes 1381567 nps 1380186 hashfull 531 tbhits 0 time 1001 pv d9e9 i0i2"
+    },
+    {
+      "ply": 90,
+      "side": "red",
+      "actor": "search",
+      "move": "a0d0",
+      "decision_seconds": 1.0242230000003474,
+      "movetime_ms": 1000,
+      "simulations": 9729,
+      "nn_evals": 3929,
+      "nn_us": 897724,
+      "node_visit_leaves": 4070,
+      "transposition_stops": 5659,
+      "feedback": {
+        "submissions": "305",
+        "early": "0",
+        "polls": "10003",
+        "wait_us": "512196",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "a0d0",
+          "visits": "1951",
+          "mean": "0.9978",
+          "stddev": "0.0000",
+          "score": "0.9978"
+        },
+        {
+          "move": "d3e3",
+          "visits": "1860",
+          "mean": "0.9985",
+          "stddev": "0.0000",
+          "score": "0.9985"
+        },
+        {
+          "move": "f3e4",
+          "visits": "1413",
+          "mean": "0.9979",
+          "stddev": "0.0000",
+          "score": "0.9979"
+        },
+        {
+          "move": "e0d0",
+          "visits": "1259",
+          "mean": "0.9984",
+          "stddev": "0.0000",
+          "score": "0.9984"
+        },
+        {
+          "move": "d3a3",
+          "visits": "870",
+          "mean": "0.9982",
+          "stddev": "0.0000",
+          "score": "0.9982"
+        }
+      ]
+    },
+    {
+      "ply": 91,
+      "side": "black",
+      "actor": "pika",
+      "move": "a8h8",
+      "decision_seconds": 1.0001885000019684,
+      "movetime_ms": 1000,
+      "fen": "1p2k4/c8/8p/8x/9/6B1P/3R1A3/P1r1C1P2/9/3CK3X b P1r1a1c1 3 46",
+      "legal_searchmoves": [
+        "b9b8",
+        "e9e8",
+        "e9f9",
+        "a8a9",
+        "a8a7",
+        "a8a6",
+        "a8a5",
+        "a8a4",
+        "a8a3",
+        "a8b8",
+        "a8c8",
+        "a8d8",
+        "a8f8",
+        "a8g8",
+        "a8h8",
+        "a8i8",
+        "i6i5",
+        "c2c3",
+        "c2c4",
+        "c2c5",
+        "c2c6",
+        "c2c7",
+        "c2c8",
+        "c2c9",
+        "c2c1",
+        "c2c0",
+        "c2b2",
+        "c2a2",
+        "c2d2",
+        "c2e2"
+      ],
+      "last_info": "info depth 20 seldepth 8 multipv 1 score cp -2186 nodes 1274529 nps 1273255 hashfull 501 tbhits 0 time 1001 pv a8h8 e0e1"
+    },
+    {
+      "ply": 92,
+      "side": "red",
+      "actor": "search",
+      "move": "d3e3",
+      "decision_seconds": 1.0209296999964863,
+      "movetime_ms": 1000,
+      "simulations": 9216,
+      "nn_evals": 4783,
+      "nn_us": 885465,
+      "node_visit_leaves": 5230,
+      "transposition_stops": 3986,
+      "feedback": {
+        "submissions": "288",
+        "early": "4",
+        "polls": "9457",
+        "wait_us": "453644",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "d3e3",
+          "visits": "2483",
+          "mean": "0.9992",
+          "stddev": "0.0000",
+          "score": "0.9992"
+        },
+        {
+          "move": "e2e1",
+          "visits": "2072",
+          "mean": "0.9994",
+          "stddev": "0.0000",
+          "score": "0.9994"
+        },
+        {
+          "move": "f3e4",
+          "visits": "1174",
+          "mean": "0.9996",
+          "stddev": "0.0000",
+          "score": "0.9996"
+        },
+        {
+          "move": "g4e6",
+          "visits": "633",
+          "mean": "0.9994",
+          "stddev": "0.0000",
+          "score": "0.9994"
+        },
+        {
+          "move": "i4i5",
+          "visits": "561",
+          "mean": "0.9990",
+          "stddev": "0.0000",
+          "score": "0.9990"
+        }
+      ]
+    },
+    {
+      "ply": 93,
+      "side": "black",
+      "actor": "pika",
+      "move": "e9f9",
+      "decision_seconds": 0.9994034999981523,
+      "movetime_ms": 1000,
+      "fen": "1p2k4/7c1/8p/8x/9/6B1P/4RA3/P1r1C1P2/9/3CK3X b P1r1a1c1 5 47",
+      "legal_searchmoves": [
+        "e9d9",
+        "e9f9",
+        "h8e8"
+      ],
+      "last_info": "info depth 21 seldepth 32 multipv 1 score cp -2025 nodes 1281851 nps 1280570 hashfull 479 tbhits 0 time 1001 pv e9f9 e3e7 c2a2 e7f7 h8f8 f7f6 a2d2 g4i6 d2b2 i6g4 b9b8 f6f7 b2b7 f7f8 f9f8 e2f2 b7f7 f2f7 f8f7 d0d2"
+    },
+    {
+      "ply": 94,
+      "side": "red",
+      "actor": "search",
+      "move": "i4i5",
+      "decision_seconds": 1.0222778000024846,
+      "movetime_ms": 1000,
+      "simulations": 9280,
+      "nn_evals": 5335,
+      "nn_us": 879379,
+      "node_visit_leaves": 5535,
+      "transposition_stops": 3745,
+      "feedback": {
+        "submissions": "290",
+        "early": "5",
+        "polls": "9529",
+        "wait_us": "437242",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "i4i5",
+          "visits": "1736",
+          "mean": "0.9980",
+          "stddev": "0.0000",
+          "score": "0.9980"
+        },
+        {
+          "move": "e0e1",
+          "visits": "1304",
+          "mean": "0.9988",
+          "stddev": "0.0000",
+          "score": "0.9988"
+        },
+        {
+          "move": "e3e8",
+          "visits": "1297",
+          "mean": "0.9994",
+          "stddev": "0.0000",
+          "score": "0.9994"
+        },
+        {
+          "move": "e2f2",
+          "visits": "864",
+          "mean": "0.9905",
+          "stddev": "0.0000",
+          "score": "0.9905"
+        },
+        {
+          "move": "g4i6",
+          "visits": "759",
+          "mean": "0.9985",
+          "stddev": "0.0000",
+          "score": "0.9985"
+        }
+      ]
+    },
+    {
+      "ply": 95,
+      "side": "black",
+      "actor": "pika",
+      "move": "i6i5",
+      "decision_seconds": 1.0001255000024685,
+      "movetime_ms": 1000,
+      "fen": "1p3k3/7c1/8p/8x/8P/6B2/4RA3/P1r1C1P2/9/3CK3X b P1r1a1c1 7 48",
+      "legal_searchmoves": [
+        "b9b8",
+        "f9f8",
+        "h8h9",
+        "h8h7",
+        "h8h6",
+        "h8h5",
+        "h8h4",
+        "h8h3",
+        "h8h2",
+        "h8h1",
+        "h8h0",
+        "h8g8",
+        "h8f8",
+        "h8e8",
+        "h8d8",
+        "h8c8",
+        "h8b8",
+        "h8a8",
+        "h8i8",
+        "i6i5",
+        "c2c3",
+        "c2c4",
+        "c2c5",
+        "c2c6",
+        "c2c7",
+        "c2c8",
+        "c2c9",
+        "c2c1",
+        "c2c0",
+        "c2b2",
+        "c2a2",
+        "c2d2",
+        "c2e2"
+      ],
+      "last_info": "info depth 20 seldepth 31 multipv 1 score cp -1931 nodes 1332454 nps 1331122 hashfull 507 tbhits 0 time 1001 pv i6i5 i0i5 c2d2 e3e7"
+    },
+    {
+      "ply": 96,
+      "side": "red",
+      "actor": "search",
+      "move": "i0i5",
+      "decision_seconds": 1.0246655000009923,
+      "movetime_ms": 1000,
+      "simulations": 8896,
+      "nn_evals": 5714,
+      "nn_us": 874450,
+      "node_visit_leaves": 6643,
+      "transposition_stops": 2253,
+      "feedback": {
+        "submissions": "278",
+        "early": "17",
+        "polls": "9063",
+        "wait_us": "376936",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "i0i5",
+          "visits": "3895",
+          "mean": "0.9993",
+          "stddev": "0.0000",
+          "score": "0.9993"
+        },
+        {
+          "move": "e2f2",
+          "visits": "1137",
+          "mean": "0.9934",
+          "stddev": "0.0000",
+          "score": "0.9934"
+        },
+        {
+          "move": "e3e8",
+          "visits": "802",
+          "mean": "0.9994",
+          "stddev": "0.0000",
+          "score": "0.9994"
+        },
+        {
+          "move": "e0e1",
+          "visits": "750",
+          "mean": "0.9984",
+          "stddev": "0.0000",
+          "score": "0.9984"
+        },
+        {
+          "move": "d0d1",
+          "visits": "309",
+          "mean": "0.9983",
+          "stddev": "0.0000",
+          "score": "0.9983"
+        }
+      ]
+    },
+    {
+      "ply": 97,
+      "side": "black",
+      "actor": "pika",
+      "move": "h8b8",
+      "decision_seconds": 0.9999673999991501,
+      "movetime_ms": 1000,
+      "fen": "1p3k3/7c1/8p/9/8P/6B2/4RA3/P1r1C1P2/9/3CK4 b r1c1 0 49",
+      "legal_searchmoves": [
+        "b9b8",
+        "f9f8",
+        "h8h9",
+        "h8h7",
+        "h8h6",
+        "h8h5",
+        "h8h4",
+        "h8h3",
+        "h8h2",
+        "h8h1",
+        "h8h0",
+        "h8g8",
+        "h8f8",
+        "h8e8",
+        "h8d8",
+        "h8c8",
+        "h8b8",
+        "h8a8",
+        "h8i8",
+        "i7i6",
+        "c2c3",
+        "c2c4",
+        "c2c5",
+        "c2c6",
+        "c2c7",
+        "c2c8",
+        "c2c9",
+        "c2c1",
+        "c2c0",
+        "c2b2",
+        "c2a2",
+        "c2d2",
+        "c2e2"
+      ],
+      "last_info": "info depth 20 seldepth 27 multipv 1 score cp -2246 nodes 1360628 nps 1359268 hashfull 506 tbhits 0 time 1001 pv h8b8 f3e4 c2a2 e3f3"
+    },
+    {
+      "ply": 98,
+      "side": "red",
+      "actor": "search",
+      "move": "e0e1",
+      "decision_seconds": 1.0235418999945978,
+      "movetime_ms": 1000,
+      "simulations": 9056,
+      "nn_evals": 8431,
+      "nn_us": 839931,
+      "node_visit_leaves": 9056,
+      "transposition_stops": 0,
+      "feedback": {
+        "submissions": "283",
+        "early": "45",
+        "polls": "9121",
+        "wait_us": "237952",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e0e1",
+          "visits": "1961",
+          "mean": "0.9986",
+          "stddev": "0.0000",
+          "score": "0.9986"
+        },
+        {
+          "move": "i5h5",
+          "visits": "1349",
+          "mean": "0.9991",
+          "stddev": "0.0000",
+          "score": "0.9991"
+        },
+        {
+          "move": "d0d1",
+          "visits": "1304",
+          "mean": "0.9985",
+          "stddev": "0.0000",
+          "score": "0.9985"
+        },
+        {
+          "move": "e3b3",
+          "visits": "608",
+          "mean": "0.9960",
+          "stddev": "0.0000",
+          "score": "0.9960"
+        },
+        {
+          "move": "e2f2",
+          "visits": "349",
+          "mean": "0.9928",
+          "stddev": "0.0000",
+          "score": "0.9928"
+        }
+      ]
+    },
+    {
+      "ply": 99,
+      "side": "black",
+      "actor": "pika",
+      "move": "b8f8",
+      "decision_seconds": 1.0000645000036457,
+      "movetime_ms": 1000,
+      "fen": "1p3k3/1c7/8p/9/8P/6B2/4RA3/P1r1C1P2/4K4/3C5 b r1c1 2 50",
+      "legal_searchmoves": [
+        "f9f8",
+        "b8b7",
+        "b8b6",
+        "b8b5",
+        "b8b4",
+        "b8b3",
+        "b8b2",
+        "b8b1",
+        "b8b0",
+        "b8a8",
+        "b8c8",
+        "b8d8",
+        "b8e8",
+        "b8f8",
+        "b8g8",
+        "b8h8",
+        "b8i8",
+        "i7i6",
+        "c2c3",
+        "c2c4",
+        "c2c5",
+        "c2c6",
+        "c2c7",
+        "c2c8",
+        "c2c9",
+        "c2c1",
+        "c2c0",
+        "c2b2",
+        "c2a2",
+        "c2d2",
+        "c2e2"
+      ],
+      "last_info": "info depth 21 seldepth 37 multipv 1 score cp -2489 nodes 1395757 nps 1394362 hashfull 517 tbhits 0 time 1001 pv b8f8 e3e7 i7i6 g4e6 f8e8 d0f0"
+    },
+    {
+      "ply": 100,
+      "side": "red",
+      "actor": "search",
+      "move": "i5h5",
+      "decision_seconds": 1.0324350000009872,
+      "movetime_ms": 1000,
+      "simulations": 8629,
+      "nn_evals": 8459,
+      "nn_us": 843894,
+      "node_visit_leaves": 8629,
+      "transposition_stops": 0,
+      "feedback": {
+        "submissions": "270",
+        "early": "36",
+        "polls": "8713",
+        "wait_us": "282801",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "i5h5",
+          "visits": "1956",
+          "mean": "0.9989",
+          "stddev": "0.0000",
+          "score": "0.9989"
+        },
+        {
+          "move": "e2f2",
+          "visits": "1027",
+          "mean": "0.9990",
+          "stddev": "0.0000",
+          "score": "0.9990"
+        },
+        {
+          "move": "e2d2",
+          "visits": "946",
+          "mean": "0.9993",
+          "stddev": "0.0000",
+          "score": "0.9993"
+        },
+        {
+          "move": "d0d1",
+          "visits": "484",
+          "mean": "0.9980",
+          "stddev": "0.0000",
+          "score": "0.9980"
+        },
+        {
+          "move": "e3d3",
+          "visits": "480",
+          "mean": "0.9985",
+          "stddev": "0.0000",
+          "score": "0.9985"
+        }
+      ]
+    },
+    {
+      "ply": 101,
+      "side": "black",
+      "actor": "pika",
+      "move": "f8f7",
+      "decision_seconds": 0.9997505999999703,
+      "movetime_ms": 1000,
+      "fen": "1p3k3/5c3/8p/9/7P1/6B2/4RA3/P1r1C1P2/4K4/3C5 b r1c1 4 51",
+      "legal_searchmoves": [
+        "b9b8",
+        "f8f7",
+        "f8f6",
+        "f8f5",
+        "f8f4",
+        "f8e8",
+        "f8d8",
+        "f8c8",
+        "f8b8",
+        "f8a8",
+        "f8g8",
+        "f8h8",
+        "f8i8",
+        "i7i6",
+        "c2c3",
+        "c2c4",
+        "c2c5",
+        "c2c6",
+        "c2c7",
+        "c2c8",
+        "c2c9",
+        "c2c1",
+        "c2c0",
+        "c2b2",
+        "c2a2",
+        "c2d2",
+        "c2e2"
+      ],
+      "last_info": "info depth 20 seldepth 23 multipv 1 score cp -2241 nodes 1396381 nps 1394986 hashfull 534 tbhits 0 time 1001 pv f8f7 e3e6 c2a2 d0d1"
+    },
+    {
+      "ply": 102,
+      "side": "red",
+      "actor": "search",
+      "move": "h5g5",
+      "decision_seconds": 1.0275514000022667,
+      "movetime_ms": 1000,
+      "simulations": 8928,
+      "nn_evals": 8859,
+      "nn_us": 851290,
+      "node_visit_leaves": 8928,
+      "transposition_stops": 0,
+      "feedback": {
+        "submissions": "279",
+        "early": "23",
+        "polls": "9084",
+        "wait_us": "275370",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "h5g5",
+          "visits": "2224",
+          "mean": "0.9995",
+          "stddev": "0.0000",
+          "score": "0.9995"
+        },
+        {
+          "move": "h5h6",
+          "visits": "1645",
+          "mean": "0.9995",
+          "stddev": "0.0000",
+          "score": "0.9995"
+        },
+        {
+          "move": "e3e7",
+          "visits": "1335",
+          "mean": "0.9997",
+          "stddev": "0.0000",
+          "score": "0.9997"
+        },
+        {
+          "move": "f3e4",
+          "visits": "500",
+          "mean": "0.9986",
+          "stddev": "0.0000",
+          "score": "0.9986"
+        },
+        {
+          "move": "d0d1",
+          "visits": "363",
+          "mean": "0.9983",
+          "stddev": "0.0000",
+          "score": "0.9983"
+        }
+      ]
+    },
+    {
+      "ply": 103,
+      "side": "black",
+      "actor": "pika",
+      "move": "f7f8",
+      "decision_seconds": 1.0001965999981621,
+      "movetime_ms": 1000,
+      "fen": "1p3k3/9/5c2p/9/6P2/6B2/4RA3/P1r1C1P2/4K4/3C5 b r1c1 6 52",
+      "legal_searchmoves": [
+        "b9b8",
+        "f9f8",
+        "f7f8",
+        "f7f6",
+        "f7f5",
+        "f7f4",
+        "f7e7",
+        "f7d7",
+        "f7c7",
+        "f7b7",
+        "f7a7",
+        "f7g7",
+        "f7h7",
+        "i7i6",
+        "c2c3",
+        "c2c4",
+        "c2c5",
+        "c2c6",
+        "c2c7",
+        "c2c8",
+        "c2c9",
+        "c2c1",
+        "c2c0",
+        "c2b2",
+        "c2a2",
+        "c2d2",
+        "c2e2"
+      ],
+      "last_info": "info depth 18 seldepth 27 multipv 1 score cp -3165 nodes 1406294 nps 1404889 hashfull 532 tbhits 0 time 1001 pv f7f8 e3e7 c2c3 f3e4 c3c1 d0d1 f8b8 e7f7 b8f8 e4f3 c1c2 g4e6 c2a2 g5g6 a2e2 f3e2 f9e9 f7i7"
+    },
+    {
+      "ply": 104,
+      "side": "red",
+      "actor": "search",
+      "move": "g5g6",
+      "decision_seconds": 1.0286933000024874,
+      "movetime_ms": 1000,
+      "simulations": 8440,
+      "nn_evals": 8251,
+      "nn_us": 844551,
+      "node_visit_leaves": 8440,
+      "transposition_stops": 0,
+      "feedback": {
+        "submissions": "264",
+        "early": "34",
+        "polls": "8494",
+        "wait_us": "292933",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "g5g6",
+          "visits": "3377",
+          "mean": "0.9999",
+          "stddev": "0.0000",
+          "score": "0.9999"
+        },
+        {
+          "move": "e2f2",
+          "visits": "756",
+          "mean": "0.9995",
+          "stddev": "0.0000",
+          "score": "0.9995"
+        },
+        {
+          "move": "e2d2",
+          "visits": "612",
+          "mean": "0.9999",
+          "stddev": "0.0000",
+          "score": "0.9999"
+        },
+        {
+          "move": "e3d3",
+          "visits": "354",
+          "mean": "0.9993",
+          "stddev": "0.0000",
+          "score": "0.9993"
+        },
+        {
+          "move": "d0d1",
+          "visits": "345",
+          "mean": "0.9994",
+          "stddev": "0.0000",
+          "score": "0.9994"
+        }
+      ]
+    },
+    {
+      "ply": 105,
+      "side": "black",
+      "actor": "pika",
+      "move": "c2a2",
+      "decision_seconds": 1.000554899997951,
+      "movetime_ms": 1000,
+      "fen": "1p3k3/5c3/8p/6P2/9/6B2/4RA3/P1r1C1P2/4K4/3C5 b r1c1 8 53",
+      "legal_searchmoves": [
+        "b9b8",
+        "f8f7",
+        "f8f6",
+        "f8f5",
+        "f8f4",
+        "f8e8",
+        "f8d8",
+        "f8c8",
+        "f8b8",
+        "f8a8",
+        "f8g8",
+        "f8h8",
+        "f8i8",
+        "i7i6",
+        "c2c3",
+        "c2c4",
+        "c2c5",
+        "c2c6",
+        "c2c7",
+        "c2c8",
+        "c2c9",
+        "c2c1",
+        "c2c0",
+        "c2b2",
+        "c2a2",
+        "c2d2",
+        "c2e2"
+      ],
+      "last_info": "info depth 17 seldepth 5 multipv 1 score cp -3355 upperbound nodes 1574247 nps 1572674 hashfull 584 tbhits 0 time 1001 pv c2a2 e2d2"
+    },
+    {
+      "ply": 106,
+      "side": "red",
+      "actor": "search",
+      "move": "g6g7",
+      "decision_seconds": 1.0272569999942789,
+      "movetime_ms": 1000,
+      "simulations": 8736,
+      "nn_evals": 8098,
+      "nn_us": 841635,
+      "node_visit_leaves": 8736,
+      "transposition_stops": 0,
+      "feedback": {
+        "submissions": "273",
+        "early": "51",
+        "polls": "8769",
+        "wait_us": "249871",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "g6g7",
+          "visits": "2279",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "e2f2",
+          "visits": "2137",
+          "mean": "0.9999",
+          "stddev": "0.0000",
+          "score": "0.9999"
+        },
+        {
+          "move": "e2d2",
+          "visits": "901",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "g6f6",
+          "visits": "376",
+          "mean": "0.9999",
+          "stddev": "0.0000",
+          "score": "0.9999"
+        },
+        {
+          "move": "e3d3",
+          "visits": "273",
+          "mean": "0.9992",
+          "stddev": "0.0000",
+          "score": "0.9992"
+        }
+      ]
+    },
+    {
+      "ply": 107,
+      "side": "black",
+      "actor": "pika",
+      "move": "i7i6",
+      "decision_seconds": 1.0004953000025125,
+      "movetime_ms": 1000,
+      "fen": "1p3k3/5c3/6P1p/9/9/6B2/4RA3/r3C1P2/4K4/3C5 b r1c1 1 54",
+      "legal_searchmoves": [
+        "b9b8",
+        "f8f7",
+        "f8f6",
+        "f8f5",
+        "f8f4",
+        "f8e8",
+        "f8d8",
+        "f8c8",
+        "f8b8",
+        "f8a8",
+        "f8g8",
+        "f8h8",
+        "f8i8",
+        "i7i6",
+        "a2a3",
+        "a2a4",
+        "a2a5",
+        "a2a6",
+        "a2a7",
+        "a2a8",
+        "a2a9",
+        "a2a1",
+        "a2a0",
+        "a2b2",
+        "a2c2",
+        "a2d2",
+        "a2e2"
+      ],
+      "last_info": "info depth 17 seldepth 21 multipv 1 score cp -4436 upperbound nodes 1620056 nps 1618437 hashfull 538 tbhits 0 time 1001 pv i7i6 e3e5"
+    },
+    {
+      "ply": 108,
+      "side": "red",
+      "actor": "search",
+      "move": "g7g8",
+      "decision_seconds": 1.0192747000037343,
+      "movetime_ms": 1000,
+      "simulations": 8640,
+      "nn_evals": 6502,
+      "nn_us": 855781,
+      "node_visit_leaves": 8640,
+      "transposition_stops": 0,
+      "feedback": {
+        "submissions": "270",
+        "early": "50",
+        "polls": "8693",
+        "wait_us": "274426",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "g7g8",
+          "visits": "2404",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "e2f2",
+          "visits": "1706",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "g7f7",
+          "visits": "1133",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "e2d2",
+          "visits": "830",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "e2b2",
+          "visits": "276",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        }
+      ]
+    },
+    {
+      "ply": 109,
+      "side": "black",
+      "actor": "pika",
+      "move": "a2a1",
+      "decision_seconds": 0.051529199998185504,
+      "movetime_ms": 1000,
+      "fen": "1p3k3/5cP2/9/8p/9/6B2/4RA3/r3C1P2/4K4/3C5 b r1c1 3 55",
+      "legal_searchmoves": [
+        "b9b8",
+        "f8f7",
+        "f8f6",
+        "f8f5",
+        "f8f4",
+        "f8e8",
+        "f8d8",
+        "f8c8",
+        "f8b8",
+        "f8a8",
+        "i6i5",
+        "a2a3",
+        "a2a4",
+        "a2a5",
+        "a2a6",
+        "a2a7",
+        "a2a8",
+        "a2a9",
+        "a2a1",
+        "a2a0",
+        "a2b2",
+        "a2c2",
+        "a2d2",
+        "a2e2"
+      ],
+      "last_info": "info depth 245 seldepth 9 multipv 1 score mate -4 nodes 231110 nps 4444423 hashfull 1 tbhits 0 time 52 pv a2a1 d0d1 a1d1 e1d1 f8f4 e3e8 f4a4 g8g9"
+    },
+    {
+      "ply": 110,
+      "side": "red",
+      "actor": "search",
+      "move": "e1e0",
+      "decision_seconds": 1.0115886000057799,
+      "movetime_ms": 1000,
+      "simulations": 6533,
+      "nn_evals": 2589,
+      "nn_us": 923625,
+      "node_visit_leaves": 6533,
+      "transposition_stops": 0,
+      "feedback": {
+        "submissions": "205",
+        "early": "2",
+        "polls": "6700",
+        "wait_us": "587000",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e1e0",
+          "visits": "3298",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "d0d1",
+          "visits": "3235",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        }
+      ]
+    },
+    {
+      "ply": 111,
+      "side": "black",
+      "actor": "pika",
+      "move": "a1e1",
+      "decision_seconds": 0.020359000001917593,
+      "movetime_ms": 1000,
+      "fen": "1p3k3/5cP2/9/8p/9/6B2/4RA3/4C1P2/r8/3CK4 b r1c1 5 56",
+      "legal_searchmoves": [
+        "b9b8",
+        "f8f7",
+        "f8f6",
+        "f8f5",
+        "f8f4",
+        "f8e8",
+        "f8d8",
+        "f8c8",
+        "f8b8",
+        "f8a8",
+        "i6i5",
+        "a1a2",
+        "a1a3",
+        "a1a4",
+        "a1a5",
+        "a1a6",
+        "a1a7",
+        "a1a8",
+        "a1a9",
+        "a1a0",
+        "a1b1",
+        "a1c1",
+        "a1d1",
+        "a1e1",
+        "a1f1",
+        "a1g1",
+        "a1h1",
+        "a1i1"
+      ],
+      "last_info": "info depth 245 seldepth 7 multipv 1 score mate -3 nodes 96766 nps 4607904 hashfull 1 tbhits 0 time 21 pv a1e1 e0e1 f8f7 e2f2 f7f2 e3e9"
+    },
+    {
+      "ply": 112,
+      "side": "red",
+      "actor": "search",
+      "move": "e0e1",
+      "decision_seconds": 1.0154868999961764,
+      "movetime_ms": 1000,
+      "simulations": 10080,
+      "nn_evals": 1212,
+      "nn_us": 926238,
+      "node_visit_leaves": 10080,
+      "transposition_stops": 0,
+      "feedback": {
+        "submissions": "302",
+        "early": "0",
+        "polls": "9934",
+        "wait_us": "539166",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e0e1",
+          "visits": "10080",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        }
+      ]
+    },
+    {
+      "ply": 113,
+      "side": "black",
+      "actor": "pika",
+      "move": "f8f4",
+      "decision_seconds": 0.0050063999951817095,
+      "movetime_ms": 1000,
+      "fen": "1p3k3/5cP2/9/8p/9/6B2/4RA3/4C1P2/4K4/3C5 b r1c1 0 57",
+      "legal_searchmoves": [
+        "b9b8",
+        "f8f7",
+        "f8f6",
+        "f8f5",
+        "f8f4",
+        "f8e8",
+        "f8d8",
+        "f8c8",
+        "f8b8",
+        "f8a8",
+        "i6i5"
+      ],
+      "last_info": "info depth 245 seldepth 5 multipv 1 score mate -2 nodes 21845 nps 3640833 hashfull 0 tbhits 0 time 6 pv f8f4 e2f2 f4f2 e3e9"
+    },
+    {
+      "ply": 114,
+      "side": "red",
+      "actor": "search",
+      "move": "e3e8",
+      "decision_seconds": 1.0083277999947313,
+      "movetime_ms": 1000,
+      "simulations": 6784,
+      "nn_evals": 1040,
+      "nn_us": 929212,
+      "node_visit_leaves": 6784,
+      "transposition_stops": 0,
+      "feedback": {
+        "submissions": "206",
+        "early": "0",
+        "polls": "6766",
+        "wait_us": "711116",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "e3e8",
+          "visits": "2527",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "e2f2",
+          "visits": "2301",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "e2d2",
+          "visits": "550",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "e3e4",
+          "visits": "157",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "e3e5",
+          "visits": "130",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        }
+      ]
+    },
+    {
+      "ply": 115,
+      "side": "black",
+      "actor": "pika",
+      "move": "f4e4",
+      "decision_seconds": 0.003139199994620867,
+      "movetime_ms": 1000,
+      "fen": "1p3k3/4R1P2/9/8p/9/5cB2/5A3/4C1P2/4K4/3C5 b r1c1 2 58",
+      "legal_searchmoves": [
+        "b9b8",
+        "i6i5",
+        "f4f5",
+        "f4f6",
+        "f4f7",
+        "f4f8",
+        "f4e4",
+        "f4d4",
+        "f4c4",
+        "f4b4",
+        "f4a4"
+      ],
+      "last_info": "info depth 245 seldepth 5 multipv 1 score mate -2 nodes 9170 nps 3056666 hashfull 0 tbhits 0 time 3 pv f4e4 e2f2 e4f4 e8f8"
+    },
+    {
+      "ply": 116,
+      "side": "red",
+      "actor": "search",
+      "move": "f3e4",
+      "decision_seconds": 1.0017658000069787,
+      "movetime_ms": 1000,
+      "simulations": 32315,
+      "nn_evals": 215,
+      "nn_us": 261054,
+      "node_visit_leaves": 32315,
+      "transposition_stops": 0,
+      "feedback": {
+        "submissions": "82",
+        "early": "0",
+        "polls": "2706",
+        "wait_us": "200239",
+        "peak_pending": "64",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "f3e4",
+          "visits": "14858",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "e2f2",
+          "visits": "8334",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "e8e4",
+          "visits": "6542",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "e1d1",
+          "visits": "1553",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "e1f1",
+          "visits": "844",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        }
+      ]
+    },
+    {
+      "ply": 117,
+      "side": "black",
+      "actor": "pika",
+      "move": "i6i5",
+      "decision_seconds": 0.0015841999993426725,
+      "movetime_ms": 1000,
+      "fen": "1p3k3/4R1P2/9/8p/9/4A1B2/9/4C1P2/4K4/3C5 b r1c1 0 59",
+      "legal_searchmoves": [
+        "b9b8",
+        "i6i5"
+      ],
+      "last_info": "info depth 245 seldepth 3 multipv 1 score mate -1 nodes 984 nps 492000 hashfull 0 tbhits 0 time 2 pv i6i5 e8f8"
+    },
+    {
+      "ply": 118,
+      "side": "red",
+      "actor": "search",
+      "move": "g8f8",
+      "decision_seconds": 1.0019473000065773,
+      "movetime_ms": 1000,
+      "simulations": 80704,
+      "nn_evals": 10,
+      "nn_us": 50210,
+      "node_visit_leaves": 80704,
+      "transposition_stops": 0,
+      "feedback": {
+        "submissions": "9",
+        "early": "0",
+        "polls": "297",
+        "wait_us": "41289",
+        "peak_pending": "1",
+        "reused_nodes": "0",
+        "reused_predictions": "0",
+        "discarded_visits": "0",
+        "reuse_prepare_us": "0"
+      },
+      "top_root": [
+        {
+          "move": "g8f8",
+          "visits": "43088",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "g8g9",
+          "visits": "20195",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "e8e9",
+          "visits": "10979",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "e8f8",
+          "visits": "5651",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        },
+        {
+          "move": "d0f0",
+          "visits": "321",
+          "mean": "1.0000",
+          "stddev": "0.0000",
+          "score": "1.0000"
+        }
+      ]
+    }
+  ],
+  "replay": {
+    "passed": true,
+    "plies": 119,
+    "terminal_result": 1
+  },
+  "seconds": 115.62975480000023
+}

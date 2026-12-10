@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "date": "2026-12-10",
+  "platform": "Windows x64",
+  "gpu": "NVIDIA GeForce RTX 3060 12GiB",
+  "clean_cpu_without_pytorch": true,
+  "ort_cpu": "1.20.1",
+  "ort_gpu": "1.20.2",
+  "torch": "2.6.0+cu124",
+  "tensorrt": "10.4",
+  "checks": [
+    {
+      "name": "full_cpu",
+      "command": [
+        "tools/verify.py",
+        "--device",
+        "cpu"
+      ],
+      "exit_code": 0,
+      "seconds": 17.937,
+      "log": "full_cpu.txt"
+    },
+    {
+      "name": "clean_cpu",
+      "command": [
+        "tools/verify.py",
+        "--device",
+        "cpu",
+        "--runtime-only"
+      ],
+      "exit_code": 0,
+      "seconds": 3.766,
+      "log": "clean_cpu.txt"
+    },
+    {
+      "name": "pytorch_cuda",
+      "command": [
+        "tools/inspect_model.py",
+        "--device",
+        "cuda"
+      ],
+      "exit_code": 0,
+      "seconds": 3.547,
+      "log": "pytorch_cuda.txt"
+    },
+    {
+      "name": "cuda",
+      "command": [
+        "tools/verify.py",
+        "--device",
+        "cuda",
+        "--runtime-only"
+      ],
+      "exit_code": 0,
+      "seconds": 7.39,
+      "log": "cuda.txt"
+    },
+    {
+      "name": "tensorrt",
+      "command": [
+        "tools/verify.py",
+        "--device",
+        "tensorrt",
+        "--runtime-only"
+      ],
+      "exit_code": 0,
+      "seconds": 13.328,
+      "log": "tensorrt.txt"
+    }
+  ],
+  "model": "NBT3 ABJ6 -> SP1",
+  "training_updates": 0,
+  "new_arena_games": 0,
+  "linux_tested": false,
+  "frozen_baseline_files_checked": 574,
+  "frozen_baseline_unchanged": true,
+  "historical_games_checked": 717
+}

@@ -10,4 +10,9 @@
 - [联网研究总稿](../maintenance/20261209_broad_online_review/README.md)
 
 maintenance中保留选中的原相对路径，原报告引用的全部大文件和历史目录不一定在此。
+
+- [安装、GPU、编译与完整验收](runtime.md)
+- [工程验收记录](../maintenance/20261210_public_runtime/README.md)
+- [历史对局与版本边界](../records/README.md)
+
 PUBLIC_REPOSITORY_MANIFEST.json列出本次实际发布范围及逐文件SHA。

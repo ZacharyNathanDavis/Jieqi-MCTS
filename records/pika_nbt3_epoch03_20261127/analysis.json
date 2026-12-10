@@ -1,0 +1,104 @@
+{
+  "utc": "2026-11-27T12:05:19.712873+00:00",
+  "complete": true,
+  "status": {
+    "state": "COMPLETE",
+    "completed": 300,
+    "target": 300,
+    "wins": 241,
+    "losses": 58,
+    "draws": 1,
+    "failures": 0
+  },
+  "records_audited": 300,
+  "all_record_contracts_passed": true,
+  "wins": 241,
+  "losses": 58,
+  "draws": 1,
+  "score_rate": 0.805,
+  "completed_pairs": 150,
+  "paired_score_rate": 0.805,
+  "paired_bootstrap_95_percent_score_interval": [
+    0.76,
+    0.8483333333333334
+  ],
+  "paired_bootstrap_method": "resample complete two-game deal pairs 20000 times; seed 20261118",
+  "search_time_ms": {
+    "n": 12199,
+    "mean": 1015.425589081058,
+    "median": 1014.1995000012685,
+    "min": 1000.7064000019454,
+    "max": 1063.03090000074
+  },
+  "pika_time_ms": {
+    "n": 12117,
+    "mean": 931.4734484691105,
+    "median": 1000.13509999917,
+    "min": 1.1029999986931216,
+    "max": 1032.3503999970853
+  },
+  "simulations": {
+    "n": 12199,
+    "mean": 9612.233871628821,
+    "median": 8160,
+    "min": 4479,
+    "max": 118176
+  },
+  "nn_evals": {
+    "n": 12199,
+    "mean": 3459.524305270924,
+    "median": 2765,
+    "min": 1,
+    "max": 11228
+  },
+  "phases": {
+    "opening": {
+      "simulations": {
+        "n": 3575,
+        "mean": 7991.136223776224,
+        "median": 7913,
+        "min": 4588,
+        "max": 24192
+      },
+      "time_ms": {
+        "n": 3575,
+        "mean": 1020.5282958880799,
+        "median": 1019.5438000009744,
+        "min": 1001.9788000026892,
+        "max": 1063.03090000074
+      }
+    },
+    "middlegame": {
+      "simulations": {
+        "n": 6089,
+        "mean": 8273.131712924947,
+        "median": 8000,
+        "min": 4479,
+        "max": 29660
+      },
+      "time_ms": {
+        "n": 6089,
+        "mean": 1014.3376900804801,
+        "median": 1013.5296999942511,
+        "min": 1001.3905999985582,
+        "max": 1047.5462000031257
+      }
+    },
+    "endgame": {
+      "simulations": {
+        "n": 2535,
+        "mean": 15114.883629191321,
+        "median": 9120,
+        "min": 4512,
+        "max": 118176
+      },
+      "time_ms": {
+        "n": 2535,
+        "mean": 1010.8425674555807,
+        "median": 1010.3598000023339,
+        "min": 1000.7064000019454,
+        "max": 1040.7014000011259
+      }
+    }
+  }
+}
