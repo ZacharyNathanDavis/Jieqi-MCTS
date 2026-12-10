@@ -1,5 +1,7 @@
 # 架构概览
 
+**简体中文** | [English](en/architecture.md)
+
 输入：行棋方观察18×10×9棋盘和20全局量，不输入裁判暗子真排列。
 发布SP1：NBT3外宽256/内宽128、4组×3内块、4头×32、90token、RMSNorm、SwiGLU与学习2D RoPE，部署参数2,542,545。
 每层包含动态逐头公开关系bias；不能将ALiBi/padding mask当等价替代。

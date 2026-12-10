@@ -1,5 +1,7 @@
 # 研究状态
 
+**简体中文** | [English](en/research-status.md)
+
 2026-12-10：研究暂缓；按用户要求补齐公开仓库安装、构建和运行流程。Windows CPU、CUDA及TensorRT人机工程验收通过；最初该阶段没有训练或新比赛，没有新棋力结论。
 
 同日后续已按用户要求补齐公开自训练主流程，实际完成CPU/CUDA小规模采集、训练、导出和候选评测。新运行只用于工程验收，历史研究比赛未恢复；新候选未替换默认SP1。见[全流程验收](../maintenance/20261210_complete_project/README.md)。

@@ -1,5 +1,7 @@
 # 发布范围
 
+**简体中文** | [English](en/publication.md)
+
 | 材料 | 位置 |
 |---|---|
 | SP1原始训练checkpoint与ONNX | models/sp1/；PUBLISHED_NETWORK.json记录身份。 |

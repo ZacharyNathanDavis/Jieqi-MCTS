@@ -1,5 +1,7 @@
 # 代码阅读地图
 
+**简体中文** | [English](en/code-map.md)
+
 ## 网络与训练
 
 - learning/与tools/selfplay.py、train.py、export_model.py、evaluate.py：公开SP1完整自训练主流程，包含终局回放、整局划分、数据游标/优化器续训和候选bundle。

@@ -1,5 +1,7 @@
 # 文档索引
 
+**简体中文** | [English](en/README.md)
+
 - [先了解当前状态](research-status.md)
 - [架构](architecture.md)
 - [运行/检查入口](quickstart.md)
@@ -19,4 +21,4 @@ maintenance中保留选中的原相对路径，原报告引用的全部大文件
 - [自训练全流程验收](../maintenance/20261210_complete_project/README.md)
 - [历史对局与版本边界](../records/README.md)
 
-PUBLIC_REPOSITORY_MANIFEST.json列出实际发布文件及SHA；历史报告中的部分外部材料不包含。
+PUBLIC_REPOSITORY_MANIFEST.json列出实际发布文件及SHA；历史报告中的部分外部材料不包含。英文版覆盖当前使用与研究入口，历史实验报告保留原始中文。

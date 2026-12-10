@@ -1,5 +1,7 @@
 # 材料与身份
 
+**简体中文** | [English](en/artifacts.md)
+
 | 文件 | 用途 |
 |---|---|
 | PUBLISHED_NETWORK.json | 发布SP1的PT/ONNX身份与历史事件。 |

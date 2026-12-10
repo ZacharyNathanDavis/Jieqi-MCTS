@@ -1,5 +1,7 @@
 # SP1发布模型
 
+**简体中文** | [English](README.en.md)
+
 这两个文件是2026-11-30对砍jqe所用的NBT3 ABJ6→SP1原始模型：
 
 - checkpoint.pt：PyTorch原始checkpoint，可继续修改的模型格式。

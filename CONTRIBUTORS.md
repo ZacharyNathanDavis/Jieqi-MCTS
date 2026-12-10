@@ -1,5 +1,7 @@
 # 贡献者与致谢
 
+**简体中文** | [English](CONTRIBUTORS.en.md)
+
 | 贡献者 | 贡献 |
 |---|---|
 | [ZacharyNathanDavis](https://github.com/ZacharyNathanDavis) · 项目发起者与维护者 | 研究方向、实验取舍、训练与测试资源、模型与对局组织，以及项目发布。 |

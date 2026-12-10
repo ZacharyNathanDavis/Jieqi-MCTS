@@ -1,11 +1,15 @@
-# 揭棋网络与搜索研究
+# 揭棋网络与搜索研究 · Jieqi Network & Search
 
-揭棋神经网络与信息集MCTS（Graph/Chance）搜索研究，提供已训练模型、搜索源码、历史棋谱和实验报告。
+**简体中文** | [English](README.en.md)
+
+揭棋（**Jieqi / Cờ Úp**）神经网络与信息集蒙特卡洛树搜索（**MCTS / Graph-Chance Search**）研究，提供已训练的Transformer模型、搜索源码、历史棋谱和实验报告。揭棋是带隐藏棋子信息的中国象棋变体（hidden-information Chinese chess / Xiangqi）。
 
 - 人机对弈：选择红黑，支持悔棋、历史回看、分支和吃子展示。
 - 局面分析：持续搜索、查看候选着Q/N，手动停止。
 - 自定义摆棋：编辑明暗子、行棋方和双方暗子库存，支持FEN导入。
 - 自训练流程：自我对弈、终局重放审计、断点训练、ONNX导出和换色配对评测。
+
+**Python / C++ · PyTorch · ONNX Runtime · CUDA · TensorRT**
 
 ## 开始使用
 
@@ -37,6 +41,7 @@ python tools/learning_cycle.py --out runs/cycle01 --device cuda --train-device c
 
 [历史记录](records/README.md) 包含717局已结束的实验对局。其中SP1对jqe为117局51胜63负3和，44.87%得分；各事件的模型、搜索和协议条件分别说明。工程可运行性检查不代表棋力提升。
 
+- [中文文档](docs/README.md) · [English documentation](docs/en/README.md)
 - [架构与代码地图](docs/README.md)
 - [研究状态与待解决问题](docs/research-status.md)
 - [实验与联网研究](maintenance/20261209_broad_online_review/README.md)
