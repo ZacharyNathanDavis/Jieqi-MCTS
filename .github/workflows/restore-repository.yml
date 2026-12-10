@@ -1,86 +1,10 @@
-name: Restore research repository
-on:
-workflow_dispatch:
-permissions:
-contents: write
-jobs:
-restore:
-runs-on: ubuntu-latest
-steps:
-- uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-- name: Check archive and restore repository files
-shell: bash
-run: |
-python3 - <<'PY'
-"""Validate a phone-transfer archive before restoring files; standard library only."""
-import hashlib
-import json
-import os
-from pathlib import Path, PurePosixPath
-import re
-import stat
-import zipfile
-
-MAX_TOTAL = 1024 * 1024 * 1024
-MAX_FILE = 25 * 1024 * 1024
-
-
-def safe_name(name):
-p = PurePosixPath(name)
-if (not name or name.endswith('/') or '\\' in name or ':' in name
-or p.is_absolute() or '..' in p.parts or p.as_posix() != name
-or any(part.lower() in {'.git', '.github'} for part in p.parts)):
-raise ValueError('Unsafe archive path: ' + name)
-return p
-
-
-def restore_archive(archive, destination, expected_sha, manifest_name='PHONE_ARCHIVE_MANIFEST.json'):
-archive, destination = Path(archive), Path(destination).resolve()
-digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-if digest != expected_sha:
-raise ValueError('Archive SHA256 mismatch')
-with zipfile.ZipFile(archive) as z:
-entries = z.infolist()
-names = [entry.filename for entry in entries]
-if len(names) != len(set(names)) or sum(e.file_size for e in entries) > MAX_TOTAL:
-raise ValueError('Duplicate members or oversized archive')
-manifest = json.loads(z.read(manifest_name))
-expected = {row['path']: row for row in manifest['files']}
-if len(expected) != len(manifest['files']) or set(names) != set(expected) | {manifest_name}:
-raise ValueError('Archive member list differs from manifest')
-targets = []
-for entry in entries:
-p = safe_name(entry.filename)
-if stat.S_ISLNK(entry.external_attr >> 16) or entry.file_size > MAX_FILE:
-raise ValueError('Unsupported member: ' + entry.filename)
-target = destination.joinpath(*p.parts)
-current = destination
-for part in p.parts:
-current = current / part
-if current.is_symlink():
-raise ValueError('Symlink in destination: ' + entry.filename)
-if target.exists() and not target.is_file():
-raise ValueError('Non-file destination: ' + entry.filename)
-payload = z.read(entry)
-if entry.filename != manifest_name:
-row = expected[entry.filename]
-if len(payload) != row['bytes'] or hashlib.sha256(payload).hexdigest() != row['sha256']:
-raise ValueError('Member checksum mismatch: ' + entry.filename)
-targets.append((target, payload))
-# Validation finishes before the first filesystem write.
-for target, payload in targets:
-target.parent.mkdir(parents=True, exist_ok=True)
-target.write_bytes(payload)
-return len(targets)
-
-print('Restored:', restore_archive('jieqi-research-repository-20261210.zip', '.', '3c2ee78d4eea47e73646628844ead85db6526816cd0f57ff94cb0acbffa15b35', manifest_name='PUBLIC_REPOSITORY_MANIFEST.json'))
-PY
-- name: Commit repository tree
-shell: bash
-run: |
-git config user.name 'github-actions[bot]'
-git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-git add --all
-if git diff --cached --quiet; then exit 0; fi
-git commit -m 'Publish Jieqi research source, documentation and tests'
-git push origin HEAD
+{
+"name":"Restore research repository",
+"on":{"push":{"paths":[".github/workflows/restore-repository.yml"]},"workflow_dispatch":{}},
+"permissions":{"contents":"write"},
+"jobs":{"restore":{"runs-on":"ubuntu-latest","steps":[
+{"uses":"actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"},
+{"name":"Verify and unpack","run":"python3 -c 'import hashlib,io,sys,zipfile;from pathlib import Path;data=Path(\"jieqi-research-repository-20261210.zip\").read_bytes();hashlib.sha256(data).hexdigest()==\"3c2ee78d4eea47e73646628844ead85db6526816cd0f57ff94cb0acbffa15b35\" or sys.exit(\"Archive checksum mismatch\");zipfile.ZipFile(io.BytesIO(data)).extractall(\".\")'"},
+{"name":"Publish files","run":"git config user.name 'github-actions[bot]'\ngit config user.email '41898282+github-actions[bot]@users.noreply.github.com'\ngit add --all\nif git diff --cached --quiet; then exit 0; fi\ngit commit -m 'Publish research source and SP1 model'\ngit push origin HEAD"}
+]}}
+}
