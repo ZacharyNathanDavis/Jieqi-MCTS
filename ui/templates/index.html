@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>揭棋 · 和我们的网络下棋</title><link rel="stylesheet" href="/static/style.css?v=20261208-captures"></head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="揭棋首页"><span class="brand-mark">揭</span><span>揭棋<span class="brand-sub">JIEQI LAB</span></span></a>
+  <nav class="mode-switch" aria-label="模式切换"><button data-mode="play" class="mode active" aria-pressed="true">人机对弈</button><button data-mode="analysis" class="mode" aria-pressed="false">局面分析</button><button id="edit-mode" class="mode" aria-pressed="false">摆棋</button></nav>
+  <div class="connection"><span class="status-dot"></span><span id="connection">等待连接</span></div>
+</header>
+<main class="workspace">
+  <section class="board-column">
+    <div class="player-bar opponent"><div class="avatar network">弈</div><div class="player-name"><strong id="top-name">我们的网络</strong><span id="top-meta">第 4 轮 · 1 秒思考</span></div><span class="side-label" id="top-side">黑方</span></div>
+    <section class="capture-tray" id="top-captures" aria-label="上方吃子记录" hidden></section>
+    <div class="board-frame"><svg id="board" viewBox="0 0 540 600" role="group" aria-label="揭棋棋盘，点击棋子后选择落点"></svg><div class="board-overlay" id="board-overlay"><div class="overlay-card"><span class="overlay-glyph">弈</span><h1>和我们的网络下一局</h1><p>暗子藏着变化，每一步都是新局面。</p><button id="quick-start" class="primary-button">执红开始</button></div></div></div>
+    <div class="player-bar human"><div class="avatar you">你</div><div class="player-name"><strong id="bottom-name">你 · 红方先行</strong><span id="bottom-meta">点选棋子，再点落点</span></div><span class="side-label" id="bottom-side">红方</span></div>
+    <section class="capture-tray" id="bottom-captures" aria-label="下方吃子记录" hidden></section>
+    <div class="board-tools"><button id="flip" class="tool-button" title="翻转棋盘">⇅ <span>翻转</span></button><button id="undo" class="tool-button" disabled>↶ <span>悔棋</span></button><span class="rule-note">Mistboard 揭棋规则 · 本地对弈</span></div>
+  </section>
+  <aside class="sidebar">
+    <section class="panel editor-panel" id="editor-panel" hidden>
+      <div class="section-title"><h3>摆棋</h3><span class="muted">先选棋子，再点棋盘</span></div>
+      <div class="editor-tools"><button data-edit-tool="move" class="secondary-button active">移动棋子</button><button data-edit-tool="erase" class="secondary-button">橡皮擦</button></div>
+      <div class="palette-label red-text">红方棋子</div><div class="piece-palette" id="red-palette"></div>
+      <div class="palette-label">黑方棋子</div><div class="piece-palette" id="black-palette"></div>
+      <div class="setup-turn"><span>轮到谁走</span><div><button data-edit-side="red" class="choice active">红方</button><button data-edit-side="black" class="choice">黑方</button></div></div>
+      <details class="stock-details" open><summary>暗子库存 <span class="muted">数量需与盘上暗子相同</span></summary><div id="stock-inputs"></div><button id="guess-stock" class="text-button">按明子数量重新推算</button><p class="editor-note">库存顺序为车、马、炮、相、士、兵。少子局面请核对库存；暗子只能放在本方初始格。</p></details>
+      <div class="editor-utilities"><button id="clear-board" class="secondary-button">清空棋盘</button><button id="standard-board" class="secondary-button">标准开局</button></div>
+      <details class="fen-details"><summary>导入 / 复制 FEN</summary><textarea id="setup-fen" rows="3" spellcheck="false" aria-label="摆棋 FEN"></textarea><div class="editor-utilities"><button id="import-setup-fen" class="secondary-button">载入 FEN</button><button id="copy-setup-fen" class="secondary-button">复制当前 FEN</button></div></details>
+      <p class="editor-note">应用后作为新的起始局面，不沿用原对局的长将、长捉和限招历史。原棋局保存在本机。</p>
+      <div id="setup-validation" class="setup-validation" aria-live="polite"></div>
+      <button id="setup-analyze" class="primary-button">应用到分析</button><label class="setup-human">对弈时你执 <select id="setup-human"><option value="red">红方</option><option value="black">黑方</option></select></label><button id="setup-play" class="secondary-button">从这里与网络对弈</button><button id="cancel-editor" class="text-button">取消摆棋，返回原局面</button>
+    </section>
+    <section class="panel status-panel">
+      <div class="panel-kicker"><span id="mode-caption">人机对弈</span><span class="live-tag">本地网络</span></div><h2 id="turn-label">棋盘已就绪</h2><p id="status-message" class="muted">选好执棋方，就可以开始了。</p><div class="thinking-track" hidden><span></span></div>
+      <div class="network-card"><div class="network-icon">N</div><div><strong>我们的第 4 轮网络</strong><span>Epoch 04 · 原 MCTS 搜索</span></div><span class="chip">已训练</span></div>
+      <div class="stats-row"><div><span>当前回合</span><strong id="round">—</strong></div><div><span>最近思考</span><strong id="think-time">—</strong></div><div><span>模拟次数</span><strong id="simulations">—</strong></div></div>
+    </section>
+    <section class="panel analysis-panel" id="analysis-panel" hidden>
+      <div class="section-title"><h3>局面分析</h3><span id="analysis-side" class="muted">当前行棋方视角</span></div>
+      <div class="analysis-controls"><span class="continuous-label">不限时 · 持续累积</span><button id="analyze" class="primary-button" disabled>开始分析</button><button id="stop-analysis" class="stop-button" hidden>停止分析</button></div>
+      <div id="analysis-empty" class="empty-state">可以替双方试走，也可以回到前面的局面。<br>开始后持续分析，点击停止后可继续走棋。</div>
+      <div id="analysis-result" hidden><div class="candidate-head"><span>候选着</span><span>Q 值</span><span>访问次数</span></div><div id="candidates"></div><button id="play-candidate" class="secondary-button">走选中的这步</button><p class="analysis-note">Q 为当前行棋方的搜索估值，范围 −1 至 +1，不等同实战胜率。箭头表示所选候选，按访问次数排序。</p></div>
+    </section>
+    <section class="panel history-panel"><div class="section-title"><h3>棋谱</h3><span id="ply-count" class="muted">0 步</span></div><div id="history-empty" class="empty-state">落子后，棋谱会记录在这里。</div><div class="move-list" id="move-list"></div><div class="history-nav" id="history-nav" hidden><button data-seek="start" aria-label="回到开局">⏮</button><button data-seek="prev" aria-label="上一步">◀</button><span id="cursor-label">0 / 0</span><button data-seek="next" aria-label="下一步">▶</button><button data-seek="end" aria-label="最后一步">⏭</button></div></section>
+    <section class="panel new-game-panel"><div class="section-title"><h3>新对局</h3><span class="muted">每步 1 秒</span></div><div class="color-choice" aria-label="选择执棋方"><button data-color="red" class="choice active" aria-pressed="true"><i class="piece-dot red-dot"></i>执红先行</button><button data-color="black" class="choice" aria-pressed="false"><i class="piece-dot black-dot"></i>执黑后行</button></div><button id="new-game" class="primary-button">开始新对局</button></section>
+    <details class="rules"><summary>怎么玩与规则说明</summary><p>点击己方棋子，再点击高亮落点。暗子第一步按初始位置的走法移动，落定后翻开；之后按翻出的棋种走。</p><p>分析模式可替双方试走、回看棋谱。回看后落子会从该处开始新分支；切回对弈即可继续和网络下棋。</p><p>本地规则：第 5 次重复裁决长将、长捉或和棋；连续 80 个半回合无吃子判和。与 Mistboard 官网的 3 次重复阈值不同。</p></details>
+  </aside>
+</main>
+<footer>揭棋实验室 <span>·</span> 你的对手是我们自己的网络 <span>·</span> 暗子真身不发送到棋盘页面</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="new-dialog"><h2>重新开一局？</h2><p>当前对局已保存在本机。新局会重新随机排列暗子。</p><div class="dialog-actions"><button id="cancel-new" class="secondary-button">继续这局</button><button id="confirm-new" class="primary-button">重新开局</button></div></dialog>
+<script src="/static/captures.js?v=20261208"></script><script src="/static/editor.js?v=20261208"></script><script src="/static/app.js?v=20261208-captures"></script>
+</body></html>

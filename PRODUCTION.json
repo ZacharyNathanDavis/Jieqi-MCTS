@@ -1,0 +1,27 @@
+{
+  "schema": "jieqi_active_production_v1",
+  "id": "P20261121_mixed_epoch01",
+  "profile": "search/production_v2_20261114/profile.json",
+  "onnx": "search/production_v2_20261114/cnn128x6_lambda07_policy.onnx",
+  "network_sha256": "9374cce5f42b8d7cae2f01d89a8df13a760a57fec802a6d663c9a56d404196ca",
+  "checkpoint": "search/production_v2_20261114/mixed_epoch01.pt",
+  "checkpoint_sha256": "1a896ba81d9474d909be7dd8c22d9a9b4a7bd009428143d87bb2d5c3c169477a",
+  "search_sha256": "8b0047d51d92d582e793f072776139bbee9eac34b88716905485fbcf4bfe3312",
+  "rollback": "search/production_v2_20261114/rollback_20261121_pre_mixed_epoch01",
+  "reference_baseline": "B20261119_epoch03_graphchance",
+  "score_vs_reference": 0.575,
+  "rules_revision": "mistboard-20261112-repetition5-20261127",
+  "rulespec_sha256": "33f550f0221558dc9c186f1ae0f8534b767a10ae84c4661e127d1d90fc44fc8c",
+  "historical_score_rules": "tiantian_jieqi",
+  "graph_transposition_stop": false,
+  "search_configuration_revision": "20261130_root_recent_apply",
+  "search_change_record": "maintenance/20261130_enable_recent_root/README.md",
+  "historical_score_search_transposition_stop": true,
+  "root_recent": "apply",
+  "search_default_budget": {
+    "movetime_ms": 1000,
+    "simulation_ceiling": 10000000
+  },
+  "previous_search_sha256": "8df6ab2a6d06869e3658026a80ecad345dcc18e0b9e4b35974b1f30918fa13e0",
+  "historical_score_root_recent": false
+}

@@ -1,0 +1,13 @@
+# 文档索引
+
+- [先了解当前状态](research-status.md)
+- [架构](architecture.md)
+- [运行/检查入口](quickstart.md)
+- [源码阅读地图](code-map.md)
+- [权重/数据/依赖](artifacts.md)
+- [贡献方式](../CONTRIBUTING.md)
+- [24项问题](../maintenance/20261208_network_search_handoff/问题清单与联网研究交接.md)
+- [联网研究总稿](../maintenance/20261209_broad_online_review/README.md)
+
+maintenance中保留选中的原相对路径，原报告引用的全部大文件和历史目录不一定在此。
+PUBLIC_REPOSITORY_MANIFEST.json列出本次实际发布范围及逐文件SHA。

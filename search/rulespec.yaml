@@ -1,0 +1,255 @@
+# ============================================================
+# 揭棋 RuleSpec v0.1（重冻结版 / re-freeze）
+# Single Source of Truth —— 核心规则引擎唯一允许读取的规则来源
+#
+# 重要：本文件是对项目书初版草稿的【Step 0 重冻结】。
+# 草稿在三处核心机制上与真实揭棋（天天象棋 / PikaJieQi / Pikafish-jieqi
+# 及揭棋标准化提案）不一致，已在 rulespec.md「勘误与重冻结说明」中逐条
+# 给出证据与理由。架构、闸门、反作弊约束、毕业指标保持不变。
+# 本解析器为严格解析：缺字段 / 未知枚举 / 未知键一律 FAIL，不提供默认值。
+# ============================================================
+
+meta:
+  game: "jieqi"
+  game_name_cn: "揭棋"
+  version: "0.1"
+  spec_revision: "candidate-reset-observer-20261019"
+  frozen: true
+  frozen_date: "2026-09-18"
+  rule_family: "tiantian_jieqi"
+
+board:
+  rows: 10
+  cols: 9
+  river_row: 4            # 河界在 row4 与 row5 之间；黑方主场 0..4，红方主场 5..9
+  red_palace:
+    rows: [7, 8, 9]
+    cols: [3, 4, 5]
+  black_palace:
+    rows: [0, 1, 2]
+    cols: [3, 4, 5]
+
+pieces:
+  type_order: ["R", "N", "C", "B", "A", "K", "P"]
+  types:
+    - {id: "R", name_cn: "车", value: 9}
+    - {id: "N", name_cn: "马", value: 4}
+    - {id: "C", name_cn: "炮", value: 4.5}
+    - {id: "B", name_cn: "相", value: 2}
+    - {id: "A", name_cn: "士", value: 2}
+    - {id: "K", name_cn: "将", value: 100}
+    - {id: "P", name_cn: "兵", value: 1}
+
+# ------------------------------------------------------------
+# 初始布局（勘误 E1）：将/帅为明子置于原点；每方其余 15 子为暗子，
+# 身份在本方 15 个非将初始位之间 Fisher-Yates 随机洗牌。
+# 暗子所在格的“位置标准子型”(fake/positional type) 决定其第一步走法。
+# ------------------------------------------------------------
+initial_setup:
+  king_revealed_at_start: true
+  dark_count_per_side: 15
+  identity_assignment: "random_shuffle_within_side"
+  shuffle:
+    algorithm: "fisher_yates"
+    rng: "mt19937_64"
+    seed_source: "game_seed"
+
+  # 标准象棋初始位 -> 该位暗子的“假子/位置子型”；将位为明将
+  standard_layout:
+    red:
+      - {row: 9, col: 0, fake: "R"}
+      - {row: 9, col: 1, fake: "N"}
+      - {row: 9, col: 2, fake: "B"}
+      - {row: 9, col: 3, fake: "A"}
+      - {row: 9, col: 4, fake: "K"}
+      - {row: 9, col: 5, fake: "A"}
+      - {row: 9, col: 6, fake: "B"}
+      - {row: 9, col: 7, fake: "N"}
+      - {row: 9, col: 8, fake: "R"}
+      - {row: 7, col: 1, fake: "C"}
+      - {row: 7, col: 7, fake: "C"}
+      - {row: 6, col: 0, fake: "P"}
+      - {row: 6, col: 2, fake: "P"}
+      - {row: 6, col: 4, fake: "P"}
+      - {row: 6, col: 6, fake: "P"}
+      - {row: 6, col: 8, fake: "P"}
+    black:
+      - {row: 0, col: 0, fake: "R"}
+      - {row: 0, col: 1, fake: "N"}
+      - {row: 0, col: 2, fake: "B"}
+      - {row: 0, col: 3, fake: "A"}
+      - {row: 0, col: 4, fake: "K"}
+      - {row: 0, col: 5, fake: "A"}
+      - {row: 0, col: 6, fake: "B"}
+      - {row: 0, col: 7, fake: "N"}
+      - {row: 0, col: 8, fake: "R"}
+      - {row: 2, col: 1, fake: "C"}
+      - {row: 2, col: 7, fake: "C"}
+      - {row: 3, col: 0, fake: "P"}
+      - {row: 3, col: 2, fake: "P"}
+      - {row: 3, col: 4, fake: "P"}
+      - {row: 3, col: 6, fake: "P"}
+      - {row: 3, col: 8, fake: "P"}
+
+  # 每方 16 子总池；将固定明置于原点，15 暗子池不含将
+  full_pool: {R: 2, N: 2, C: 2, B: 2, A: 2, K: 1, P: 5}
+  dark_pool: {R: 2, N: 2, C: 2, B: 2, A: 2, K: 0, P: 5}
+
+# ------------------------------------------------------------
+# 暗子机制（勘误 E2）：
+# 不存在“原地翻子并单独消耗一回合”的 UNCOVER 动作。
+# 暗子【可以】移动：其唯一一次暗子移动必须按其所在位置的标准子型
+# （假子）走法完成；该步走完（无论吃子与否）立即翻开为真实身份，
+# 此后按真实子型行走。暗子不能给将/将军。
+# 暗子是实体棋子：阻挡滑动子、可作为炮架、可被吃。
+# ------------------------------------------------------------
+dark_piece_rules:
+  dark_can_move: true
+  dark_first_move_uses: "positional_fake_type"
+  reveal_trigger: "after_first_move"
+  in_place_uncover_action: false
+  uncover_consumes_turn: false
+  dark_gives_check: false
+  dark_blocks_sliders: true
+  dark_can_be_cannon_screen: true
+  dark_can_be_captured: true
+  can_move_opponent_dark: false
+
+# 揭子（明子）特殊走法（勘误 E3）：
+# 翻开后的士可出九宫、相(象)可过河；二者保留原有步型
+# （士斜走1格；相走田字2格且塞象眼仍生效），仅解除地域限制。
+revealed_piece_rules:
+  revealed_advisor:
+    step: "diagonal_1"
+    restricted_to_palace: false
+  revealed_bishop:
+    step: "diagonal_2"
+    eye_blocking: true
+    restricted_to_own_half: false
+    can_cross_river: true
+  fake_advisor_restricted_to_palace: true
+  fake_bishop_restricted_to_own_half: true
+
+# 暗子被吃后的身份可见性（勘误 E4）：
+# competitive_jieqi（天天象棋 / PikaJieQi 约定，默认）：
+#   吃子方私下得知被吃暗子身份，被吃方(原主)不知道，第三方不知道。
+# 另两种作为可严格测试的策略开关保留，默认 capturer_only。
+capture_visibility:
+  policy: "capturer_only"
+  allowed: ["capturer_only", "hidden_from_all", "public"]
+  revealed_capture_is_public: true
+  mover_reveal_is_public: true
+
+movement:
+  standard_xiangqi: true
+  rook: {type: "orthogonal_slide", can_jump: false}
+  knight: {type: "l_shape", blocked_by_leg: true}
+  cannon:
+    type: "orthogonal_slide"
+    quiet_no_jump: true
+    capture_requires_exactly_one_screen: true
+  bishop: {type: "diagonal_2", blocked_by_eye: true}
+  advisor: {type: "diagonal_1"}
+  king: {type: "orthogonal_1", restricted_to_palace: true}
+  pawn:
+    forward_only_before_river: true
+    forward_or_sideways_after_river: true
+    never_backward: true
+
+check_rules:
+  check_only_from_revealed: true
+  dark_pieces_cannot_check: true
+  must_respond_to_check: true
+  checkmate_ends_game: true
+  stalemate_ends_game: true
+  stalemate_result: "loss_for_side_to_move"
+  flying_general:
+    enabled: true
+    both_kings_always_revealed: true
+    any_piece_blocks_including_dark: true
+    violation_result: "loss_for_violating_player"
+
+# 终局判定优先级（数字小者先判）。天天象棋口径（三亚杯规程/客服汇总）。
+terminal_order:
+  - {rank: 1, test: "king_captured", result: "win_for_capturer"}
+  - {rank: 2, test: "checkmate", result: "win_for_checkmating_player"}
+  - {rank: 3, test: "stalemate", result: "loss_for_side_to_move"}
+  - {rank: 4, test: "mutual_perpetual", result: "draw"}
+  - {rank: 5, test: "repetition", result: "draw"}
+  - {rank: 6, test: "insufficient_material", result: "draw"}
+  - {rank: 7, test: "natural_limit", result: "draw"}
+  - {rank: 8, test: "move_limit", result: "draw"}
+
+# 重复局面哈希：只含【公开可观测】信息——
+# 明子(位置+身份)、暗子位置(仅“此处为某方暗子”，不含真实身份)、轮到谁。
+# 天天象棋：非将非捉时，同一公开局面重复 5 次判和（第 4 次起提示）。
+repetition:
+  enabled: true
+  threshold: 5
+  result: "draw"
+  applies_when: "non_check_non_chase"
+  hash_includes:
+    - "revealed_piece_positions"
+    - "revealed_piece_identities"
+    - "dark_piece_positions_as_unknown_blobs"
+    - "side_to_move"
+  hash_excludes:
+    - "dark_true_identities"
+
+# 自然限招（天天）：120 步(60 回合)无吃子判和；吃子或暗子首步翻开清空计数；
+# 其中将军(双方)最多累计 20 回合(=40 plies)算入限招，超出的将军着不计数；
+# 应将着不计数、不清空；普通闲着每手 +1。
+natural_limit:
+  enabled: true
+  threshold_plies: 120
+  reset_on: ["capture", "reveal_first_move"]
+  check_rounds_cap: 20
+  check_plies_cap: 40
+  answer_check_counts: false
+  quiet_move_counts: true
+
+# 无进攻子力：棋盘上除双将外无任何棋子（明暗皆无）时自动判和。
+insufficient_material:
+  enabled: true
+  bare_kings_draw: true
+
+# 总步数上限（天天）：400 步(200 回合)自动判和；最后一步将死/困毙不判和。
+move_limit:
+  enabled: true
+  threshold_plies: 400
+  result: "draw"
+  last_move_checkmate_or_stalemate_overrides: true
+
+# 长将/长捉（天天硬性禁着，需要历史上下文，见 core/adjudication）。
+# 单方违规：禁着（无棋可变则判负）；双方相互长将/长捉：判和。
+perpetual:
+  enabled: true
+  check:
+    enabled: true
+    single_piece_rounds: 6      # 一子连续将军最多 6 回合(6 次己方差)
+    two_piece_rounds: 12        # 两子交替最多 12 回合，任一子不得连续 6 次
+    three_plus_piece_rounds: 18
+    per_piece_max_consecutive: 6
+    one_side_violation: "illegal_move"
+    mutual_violation: "draw"
+  chase:
+    enabled: true
+    max_rounds: 6
+    exempt_chaser_types: ["P", "K", "A", "B"]  # 卒(兵)帅(将)士(仕)象(相)可长捉
+    target_must_be_revealed: true               # v0.1 不对暗子定义“捉”
+    target_must_be_non_king: true
+    one_side_violation: "illegal_move"
+    mutual_violation: "draw"
+    note: "v0.1 采用保守可判定的捉子定义(非豁免明子连续攻击同枚价值不高于己的敌子)，完整亚洲棋规根棋子/牵制分析列为已知边界"
+
+rng:
+  default_game_seed: "0x12345678"
+  require_deterministic_seed: true
+
+anti_cheat:
+  truth_only_in_true_state: true
+  observation_no_truth_reference: true
+  belief_no_hidden_identity_access: true
+  sampler_no_truth_access: true
+  no_global_hidden_identity: true
+  production_debug_interface_separation: true

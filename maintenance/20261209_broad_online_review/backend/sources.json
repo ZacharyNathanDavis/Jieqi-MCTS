@@ -1,0 +1,247 @@
+{
+  "date": "2026-12-09",
+  "not_exhaustive": true,
+  "sources": [
+    {
+      "id": "B01",
+      "title": "FlashAttention standard interface and experimental Triton",
+      "urls": [
+        "https://github.com/Dao-AILab/flash-attention/blob/c3d14b2d2a112236824c13106848dbfb73d10087/flash_attn/flash_attn_triton.py",
+        "https://github.com/Dao-AILab/flash-attention"
+      ],
+      "read_level": "official_readme_and_pinned_experimental_code",
+      "files": [
+        {
+          "file": "flash_readme.md",
+          "sha256": "195fa6bf1c72617ec5ec34a52c4488294e3cd2cc318478520a92fc6fcb123bcf"
+        },
+        {
+          "file": "flash_triton.py",
+          "sha256": "0eef35cdb87c2ecef413112c9b4d28a73886be31857dc642a190d43b6ceeb7d4"
+        }
+      ],
+      "key_findings": [
+        "Standard documented CUDA API supports ALiBi/window/causal but has no arbitrary dense-bias argument; experimental Triton code explicitly supports bias."
+      ],
+      "limits": [
+        "Do not equate ALiBi with dynamic per-head relational bias. Experimental code has author-stated race-condition caveats; no Windows or local speed validation. README is a fetched main byte snapshot, not verified at pinned HEAD."
+      ]
+    },
+    {
+      "id": "B02",
+      "title": "xFormers tensor-bias CUTLASS",
+      "urls": [
+        "https://github.com/facebookresearch/xformers/blob/v0.0.28.post3/xformers/ops/fmha/cutlass.py"
+      ],
+      "read_level": "tagged_official_code",
+      "files": [
+        {
+          "file": "xformers_v28_cutlass.py",
+          "sha256": "ed0ac9b80635625cc45fffe71f807b94bc02330081b35d5891bd299c44a26322"
+        },
+        {
+          "file": "xformers_v28_bias.py",
+          "sha256": "f32d6a7a4fab888b95f8493bf0431230369a0e34289310c25b59f453374534c2"
+        },
+        {
+          "file": "xformers_v28_init.py",
+          "sha256": "ebc220ba9c78387b7bdd9463ca45fb7e7a818d1f1ece299c29c969981fc27d62"
+        }
+      ],
+      "key_findings": [
+        "FwOp supports torch.Tensor bias, CUDA and half; alignment checks and head dimension32 are visible."
+      ],
+      "limits": [
+        "Need actual stride/alignment/kernel checks at length90; no drop-in C++ or end-to-end speed proof."
+      ]
+    },
+    {
+      "id": "B03",
+      "title": "Lc0 fused MHA with dense attention bias",
+      "urls": [
+        "https://github.com/LeelaChessZero/lc0/blob/fd41ee6be74fb8715b60ac5cc34082d650cb856e/src/neural/backends/cuda/cutlass_kernels.cu"
+      ],
+      "read_level": "pinned_official_cpp_code",
+      "files": [
+        {
+          "file": "lc0_pinned_cutlass.cu",
+          "sha256": "1cb1b07cb8bf5ccab1bf83ec82b36531e2935e8605240c3e9655ef1ec90c9663"
+        }
+      ],
+      "key_findings": [
+        "Sm80 AttentionKernel receives attn_bias_ptr and B/H/M strides; wrapper supports half and conditionally BF16, while the float wrapper explicitly throws unsupported."
+      ],
+      "limits": [
+        "64-token dimensions and strides are hardcoded. 90-token adaptation and full network latency unverified. GPL license requires review before code reuse."
+      ]
+    },
+    {
+      "id": "B04",
+      "title": "PyTorch FlexAttention score modification",
+      "urls": [
+        "https://pytorch.org/blog/flexattention/",
+        "https://github.com/pytorch/pytorch/blob/v2.5.1/torch/nn/attention/flex_attention.py"
+      ],
+      "read_level": "official_blog_and_tagged_interface_code",
+      "files": [
+        {
+          "file": "flex_blog.html",
+          "sha256": "c74449e6429d5464a8256c86b18679f7ac5868cd80f62e20f8aa154e7ecc8075"
+        },
+        {
+          "file": "flex_blog.txt",
+          "sha256": "57ee9d86aa1e9e5e034cde0ffaebb1544ef5030cfdb641768c31d2a7c0c8db7d"
+        },
+        {
+          "file": "pytorch_v251_flex.py",
+          "sha256": "228c6157811340b01d76c2a03ef1816e4d67d9653efc07191a3bca8bb2669311"
+        }
+      ],
+      "key_findings": [
+        "score_mod receives score,b,h,q_idx,kv_idx and can express dynamic additive bias in fused attention."
+      ],
+      "limits": [
+        "torch.compile/Triton integration differs from current C++ TRT backend. No local compiler or performance validation."
+      ]
+    },
+    {
+      "id": "B05",
+      "title": "cuDNN frontend SDPA Bias input",
+      "urls": [
+        "https://github.com/NVIDIA/cudnn-frontend/blob/v1.12.0/include/cudnn_frontend/node/scaled_dot_product_flash_attention.h"
+      ],
+      "read_level": "tagged_official_header_code",
+      "files": [
+        {
+          "file": "cudnn_v112_attention.h",
+          "sha256": "0a09ff4d02bf64152e97af3abbacde294bb4fd7948449b3297c2ae4e9e442abc"
+        }
+      ],
+      "key_findings": [
+        "Bias is an explicit graph input and score modifier."
+      ],
+      "limits": [
+        "Exact engine support for installed versions, RTX3060, shape90 and CUDA Graph not established. Old Attention doc URL redirected to generic overview; not used as support-matrix evidence."
+      ]
+    },
+    {
+      "id": "B06",
+      "title": "KataGo CUDA and fused FFN",
+      "urls": [
+        "https://github.com/lightvector/KataGo/blob/95923f577c95b7315f77ebec2ba6f13fa6f726ec/cpp/neuralnet/cudaandrocmbackend.inc",
+        "https://github.com/lightvector/KataGo/blob/95923f577c95b7315f77ebec2ba6f13fa6f726ec/cpp/neuralnet/cudafusedffn.cu"
+      ],
+      "read_level": "pinned_official_code",
+      "files": [
+        {
+          "file": "katago_cuda.inc",
+          "sha256": "dd21d658a48764134452aa5cc210f0112bf4f3b0a64be87ede39f7e490ac4cbf"
+        },
+        {
+          "file": "katago_ffn.cu",
+          "sha256": "bcbdb7cf33ec17c98e3066b0973d7df21a5d432bdef795f7615fbb7a6e9d1492"
+        }
+      ],
+      "key_findings": [
+        "Whole pipeline includes fused FFN, attention, normalization/layout work."
+      ],
+      "limits": [
+        "Current project already has MHA fusion and CUDA Graph. Local FFN plugin full-network negative result retained; speedup factors do not transfer."
+      ]
+    },
+    {
+      "id": "B07",
+      "title": "CUTLASS dual GEMM example",
+      "urls": [
+        "https://github.com/NVIDIA/cutlass/blob/v3.5.1/examples/45_dual_gemm/dual_gemm.cu"
+      ],
+      "read_level": "tagged_official_example_code",
+      "files": [
+        {
+          "file": "cutlass_dual.cu",
+          "sha256": "626163980d07d85ace262e866384ee3952994c20af489c59abe4f5fd47d56fe3"
+        }
+      ],
+      "key_findings": [
+        "Paired GEMM epilogues offer a fused-gating implementation pattern."
+      ],
+      "limits": [
+        "Example is not a complete NBT3 block or proof of end-to-end benefit."
+      ]
+    },
+    {
+      "id": "B08",
+      "title": "TensorRT optimization and accuracy guidance",
+      "urls": [
+        "https://docs.nvidia.com/deeplearning/tensorrt/latest/performance/optimization.html",
+        "https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/accuracy-considerations.html",
+        "https://github.com/NVIDIA/TensorRT/blob/release/10.4/include/NvInferRuntime.h"
+      ],
+      "read_level": "official_docs_sections_and_versioned_header",
+      "files": [
+        {
+          "file": "trt_optimization.txt",
+          "sha256": "17d0de833cfb3acec5cecce7cdaae1cc78e0f1030a73fa569f1194916ed38617"
+        },
+        {
+          "file": "trt_accuracy.txt",
+          "sha256": "0fd6b7ff22dc6db8c0e0597bb04ab2ac249ddd50d1674a7436ae94139d45ea23"
+        },
+        {
+          "file": "trt_benchmarking.txt",
+          "sha256": "1ca89e27f6c10b1e18cb01acd1d1886f6dcd43160fe41b2fc49323528ba250e8"
+        },
+        {
+          "file": "trt_v104_plugin.h",
+          "sha256": "397a64510a7a3fdf2b77bf63f9a3d137d028c6181c76b8932d39a9ba938b5e07"
+        }
+      ],
+      "key_findings": [
+        "Fusion, formats, launch overhead, CUDA Graph, mixed precision and realistic benchmarking matter."
+      ],
+      "limits": [
+        "Latest docs are not all available in installed TRT10.4. They do not identify our specific fusion-loss trigger."
+      ]
+    },
+    {
+      "id": "B09",
+      "title": "ONNX Runtime TensorRT Execution Provider",
+      "urls": [
+        "https://onnxruntime.ai/docs/execution-providers/TensorRT-ExecutionProvider.html"
+      ],
+      "read_level": "official_documentation_sections",
+      "files": [
+        {
+          "file": "ort_trt_doc.txt",
+          "sha256": "ab40e04655e113f7125de3cf5ae746a837cdd4f45c0a279524957550d759dda4"
+        }
+      ],
+      "key_findings": [
+        "Engine/timing caches and subgraph diagnostics can support reproducibility."
+      ],
+      "limits": [
+        "Match options to installed ORT1.20.2. Cache use does not guarantee MHA fusion or identical precision."
+      ]
+    },
+    {
+      "id": "B10",
+      "title": "cutechess evaluation tooling",
+      "urls": [
+        "https://github.com/cutechess/cutechess"
+      ],
+      "read_level": "official_readme",
+      "files": [
+        {
+          "file": "cutechess_readme.md",
+          "sha256": "ae21bfd13572583f0d2deee46059c553ce2a843ec8e7deb2a8ab49fe70bf974f"
+        }
+      ],
+      "key_findings": [
+        "Reference engine-match tooling."
+      ],
+      "limits": [
+        "No Jieqi rules support or local match integration established. Not evidence of playing-strength gain."
+      ]
+    }
+  ]
+}

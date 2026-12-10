@@ -1,0 +1,55 @@
+{
+  "schema": "jieqi_frozen_baseline_v1",
+  "id": "B20261119_epoch03_graphchance",
+  "status": "FROZEN",
+  "frozen_at": "2026-11-19T12:21:14.045173+08:00",
+  "authorization": "User explicitly requested freezing the current network and search as baseline.",
+  "network": {
+    "architecture": "128x6 CNN joint value/policy observer-only 18x10x9 + 20",
+    "epoch": 3,
+    "onnx": "bundle/cnn128x6_lambda07_policy.onnx",
+    "sha256": "f48941a940e460ce03c8660f73344a635900540add081f9aaae3ecd67fe1bc4a",
+    "checkpoint": "training/epoch03.pt",
+    "checkpoint_sha256": "12324665b35c0f95d8ac2609457694db1947c03a59a802c894e3caa84317be5a"
+  },
+  "search": {
+    "executable": "bundle/jieqi_root_policy.exe",
+    "sha256": "4f8050039a1971542c34fee7098cbf5a656dd67db252a5ef8eb28bbfb91f1bca",
+    "algorithm": "Graph/Chance information-set DAG; idempotent recursive Q and corrected chance catch-up",
+    "worlds": 1,
+    "graph_depth": 16,
+    "batch_rounds": 32,
+    "graph_prepare_threads": 8,
+    "recursive_q": true,
+    "default_simulations": 941,
+    "match_budget": {
+      "movetime_ms": 1000,
+      "simulation_ceiling": 10000000
+    },
+    "inference": "TensorRT FP16 + CUDA Graph + fixed batch32 + IO binding"
+  },
+  "rulespec_sha256": "532b3fc2524b6d08c5513ef2d87aaf477464b4b6a3674c45dd71b3dca7ecfab5",
+  "evaluation": {
+    "games": 300,
+    "wins": 192,
+    "losses": 104,
+    "draws": 4,
+    "score_rate": 0.6466666666666666,
+    "paired_deals": 150,
+    "workers": 2,
+    "both_movetime_ms": 1000,
+    "opponent_sha256": "28cca63405a7ea069359c19dd1a9885851ccf2e0b6543a12ea8ca61a27586452",
+    "opponent_commit": "bcc83f88ee18760e60903d1a3aaa61ef6f70f2c9",
+    "protocol": "graph_chance_vs_mistboard_pikajieqi_actual_movetime_legal_roots_v2",
+    "limitations": [
+      "Pika receives a fresh observer-view FEN snapshot each turn; full repetition history and RNG state are not shared.",
+      "Scoring uses this package's tiantian_jieqi rulespec; complete official long-check/long-chase conformance is not certified.",
+      "Only terminal games independently replayed by the CPU referee are scored; failures and unfinished games are not draws."
+    ]
+  },
+  "source_snapshot": "source_snapshot/",
+  "source_validation": "matched current deployed semantic_search_promotion source hashes",
+  "immutable_policy": "Do not overwrite this baseline. Future changes are separate candidates and require a new baseline ID for promotion.",
+  "cache_policy": "Runtime writes go to search/cache/baselines outside this snapshot.",
+  "training_note": "Checkpoint is epoch03 weights with BN state; original optimizer state was not saved."
+}

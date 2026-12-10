@@ -1,0 +1,265 @@
+[
+  {
+    "id": "S1",
+    "title": "Information Set Monte Carlo Tree Search",
+    "url": "https://doi.org/10.1109/TCIAIG.2012.2200894",
+    "file": "ismcts_author_pdf.pdf",
+    "sha256": "aa0311375281adc7219b72c810d106137e6074d2ff4a6d4f5ad2a6c9ec3daa37",
+    "access_level": "fulltext_sections",
+    "version": "2012 journal; author PDF,25 pages",
+    "key_findings": [
+      "§IV/§VIII and appendix inspected: info-set trees reduce strategy fusion/duplicate search; nonlocality needs inference/opponent modelling and is outside paper scope; MO-ISMCTS opponent sees root-known private facts unless otherwise modelled."
+    ],
+    "applicability_limits": [
+      "No Nash-equilibrium guarantee for this Jieqi adaptation; paper evaluates LOTR:C, Phantom and Dou Di Zhu, not actor-value recursive graph backup."
+    ],
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "S2",
+    "title": "Re-determinizing IS-MCTS in Hanabi",
+    "url": "https://arxiv.org/html/1902.06075v2",
+    "file": "ris_full.txt",
+    "sha256": "21b0450e57a3919f8dc13088e4bf9befc894057eb5067b27ed7536a1503ff541",
+    "access_level": "fulltext_sections",
+    "version": "arXiv1902.06075v2; journal conference DOI10.1109/CIG.2019.8848097",
+    "key_findings": [
+      "§IV and §VIII read: re-determinize from acting player to reduce root-info leakage; explicitly admits impossible worlds can pollute root backups; does not solve non-locality; uniform root belief remains."
+    ],
+    "applicability_limits": [
+      "Hanabi is cooperative with unusual visibility; native method can violate our coherent finite-deck/history contract; cannot be blindly copied."
+    ],
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "S3",
+    "title": "Monte-Carlo Planning in Large POMDPs (POMCP)",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2010/file/edfbe1afcf9246bb0d40eb4d8027d90f-Paper.pdf",
+    "file": "pomcp_full.pdf",
+    "sha256": "fa4c2e0d4a42c82b22bf4163a0096a95ea0cffa000ce81dc33e0aa97146fc92f",
+    "access_level": "fulltext_sections",
+    "version": "NeurIPS2010;9 pages",
+    "key_findings": [
+      "Root sample then action-observation history tree; sample real return; theorem requires correct belief and finite-horizon POMDP."
+    ],
+    "applicability_limits": [
+      "Single decision-maker hidden-state model; adversarial private-information player is not automatically fixed environment."
+    ],
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "S4",
+    "title": "Online algorithms for POMDPs with continuous state, action, observation spaces (POMCPOW/PFT-DPW)",
+    "url": "https://arxiv.org/html/1709.06196v6",
+    "file": "pomcp_paper.txt",
+    "sha256": "834530c296fc96524e4c1e3c5034e3a747a6af9551d4740b6de414a34a3a9d23",
+    "access_level": "fulltext_sections",
+    "version": "arXiv1709.06196v6",
+    "key_findings": [
+      "Progressive widening alone with continuous observations can collapse node belief to one particle; weighted filtering fixes that setting; §4.4 needs explicit observation probability/density."
+    ],
+    "applicability_limits": [
+      "Jieqi observations here are discrete; no evidence our graph has this exact collapse; not a direct multiplayer-equilibrium solution."
+    ],
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "S5",
+    "title": "Regret Minimization in Games with Incomplete Information (CFR)",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2007/file/08d98638c6fcd194a4b1e6992063e944-Paper.pdf",
+    "file": "cfr_original.pdf",
+    "sha256": "e02fcf7572fa1dae50547aee346465960ad4a85c39d48e3ce7b12089b7ecd022",
+    "access_level": "fulltext_sections",
+    "version": "NeurIPS2007;8 pages",
+    "key_findings": [
+      "Counterfactual reach excludes updating player; per-information-set regret + reach-weighted average strategy; zero-sum/perfect-recall convergence assumptions."
+    ],
+    "applicability_limits": [
+      "Does not make current one-scalar network or visitation recursive-Q a CFR value representation; full games need huge state counts."
+    ],
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "S6",
+    "title": "Monte Carlo Sampling for Regret Minimization in Extensive Games",
+    "url": "https://mlanctot.info/files/papers/nips09mccfr.pdf",
+    "file": "mccfr_paper.pdf",
+    "sha256": "80bbcdd3b2743de4094682d08af54674a9ca03a5505b2d4b7ba666540b950f53",
+    "access_level": "fulltext_sections",
+    "version": "NeurIPS2009;9 pages",
+    "key_findings": [
+      "MCCFR samples preserve CFR regret update in expectation with explicit sampling correction; external/outcome sampling; nonzero support matters."
+    ],
+    "applicability_limits": [
+      "PUCT deterministic counts are not proposal probabilities and arbitrary Q backups are not counterfactual estimators."
+    ],
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "S7",
+    "title": "Variance Reduction in Monte Carlo Counterfactual Regret Minimization using Baselines",
+    "url": "https://arxiv.org/html/1809.03057v1",
+    "file": "vrmccfr_full.txt",
+    "sha256": "68663fbc8db1b9ab4b3576dbb9230c8df3d00910e85a354fd35a68934e93ead9",
+    "access_level": "fulltext_sections",
+    "version": "arXiv1809.03057v1",
+    "key_findings": [
+      "Baseline/control-variate corrected estimates stay unbiased, including recursive bootstrapping; perfect baseline yields zero variance in estimator."
+    ],
+    "applicability_limits": [
+      "Guarantee is for MCCFR estimator with correct importance weights/target; does not directly apply to adaptive shared recursive-Q or neural bias."
+    ],
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "S8",
+    "title": "DeepStack: Expert-Level AI in No-Limit Poker",
+    "url": "https://arxiv.org/html/1701.01724v3",
+    "file": "deepstack_html.txt",
+    "sha256": "348a5c5feec334d3dbe864368cc462ad351406192004ddde5e61d44eac66b6db",
+    "access_level": "fulltext_sections",
+    "version": "arXiv1701.01724v3",
+    "key_findings": [
+      "Continual re-solving retains own range plus opponent counterfactual-value vector; depth-limited value conditioned on both ranges; theorem separates value error and solver iteration."
+    ],
+    "applicability_limits": [
+      "Poker-specific range sizing and abstraction; not drop-in scalar negamax; no sub-1s Jieqi feasibility demonstration."
+    ],
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "S9",
+    "title": "Combining Deep RL and Search for Imperfect-Information Games (ReBeL)",
+    "url": "https://arxiv.org/html/2007.13544v2",
+    "file": "rebel_full.txt",
+    "sha256": "e290139dba42301a9b3e1b1b276be71c307cc15394859dfb041d1a1855a15065",
+    "access_level": "fulltext_sections",
+    "version": "arXiv2007.13544v2;NeurIPS2020",
+    "key_findings": [
+      "Public belief states based on common public observations AND policies; search uses vector of infostate values; convergence assumes 2p0s and appropriate leaf-value error/solve conditions; appendix notes experimental CFR-AVG policy-input/output mismatch."
+    ],
+    "applicability_limits": [
+      "Current single-actor inventory + scalarV not PBS/CFR leaf vector; released repo only Liars Dice; scalar PBS theorem not immediate practical solution to billions of private states."
+    ],
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "S10",
+    "title": "Safe and Nested Subgame Solving for Imperfect-Information Games",
+    "url": "https://arxiv.org/html/1705.02955v3",
+    "file": "safe_subgame.txt",
+    "sha256": "99ceca96daa50957e61e407306a7f7e15319b63c6ca6a62d3eca751bb7045a7a",
+    "access_level": "fulltext_sections",
+    "version": "arXiv1705.02955v3;NeurIPS2017",
+    "key_findings": [
+      "Coin Toss example proves isolated re-solving can be unsafe; safe gadget protects opponent counterfactual alternative values, and reach knowledge allows gains."
+    ],
+    "applicability_limits": [
+      "Need blueprint/ranges/valid alternative values, not just root subtree; no automatic safety if approximate constraints or unsupported private states."
+    ],
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "S11",
+    "title": "OpenSpiel official ISMCTS + CFR + outcome-sampling MCCFR",
+    "url": "https://github.com/google-deepmind/open_spiel/tree/4956843d7375e29a4c986425c66f897d7ac15340/open_spiel/python/algorithms",
+    "file": "open_spiel_pinned_ismcts.txt",
+    "sha256": "b15fedf7a97b129d84b165d004a5a06a7aff25b1effe817274d372a505681f5d",
+    "access_level": "code",
+    "version": "4956843d7375e29a4c986425c66f897d7ac15340; Apache2.0",
+    "key_findings": [
+      "ISMCTS: current_player + information_state_string key, root resampling, chance-outcomes probabilities, scalar per-action sum of returns[cur_player], explicit final MAX_VISIT_COUNT/MAX_VALUE; CFR source tracks chance and all players reach separately."
+    ],
+    "applicability_limits": [
+      "Official API and small-game semantic reference, not evidence that any final selector is best here; evaluator(state) may see full state unless caller enforces observation-safe model."
+    ],
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "S12",
+    "title": "Facebook Research ReBeL official code",
+    "url": "https://github.com/facebookresearch/rebel/tree/7960a42750f3407ea9eb2c3333d4c2a7961f6df4",
+    "file": "rebel_pinned_readme.txt",
+    "sha256": "b3ead0bc0f4a0717f6e91f578766100c1814cc05f1dafad14f563a8f732bb810",
+    "access_level": "repository_readme",
+    "version": "7960a42750f3407ea9eb2c3333d4c2a7961f6df4; Apache2.0",
+    "key_findings": [
+      "Official implementation only Liars Dice; CFR needs multiple NN evaluations per iteration; docs distinguish sampled-policy exploitability from exact huge recursive full policy."
+    ],
+    "applicability_limits": [
+      "Did not inspect full C++ solver; README scaling claims cannot be turned into Jieqi runtime cost."
+    ],
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "S13",
+    "title": "JuliaPOMDP BasicPOMCP source",
+    "url": "https://github.com/JuliaPOMDP/BasicPOMCP.jl/blob/master/src/solver.jl",
+    "file": "pomcp_basic_source.txt",
+    "sha256": "48ccc48cd0c7c15347a151346a76d61b61ecd60b2ba2a282369ac56488d989e6",
+    "access_level": "code",
+    "version": "HEAD a8c685243df54b7c6aad768a23be1fdc2ed6a779 resolved; fetched mutable master before pin, byte snapshot saved",
+    "key_findings": [
+      "Loops root rand(b), action-observation child key, real R then incremental mean, max-time checks, no negamax over different observers."
+    ],
+    "applicability_limits": [
+      "Pinned re-fetch timed out; source snapshot provenance less strong than S11; only single-agent reference.",
+      "Exact evidence is local byte snapshot SHA; later HEAD is repository-state marker only, not verified identical source."
+    ],
+    "access_date": "2026-12-09",
+    "fetch_url": "https://raw.githubusercontent.com/JuliaPOMDP/BasicPOMCP.jl/master/src/solver.jl",
+    "later_resolved_head": "a8c685243df54b7c6aad768a23be1fdc2ed6a779",
+    "snapshot_verified_at_head": false
+  },
+  {
+    "id": "S14",
+    "title": "JuliaPOMDP POMCPOW official README",
+    "url": "https://github.com/JuliaPOMDP/POMCPOW.jl/blob/master/README.md",
+    "file": "pomcpow_readme.txt",
+    "sha256": "b8a88dafddaeef9f10366f7b98e4ca3d9b9db80ba1c0ea5c18db5da30a84ec6d",
+    "access_level": "repository_readme",
+    "version": "HEAD76d157689d21aa34e1300cffeb130c7853c32db9 resolved; README master snapshot",
+    "key_findings": [
+      "Explicit observation model requirement; repeated-observation check useful for discrete observations, dictionary maintenance has cost."
+    ],
+    "applicability_limits": [
+      "Source solver path404, pinned README re-fetch timed out; not examined full source."
+    ],
+    "access_date": "2026-12-09",
+    "fetch_url": "https://raw.githubusercontent.com/JuliaPOMDP/POMCPOW.jl/master/README.md",
+    "later_resolved_head": "76d157689d21aa34e1300cffeb130c7853c32db9",
+    "snapshot_verified_at_head": false
+  },
+  {
+    "id": "S15",
+    "title": "Community RIS-MCTS Hanabi implementation",
+    "url": "https://github.com/git-pushz/hanabi-mcts/tree/f7282cec99ede1946ca42633a462fe3088692218",
+    "file": "ris_pinned_readme.txt",
+    "sha256": "149aad5204ea388541f407b52eac5cc6d9bbd51d4ce6a6a41fba876a0d472ed2",
+    "access_level": "repository_readme",
+    "version": "f7282cec99ede1946ca42633a462fe3088692218",
+    "key_findings": [
+      "README explicitly says Hanabi cooperative/not zero-sum and implements Goodman paper."
+    ],
+    "applicability_limits": [
+      "Not author official repo; self-reported18/25 score not independent validation; algorithm source not audited, not counted as new theory."
+    ],
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "S16",
+    "title": "Competing in a Complex Hidden Role Game with ISMCTS",
+    "url": "https://arxiv.org/html/2005.07156v1",
+    "file": "student_games.txt",
+    "sha256": "9e0a09c73a497b28534a36ffaa2ac72fd91d8ba7665f1eb343302deb531be50b",
+    "access_level": "fulltext_sections",
+    "version": "arXiv2005.07156v1",
+    "key_findings": [
+      "SO-ISMCTS applied to Secret Hitler; discusses opponent strategy vs hidden role and heuristic modelling."
+    ],
+    "applicability_limits": [
+      "Different multiplayer hidden-role task; secondary breadth check, not key remedy evidence."
+    ],
+    "access_date": "2026-12-09"
+  }
+]

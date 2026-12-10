@@ -1,0 +1,170 @@
+{
+  "schema": "jieqi_training_online_sources_v1",
+  "date": "2026-12-09",
+  "source_families": 15,
+  "not_exhaustive": true,
+  "scope": "Training target conflict, forgetting, mixed search labels and value representation. No experiments started.",
+  "coverage_notes": [
+    "Approximately 12 successful targeted OpenAlex title lookups inspected; initial unparsed broad attempts not counted.",
+    "GitHub public API rate limit reached; continued through raw files and pinned codeload archive.",
+    "retrieval.json and supplemental_receipts.json preserve raw file hashes and failed acquisitions.",
+    "Code options are not controlled evidence of benefit in this Jieqi project."
+  ],
+  "sources": [
+    {
+      "id": "alphazero",
+      "title": "A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play",
+      "urls": ["https://arxiv.org/abs/1712.01815", "https://doi.org/10.1126/science.aar6404"],
+      "read_level": "metadata_and_abstract",
+      "version": "Science 2018; arXiv version not pinned",
+      "key_findings": ["Reference distinction between search policy targets and game-outcome value targets."],
+      "conclusion_boundary": ["No code audited in this source family; no direct hidden-information applicability established."]
+    },
+    {
+      "id": "katago",
+      "title": "Accelerating Self-Play Learning in Go",
+      "urls": ["https://arxiv.org/html/1902.10565", "https://github.com/lightvector/KataGo/blob/809189164a53404c506b44eeff2401046c8a5b6d/python/katago/train/metrics_pytorch.py", "https://github.com/lightvector/KataGo/blob/809189164a53404c506b44eeff2401046c8a5b6d/cpp/program/play.cpp"],
+      "read_level": "full_text_and_pinned_official_code",
+      "version": "arXiv:1902.10565v5",
+      "repository": {"name": "lightvector/KataGo", "commit": "809189164a53404c506b44eeff2401046c8a5b6d"},
+      "local_files": ["katago_paper.txt", "katago_paper_plain.txt", "katago_metrics.txt", "katago_selfplay.txt"],
+      "key_findings": ["Opponent policy uses a separate output channel; explicit distinct value, TD, score and error targets.", "Playout cap randomization balances games for value and depth for policy; policy target pruning separates forced exploration from policy targets.", "Visited-action Q win/loss branch weights by sqrt visits; score branch in inspected code multiplies sqrt visits twice.", "Cheap-search reanalysis and surprise sampling distinguish same-time search surprise from hindsight outcome surprise."],
+      "conclusion_boundary": ["Go evidence, not optimal Jieqi loss weights.", "Error-head residual prediction is not a certified MCTS confidence bound.", "Current code options do not prove benefit in this project."]
+    },
+    {
+      "id": "lc0",
+      "title": "Leela Chess Zero current training code",
+      "urls": ["https://github.com/LeelaChessZero/lczero-training/blob/29300bd28564699106774581cd5c745e1ce4a4c6/src/lczero_training/model/loss_function.py", "https://github.com/LeelaChessZero/lczero-training/blob/29300bd28564699106774581cd5c745e1ce4a4c6/proto/training_config.proto", "https://github.com/LeelaChessZero/lczero-training/blob/29300bd28564699106774581cd5c745e1ce4a4c6/csrc/loader/stages/chunk_rescorer.cc"],
+      "read_level": "pinned_official_code_archive",
+      "version": "Git snapshot retrieved 2026-12-09",
+      "repository": {"name": "LeelaChessZero/lczero-training", "commit": "29300bd28564699106774581cd5c745e1ce4a4c6", "archive_url": "https://codeload.github.com/LeelaChessZero/lczero-training/zip/29300bd28564699106774581cd5c745e1ce4a4c6"},
+      "local_files": ["lczero_training.zip", "lc0_loss_function.py", "lc0_training_config.proto", "lc0_chunk_rescorer.cc", "lc0_state.py", "lc0_root_README.md"],
+      "key_findings": ["Config distinguishes RESULT, BEST, PLAYED, ORIG, ROOT and ST value types and named heads.", "WDL CE, categorical Q, residual-error loss and optional stop-gradient are implemented.", "Backward EMA smooths alternating-sign root Q into ST."],
+      "conclusion_boundary": ["Config availability does not mean every option is trained in current production or is beneficial.", "Chess tablebase rescoring does not transfer directly to hidden identities.", "Initial lc0_README.md and lc0_backfill_metrics.py extraction had basename collisions; use archive-specific paths or lc0_root_README.md."]
+    },
+    {
+      "id": "ppg",
+      "title": "Phasic Policy Gradient",
+      "urls": ["https://arxiv.org/html/2009.04416", "https://proceedings.mlr.press/v139/cobbe21a.html"],
+      "read_level": "full_text_and_proceedings_abstract",
+      "version": "arXiv:2009.04416v1; ICML2021",
+      "local_files": ["ppg.txt", "ppg_plain.txt", "ppg.html"],
+      "key_findings": ["Separates policy/value phases; auxiliary phase includes KL from pre-auxiliary policy to preserve policy while transferring features."],
+      "conclusion_boundary": ["PPO/Procgen actor-critic, not direct offline AlphaZero recipe.", "Code fetch timed out; no code findings claimed."]
+    },
+    {
+      "id": "clear",
+      "title": "Experience Replay for Continual Learning",
+      "urls": ["https://arxiv.org/html/1811.11682", "https://arxiv.org/abs/1811.11682"],
+      "read_level": "full_text",
+      "version": "arXiv:1811.11682v2; NeurIPS2019",
+      "local_files": ["clear.txt", "clear_plain.txt", "clear_paper.html"],
+      "key_findings": ["Combines old experience replay and behavioral cloning to mitigate forgetting."],
+      "conclusion_boundary": ["Atari/DMLab evidence; replay ratios and loss scales need local controls.", "Replay coverage and anchoring only on new distribution are distinct mechanisms."]
+    },
+    {
+      "id": "policy_distillation",
+      "title": "Policy Distillation",
+      "urls": ["https://arxiv.org/html/1511.06295", "https://arxiv.org/abs/1511.06295"],
+      "read_level": "full_text",
+      "version": "arXiv:1511.06295v2; ICLR2016",
+      "local_files": ["policy_distill.txt", "policy_distill_plain.txt", "distill_paper.html"],
+      "key_findings": ["Teacher Q/policy distributions can transfer skills; temperature modifies teacher target sharpness."],
+      "conclusion_boundary": ["Atari evidence; preserving teacher errors may block correction.", "Distillation temperature need not always soften targets."]
+    },
+    {
+      "id": "lwf",
+      "title": "Learning without Forgetting",
+      "urls": ["https://arxiv.org/html/1606.09282"],
+      "read_level": "full_text",
+      "version": "arXiv:1606.09282v3",
+      "local_files": ["lwf.html", "lwf_plain.txt"],
+      "key_findings": ["Old outputs on new data reduce forgetting without old-task data in studied vision tasks."],
+      "conclusion_boundary": ["Vision transfer rather than RL proof; new-only support can miss old-skill states."]
+    },
+    {
+      "id": "pcgrad",
+      "title": "Gradient Surgery for Multi-Task Learning",
+      "urls": ["https://arxiv.org/html/2001.06782", "https://github.com/tianheyu927/PCGrad/blob/c5fbd7c856526373828074f06875230f7f3ee79e/PCGrad_tf.py"],
+      "read_level": "full_text_and_pinned_author_code",
+      "version": "arXiv:2001.06782v4; NeurIPS2020",
+      "repository": {"name": "tianheyu927/PCGrad", "commit": "c5fbd7c856526373828074f06875230f7f3ee79e", "license": "MIT", "framework": "TensorFlow"},
+      "local_files": ["pcgrad_paper.txt", "pcgrad_paper_plain.txt", "pcgrad_paper.html", "pcgrad.txt"],
+      "key_findings": ["Projects conflicting task gradients based on negative dot products."],
+      "conclusion_boundary": ["Per-task gradient cost and randomized projection order matter.", "Cannot repair incorrect labels or direct contradictory head semantics.", "Local negative cosine does not prove heldout or long-term harm."]
+    },
+    {
+      "id": "gradnorm",
+      "title": "GradNorm: Gradient Normalization for Adaptive Loss Balancing in Deep Multitask Networks",
+      "urls": ["https://proceedings.mlr.press/v80/chen18a.html", "https://arxiv.org/abs/1711.02257", "https://github.com/LucasBoTang/GradNorm/tree/a12e5d01245761dd83c743510e62906ec6274619"],
+      "read_level": "proceedings_abstract_and_third_party_readme",
+      "version": "ICML2018; third-party code snapshot",
+      "repository": {"name": "LucasBoTang/GradNorm", "commit": "a12e5d01245761dd83c743510e62906ec6274619", "license": "Apache-2.0", "author_official": false},
+      "local_files": ["gradnorm_paper.html", "gradnorm_readme.txt"],
+      "key_findings": ["Balances gradient magnitudes and relative task training rates."],
+      "conclusion_boundary": ["Not full-paper or code audit here; retrieved implementation README is third-party.", "Does not resolve bad targets or guarantee primary P/V and strength."]
+    },
+    {
+      "id": "cagrad",
+      "title": "Conflict-Averse Gradient Descent for Multi-task learning",
+      "urls": ["https://arxiv.org/html/2110.14048", "https://github.com/Cranial-XIX/CAGrad/tree/dc3d48152b6196945cfd56144879b9d42353b095"],
+      "read_level": "full_text_and_pinned_author_readme",
+      "version": "arXiv:2110.14048v2; NeurIPS2021",
+      "repository": {"name": "Cranial-XIX/CAGrad", "commit": "dc3d48152b6196945cfd56144879b9d42353b095", "license": "MIT"},
+      "local_files": ["cagrad_paper.txt", "cagrad_paper_plain.txt", "cagrad_paper.html", "cagrad_readme.txt"],
+      "key_findings": ["Balances average-loss descent with a regularizer on worst local task improvement under specified assumptions."],
+      "conclusion_boundary": ["Optimization convergence is not heldout P/V or gameplay improvement.", "README points to FAMO, but FAMO was not verified here."]
+    },
+    {
+      "id": "mtl_counterevidence",
+      "title": "Do Current Multi-Task Optimization Methods in Deep Learning Even Help?",
+      "urls": ["https://arxiv.org/html/2209.11379"],
+      "read_level": "full_text",
+      "version": "arXiv:2209.11379v1",
+      "local_files": ["mtl_counter.html", "mtl_counter_plain.txt"],
+      "key_findings": ["Well-tuned scalarization, learning rate and regularization compare favorably with sophisticated MTO methods in studied tasks."],
+      "conclusion_boundary": ["Translation/vision results do not prove every gradient method fails in chess.", "Requires fair tuned baseline and Pareto/deployment comparisons, not all-task mean loss only."]
+    },
+    {
+      "id": "hlgauss",
+      "title": "Stop Regressing: Training Value Functions via Classification for Scalable Deep RL",
+      "urls": ["https://arxiv.org/html/2403.03950"],
+      "read_level": "full_text",
+      "version": "arXiv:2403.03950v1",
+      "local_files": ["hlgauss.html", "hlgauss_plain.txt"],
+      "key_findings": ["Classification with Gaussian soft targets can improve noisy/nonstationary value learning."],
+      "conclusion_boundary": ["Support, bins and sigma require tuning.", "Real-valued sigmoid is strictly monotone and invertible. Changing loss does not automatically resolve compressed bounded-utility gaps, finite-precision resolution or teacher calibration, and does not certify epistemic bounds.", "Guessed raw code path timed out; no code finding claimed."]
+    },
+    {
+      "id": "popart",
+      "title": "Multi-task Deep Reinforcement Learning with PopArt",
+      "urls": ["https://arxiv.org/html/1809.04474"],
+      "read_level": "full_text",
+      "version": "arXiv:1809.04474v1",
+      "local_files": ["popart.html", "popart_plain.txt"],
+      "key_findings": ["Output-preserving adaptive normalization handles differing task reward scales."],
+      "conclusion_boundary": ["Fixed bounded utility already has common scale; most relevant to a new separate score target.", "Not probability calibration or a reason to renormalize chance values per state."]
+    },
+    {
+      "id": "efficientzero",
+      "title": "Mastering Atari Games with Limited Data",
+      "urls": ["https://arxiv.org/html/2111.00210", "https://github.com/YeWR/EfficientZero/tree/468bb0309f6d5a632a53da9c7d329f88fc9ebf8e"],
+      "read_level": "full_text_and_repository_metadata",
+      "version": "arXiv:2111.00210v2; NeurIPS2021",
+      "repository": {"name": "YeWR/EfficientZero", "commit": "468bb0309f6d5a632a53da9c7d329f88fc9ebf8e", "license": "GPL-3.0", "code_read": false},
+      "local_files": ["efficientzero_paper.txt", "efficientzero_paper_plain.txt"],
+      "key_findings": ["Consistency, value prefix and off-policy correction/reanalysis improve low-data Atari model-based planning."],
+      "conclusion_boundary": ["Specific source fetch timed out; no implementation-level finding.", "Learned-model Atari evidence is not hidden-information validity or online one-second speedup."]
+    },
+    {
+      "id": "rezero",
+      "title": "ReZero: Boosting MCTS-based Algorithms by Backward-view and Entire-buffer Reanalyze",
+      "urls": ["https://arxiv.org/html/2404.16364"],
+      "read_level": "full_text",
+      "version": "arXiv:2404.16364v5",
+      "local_files": ["rezero_paper.txt", "rezero_paper_plain.txt"],
+      "key_findings": ["Decoupled and broader-buffer reanalysis refreshes targets and improves studied training throughput."],
+      "conclusion_boundary": ["Not online one-second search acceleration; target staleness and hidden-information validity remain open."]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+[
+  {
+    "id": "S01",
+    "title": "KataGo issue 1046: FPU choices and tuning",
+    "url": "https://github.com/lightvector/KataGo/issues/1046",
+    "level": "author_issue_and_comments",
+    "version": "comments 2779212255, 2779224057, accessed 2026-12-09",
+    "local_evidence": "katago_fpu_issue.txt",
+    "scope_limit": "Author guidance for a custom MCTS question; not a strength experiment or theorem for private-information graph search."
+  },
+  {
+    "id": "S02",
+    "title": "KataGo search exploration helpers",
+    "url": "https://github.com/lightvector/KataGo/blob/809189164a53404c506b44eeff2401046c8a5b6d/cpp/search/searchexplorehelpers.cpp",
+    "level": "official_code",
+    "version": "commit 809189164a53404c506b44eeff2401046c8a5b6d",
+    "local_evidence": "katago_explore.txt",
+    "scope_limit": "Go engine implementation; parameter semantics and player-value signs must be translated."
+  },
+  {
+    "id": "S03",
+    "title": "KataGo paper",
+    "url": "https://arxiv.org/html/1902.10565v3",
+    "level": "fulltext",
+    "version": "v3, accessed 2026-12-09",
+    "local_evidence": "katago_paper.txt",
+    "scope_limit": "Go/self-play training; forced playout target pruning is not proof for frozen-network inference."
+  },
+  {
+    "id": "S04",
+    "title": "MCTS Based on Simple Regret",
+    "url": "https://arxiv.org/html/1207.5536v1",
+    "level": "fulltext",
+    "version": "arXiv 1207.5536v1",
+    "local_evidence": "tolpin_simple_regret.html, tolpin_simple_regret_plain.txt",
+    "scope_limit": "Bernoulli arms, two-level max-max trees and sailing domain; VOI is acknowledged as incomplete."
+  },
+  {
+    "id": "S05",
+    "title": "Asymmetric Move Selection Strategies in MCTS",
+    "url": "https://arxiv.org/html/1605.02321v1",
+    "level": "fulltext",
+    "version": "arXiv 1605.02321v1",
+    "local_evidence": "paper_asymmetric.txt",
+    "scope_limit": "Plain UCT with pure random simulations; 9x9 Go/NoGo/Othello and 2300-game averages, no neural private-information search."
+  },
+  {
+    "id": "S06",
+    "title": "LC0 classic search",
+    "url": "https://github.com/LeelaChessZero/lc0/blob/475002e642b978f21c1b72dca8a0c92e966b92d5/src/search/classic/search.cc",
+    "level": "official_code",
+    "version": "commit 475002e642b978f21c1b72dca8a0c92e966b92d5",
+    "local_evidence": "lc0_src_search_classic_search.cc.txt, lc0_src_search_classic_params.cc.txt",
+    "scope_limit": "Perfect-information chess implementation; root terminal/ranking rules are not a private-information contract."
+  },
+  {
+    "id": "S07",
+    "title": "Mctx Gumbel MuZero policy",
+    "url": "https://github.com/google-deepmind/mctx/tree/428bfb7e1c931715cd3d74f9c65e9991afd86df8/mctx/_src",
+    "level": "official_code",
+    "version": "commit 428bfb7e1c931715cd3d74f9c65e9991afd86df8, Apache-2.0",
+    "local_evidence": "mctx_policies.txt, mctx_mctx__src_action_selection.py.txt, mctx_mctx__src_qtransforms.py.txt, mctx_mctx__src_seq_halving.py.txt",
+    "scope_limit": "JAX MuZero API. Final action is restricted to actions tied for global maximum visit count, then selected by Gumbel + prior logits + transformed Q (policies.py lines 213-222 and score_considered). It is not arbitrary low-visit maxQ selection. Gumbel paper full text was inaccessible, and private-information graph validity is unproven."
+  },
+  {
+    "id": "S08",
+    "title": "MiniZero Gumbel implementation",
+    "url": "https://github.com/rlglab/minizero/blob/06bcbef9e85936e47e2d2df3efa172cae2d2b4fd/minizero/actor/gumbel_zero.cpp",
+    "level": "independent_code",
+    "version": "commit 06bcbef9e85936e47e2d2df3efa172cae2d2b4fd, Apache-2.0",
+    "local_evidence": "minizero_gumbel.txt, minizero_license.txt",
+    "scope_limit": "Independent component cross-check; configuration/normalization are project-specific. decideActionNode sorts remaining candidates by score, whereas mctx explicitly restricts final selection to maximum-visit actions; do not claim identical final-action semantics."
+  },
+  {
+    "id": "S09",
+    "title": "Anytime Sequential Halving in MCTS",
+    "url": "https://arxiv.org/html/2411.07171v1",
+    "level": "fulltext",
+    "version": "arXiv 2411.07171v1",
+    "local_evidence": "paper_ash.txt, paper_ash_plain.txt",
+    "scope_limit": "Ten Ludii board games, 150 games per matchup, 1000-50000 iteration budgets, random playouts; ordinary SH can be better at low budget."
+  },
+  {
+    "id": "S10",
+    "title": "Monte Carlo Tree Search by Best Arm Identification",
+    "url": "https://arxiv.org/html/1706.02986v2",
+    "level": "fulltext",
+    "version": "arXiv 1706.02986v2",
+    "local_evidence": "paper_bai.txt, paper_bai_plain.txt",
+    "scope_limit": "Fixed deterministic MIN/MAX tree and independent bounded/Bernoulli leaf oracle; no recursive neural graph/chance theorem."
+  },
+  {
+    "id": "S11",
+    "title": "Monte Carlo Tree Search with Heuristic Evaluations using Implicit Minimax Backups",
+    "url": "https://arxiv.org/html/1406.0486v4",
+    "level": "fulltext",
+    "version": "arXiv 1406.0486v4",
+    "local_evidence": "implicit_minimax_v4_plain.txt",
+    "scope_limit": "Kalah, Breakthrough and Lines of Action; authors report no universal trap benefit and no significant gains in Chinese Checkers/Hearts."
+  },
+  {
+    "id": "S12",
+    "title": "Targeted Search Control in AlphaZero for Effective Policy Improvement",
+    "url": "https://arxiv.org/html/2302.12359v2",
+    "level": "fulltext",
+    "version": "arXiv 2302.12359v2",
+    "local_evidence": "targeted_search.html, targeted_search_plain.txt",
+    "scope_limit": "Go-Exploit changes self-play start-state/archive distribution in Connect Four and 9x9 Go; it is training control, not online root probing."
+  },
+  {
+    "id": "S13",
+    "title": "Lookahead Pathology in Monte-Carlo Tree Search",
+    "url": "https://arxiv.org/html/2212.05208v2",
+    "level": "fulltext",
+    "version": "arXiv 2212.05208v2",
+    "local_evidence": "lookahead_pathology.txt, lookahead_pathology_plain.txt",
+    "scope_limit": "Synthetic critical win-loss games, perfect heuristic and UCT; pathology does not establish our cPUCT or hidden-information case."
+  },
+  {
+    "id": "S14",
+    "title": "Current project graph-chance MCTS source audit",
+    "url": "local://search/source/engine/is_mcts.cpp",
+    "level": "local_code",
+    "version": "workspace snapshot accessed 2026-12-09",
+    "local_evidence": "search/source/engine/is_mcts.cpp lines 1649-1712, 405-408",
+    "scope_limit": "Current source evidence only; runtime profile must confirm which flags are enabled. Graph FPU branch is conditional; default in belief_mcts.h is false, while UCI/self-play profiles may enable it."
+  },
+  {
+    "id": "S15",
+    "title": "Current project handoff constraints",
+    "url": "local://maintenance/20261208_network_search_handoff/问题清单与联网研究交接.md",
+    "level": "local_audit_note",
+    "version": "workspace snapshot accessed 2026-12-09",
+    "local_evidence": "sections 10, 13-17",
+    "scope_limit": "Authoritative project handoff claims, not external peer-reviewed evidence; preserves frozen baseline."
+  },
+  {
+    "id": "S16",
+    "title": "OpenSpiel MCTS UCT/PUCT and solved outcomes",
+    "url": "https://github.com/google-deepmind/open_spiel/blob/4956843d7375e29a4c986425c66f897d7ac15340/open_spiel/python/algorithms/mcts.py",
+    "level": "official_code",
+    "version": "commit 4956843d7375e29a4c986425c66f897d7ac15340, Apache-2.0",
+    "local_evidence": "open_spiel_mcts.txt",
+    "scope_limit": "Basic generic implementation, not a neural private-information strength benchmark; proven outcome and estimated Q are distinct."
+  },
+  {
+    "id": "S17",
+    "title": "Project root-only halving implementation and rejected experiment",
+    "url": "local://maintenance/20261128_root_halving/source/engine/root_halving.h",
+    "level": "local_code_and_experiment_record",
+    "version": "2026-11-28 experiment, accessed 2026-12-09",
+    "local_evidence": "root_halving.h Schedule::reset/advance, design.md, README.md",
+    "scope_limit": "4096 simulations, batch32, internal PUCT, Q-only elimination; heldout ordinary exact comparisons 3 better 11 worse. Not full Gumbel."
+  }
+]

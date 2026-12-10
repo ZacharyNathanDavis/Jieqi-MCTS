@@ -1,0 +1,27 @@
+{
+  "schema": "jieqi_public_research_config_v1",
+  "network": {
+    "board": [
+      18,
+      10,
+      9
+    ],
+    "globals": 20,
+    "policy_actions": 2550,
+    "inference_parameters": 2542545,
+    "normalization": "RMSNorm",
+    "published_network": "PUBLISHED_NETWORK.json"
+  },
+  "search": {
+    "movetime_ms": 1000,
+    "simulations_ceiling": 10000000,
+    "depth": 16,
+    "batch": 32,
+    "root_recent": "apply",
+    "recursive_q": true,
+    "graph_chance": true,
+    "local_max_concurrent_games": 4
+  },
+  "weights_included": true,
+  "training_data_included": false
+}

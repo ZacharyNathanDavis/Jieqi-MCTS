@@ -1,0 +1,64 @@
+[
+  {
+    "id": "G1",
+    "title": "Monte-Carlo Graph Search for AlphaZero",
+    "url": "https://arxiv.org/html/2012.11045v1",
+    "file": "mcgs_alphazero.html",
+    "version": "2012.11045v1",
+    "access_level": "fulltext_relevant_sections",
+    "inspected": "§4, algorithms1/2, §4.1-4.3",
+    "limits": "Perfect-information Markov states with step counter DAG; empirical backup design, no private-information actor-graph correctness proof.",
+    "sha256": "3dc4fb9cbbfdb4091c84459f4efd89ac21e910dafb3e3fecfbf0a9a63e649e40",
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "G2",
+    "title": "Graph-Based Stochastic Power-UCT: Monte-Carlo Graph Search with Power Mean Estimation",
+    "url": "https://arxiv.org/html/2609.19956v2",
+    "file": "gs_power_uct.html",
+    "version": "2609.19956v2;24 Nov2026 preprint",
+    "access_level": "fulltext_relevant_sections",
+    "inspected": "§3.1-3.2, §4 related definitions/theorems, AppendixA, part ofD.2",
+    "limits": "Single-agent discounted stationary MDP, bounded finite-depth setting; claims not independently fully proof-verified, not current PUCT guarantee.",
+    "sha256": "4f2a285f9996ebe8959202886b622c0f86ae53aa72fc979520951fc0b5e0cdc5",
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "G3",
+    "title": "CrazyAra node.cpp",
+    "url": "https://github.com/QueensGambit/CrazyAra/blob/bb3b5b65ba16200f743d68e3bb4da465732bc4ea/engine/src/node.cpp",
+    "file": "crazyara_pinned_node.cpp",
+    "version": "bb3b5b65ba16200f743d68e3bb4da465732bc4ea",
+    "access_level": "code_targeted_functions",
+    "inspected": "add_new_node_to_tree,is_transposition_return,get_transposition_backup_value,is_transposition_verified",
+    "limits": "Not complete engine/rules audit.",
+    "sha256": "52a00a1ac8fdcd6963dc4ced5642a023cbbbaefe3786c91ceaff0a5f21185ba2",
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "G4",
+    "title": "CrazyAra searchthread.cpp",
+    "url": "https://github.com/QueensGambit/CrazyAra/blob/master/engine/src/searchthread.cpp",
+    "file": "crazyara_searchthread.cpp",
+    "version": "mutable master snapshot",
+    "later_resolved_head": "bb3b5b65ba16200f743d68e3bb4da465732bc4ea",
+    "snapshot_verified_at_head": false,
+    "access_level": "code_targeted_functions",
+    "inspected": "transposition branch, backup_value_outputs, backup_values, minibatch trajectory handling",
+    "limits": "Pinned refetch timed out; exact evidence is local snapshot SHA, not later HEAD identity.",
+    "sha256": "fabdb0fdbfccd2bebf247daf53604b6ce468f43a30a26f4b269cf4730cd2d8ec",
+    "access_date": "2026-12-09"
+  },
+  {
+    "id": "G5",
+    "title": "CrazyAra README",
+    "url": "https://raw.githubusercontent.com/QueensGambit/CrazyAra/master/README.md",
+    "file": "crazyara_readme.md",
+    "version": "mutable master snapshot",
+    "access_level": "repository_readme",
+    "inspected": "C++engine location, graph-search publication link",
+    "limits": "README not evidence of local performance or source correctness.",
+    "sha256": "5205865a66b8a0c9daccdf8fb14457f16a9d886d4ed781a751451816687a2201",
+    "access_date": "2026-12-09"
+  }
+]
