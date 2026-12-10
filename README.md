@@ -32,6 +32,9 @@ NVIDIA显卡用户可启用CUDA或TensorRT，详见 [安装与GPU指南](docs/ru
 - [发布范围](docs/publication.md)
 - [贡献方式](CONTRIBUTING.md)
 
+##局限
+
+受限于算力，网络仅小部自弈数据训练。部分测试和设计尚未估消融实验，尚无法估计部分设计的作用有多大
 ## 许可与致谢
 
 原创代码、文档和发布模型默认采用 **GPL-3.0-or-later**，已有MIT源码及第三方组件保留原许可。见 [LICENSE](LICENSE)、[授权范围](LICENSING.md) 和 [第三方说明](THIRD_PARTY_NOTICES.md)。
