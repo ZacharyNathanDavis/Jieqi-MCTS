@@ -24,6 +24,6 @@
 - maintenance/20261208_network_search_handoff/：24项问题与边界。
 - maintenance/20261209_broad_online_review/：总稿、五个分支、来源列表。
 - 其余选入maintenance报告：训练因果、旧局面、条件价值、机会探测、紧界、复核/并行及融合负结果。
-- 研究包清单.json：实际收录的原相对路径与SHA；原文提及但没列在清单的文件不在这个分享包。
+- PUBLIC_REPOSITORY_MANIFEST.json：当前收录文件和SHA；docs/publication-redactions.json记录个人路径替换。
 
-native/src与运行入口按本次验收独立可运行；历史研究源码可能仍依赖外部数据/材料。没有新增棋力结果，不能因归档重启已停止实验。
+native/src与运行入口按本次验收独立可运行；历史研究源码可能仍依赖外部数据/材料。实验结论应结合对应版本与原报告读取。

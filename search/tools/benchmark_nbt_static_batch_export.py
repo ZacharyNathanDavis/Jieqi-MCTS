@@ -94,8 +94,8 @@ def main():
     OUT.mkdir(parents=True)
     paths = [Path(r"D:\JieqiTensorRT_ort1202\runtime\tensorrt_libs"),
              Path(r"D:\cuda_dll"),
-             Path(r"C:\Users\64907\anaconda3\envs\jieqi\Lib\site-packages\torch\lib"),
-             Path(r"C:\Users\64907\anaconda3\envs\jieqi\Lib\site-packages\onnxruntime\capi")]
+             Path(r"PYTHON_ENV\Lib\site-packages\torch\lib"),
+             Path(r"PYTHON_ENV\Lib\site-packages\onnxruntime\capi")]
     dll_handles = [os.add_dll_directory(str(p)) for p in paths if p.is_dir()]
     os.environ["PATH"] = os.pathsep.join(str(p) for p in paths if p.is_dir()) + os.pathsep + os.environ.get("PATH", "")
 

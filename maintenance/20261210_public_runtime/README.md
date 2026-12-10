@@ -11,7 +11,6 @@
 | CUDA原生引擎及网页接口 | PASS | cuda.txt；实际cuda_ep=1 |
 | TensorRT FP16/CUDA Graph原生引擎及网页接口 | PASS | tensorrt.txt；实际tensorrt_ep=1 |
 | 717局已终局历史棋谱数量/分数/逐局SHA | PASS | records/identity.json及tools/check_publication.py |
-| 本地冻结基线574文件 | SHA一致 | 独立工作区维护记录；本仓库仅发布基线身份 |
 
 运行环境：Windows x64、RTX 3060 12GiB、PyTorch 2.6.0+cu124、ORT GPU 1.20.2、TensorRT 10.4。详细命令/耗时见validation.json；耗时是验收总时长，不是棋力或速度基准。
 

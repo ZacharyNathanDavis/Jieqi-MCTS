@@ -26,9 +26,9 @@
 #include <unordered_set>
 #include <utility>
 #include <vector>
-#include "C:/Users/64907/Desktop/新建文件夹 (14)/揭棋_第二组网络与搜索_20261019/maintenance/20261127_feedback_reuse/source/information/belief_state.h"
-#include "C:/Users/64907/Desktop/新建文件夹 (14)/揭棋_第二组网络与搜索_20261019/maintenance/20261127_feedback_reuse/source/information/observation.h"
-#include "C:/Users/64907/Desktop/新建文件夹 (14)/揭棋_第二组网络与搜索_20261019/maintenance/20261127_feedback_reuse/source/information/sampler.h"
+#include "PROJECT_WORKSPACE/maintenance/20261127_feedback_reuse/source/information/belief_state.h"
+#include "PROJECT_WORKSPACE/maintenance/20261127_feedback_reuse/source/information/observation.h"
+#include "PROJECT_WORKSPACE/maintenance/20261127_feedback_reuse/source/information/sampler.h"
 #include "tensor_builder.h"
 #include "network_policy_v2.h"
 #include "joint_batch_key.h"

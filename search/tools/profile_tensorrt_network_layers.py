@@ -317,7 +317,7 @@ def main():
     OUT.mkdir(parents=True)
     env_paths = [r"D:\JieqiTensorRT_ort1202\runtime\tensorrt_libs",
                  r"D:\cuda_dll",
-                 r"C:\Users\64907\anaconda3\envs\jieqi\Lib\site-packages\torch\lib"]
+                 r"PYTHON_ENV\Lib\site-packages\torch\lib"]
     os.environ["PATH"] = os.pathsep.join(env_paths + [os.environ.get("PATH", "")])
     for path in env_paths:
         os.add_dll_directory(path)

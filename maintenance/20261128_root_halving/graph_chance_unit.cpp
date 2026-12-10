@@ -1,8 +1,8 @@
 #include <iostream>
 #include <string>
 
-#include "C:/Users/64907/Desktop/新建文件夹 (14)/揭棋_第二组网络与搜索_20261019/maintenance/20261128_root_halving/source/core/rules.h"
-#include "C:/Users/64907/Desktop/新建文件夹 (14)/揭棋_第二组网络与搜索_20261019/maintenance/20261128_root_halving/source/engine/onnx_evaluator.h"
+#include "PROJECT_WORKSPACE/maintenance/20261128_root_halving/source/core/rules.h"
+#include "PROJECT_WORKSPACE/maintenance/20261128_root_halving/source/engine/onnx_evaluator.h"
 
 namespace jieqi {
 bool graph_chance_core_tests(const Rules& rules, OnnxEvaluator& evaluator,

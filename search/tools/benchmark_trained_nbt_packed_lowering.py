@@ -90,7 +90,7 @@ def make_observations(np):
     dll_paths = [ENGINE.parent,
                  Path(r"D:\JieqiTensorRT_ort1202\runtime\tensorrt_libs"),
                  Path(r"D:\cuda_dll"),
-                 Path(r"C:\Users\64907\anaconda3\envs\jieqi\Lib\site-packages\torch\lib")]
+                 Path(r"PYTHON_ENV\Lib\site-packages\torch\lib")]
     env["PATH"] = os.pathsep.join(str(path) for path in dll_paths) + os.pathsep + env.get("PATH", "")
     options = ["--model", str(ORIGINAL), "--rulespec", str(RULES), "--cpu", "--network-v2",
                "--graph-chance", "--worlds", "1", "--sims", "1", "--graph-depth", "16",
@@ -197,8 +197,8 @@ def main():
         raise SystemExit(f"input identity mismatch: {hashes}")
     OUT.mkdir(parents=True)
     paths = [Path(r"D:\JieqiTensorRT_ort1202\runtime\tensorrt_libs"), Path(r"D:\cuda_dll"),
-             Path(r"C:\Users\64907\anaconda3\envs\jieqi\Lib\site-packages\torch\lib"),
-             Path(r"C:\Users\64907\anaconda3\envs\jieqi\Lib\site-packages\onnxruntime\capi")]
+             Path(r"PYTHON_ENV\Lib\site-packages\torch\lib"),
+             Path(r"PYTHON_ENV\Lib\site-packages\onnxruntime\capi")]
     dll_handles = [os.add_dll_directory(str(path)) for path in paths if path.is_dir()]
     os.environ["PATH"] = os.pathsep.join(str(path) for path in paths if path.is_dir()) + os.pathsep + os.environ.get("PATH", "")
 

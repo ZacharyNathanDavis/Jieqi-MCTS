@@ -10,7 +10,7 @@
 SP1比赛预算1000ms、模拟保护上限10000000、深度16、batch32、root_recent=apply；不能混同后续UI的≤10000上限。
 配套搜索来源在maintenance/20261130_enable_recent_root/source，结合build_identity.json核对；后续UI另有连续分析入口。
 当前派生UI源码与search/source开发源码分开保留，并非相同构建；看代码地图与identity.json。
-主搜索图非四核已部署；局面准备线程/GPU服务不等于图下降并行。
+当前主搜索图使用单线程；局面准备线程与GPU服务另行工作。
 
 估值U是当前搜索utility，不是校准胜率；访问数不是独立样本数。不同私有条件的V不直接互换。
 详细问题和证据见docs索引；历史完整设计文档“搜索与网络架构设计_20261112.md”包含不同代次，不能全当当前配置。
