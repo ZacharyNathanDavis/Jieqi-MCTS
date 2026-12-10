@@ -5,6 +5,7 @@
 - 人机对弈：选择红黑，支持悔棋、历史回看、分支和吃子展示。
 - 局面分析：持续搜索、查看候选着Q/N，手动停止。
 - 自定义摆棋：编辑明暗子、行棋方和双方暗子库存，支持FEN导入。
+- 自训练流程：自我对弈、终局重放审计、断点训练、ONNX导出和换色配对评测。
 
 ## 开始使用
 
@@ -20,6 +21,16 @@ python -m venv .venv
 
 NVIDIA显卡用户可启用CUDA或TensorRT，详见 [安装与GPU指南](docs/runtime.md)。Windows CPU、CUDA和TensorRT已完成工程验收，Linux尚未实测。界面只监听本机，存档保存在本地；分析中的Q是搜索估值。
 
+## 自我对弈与训练
+
+安装CPU研究依赖 `python -m pip install -r requirements-research.txt`，或在独立GPU环境安装 `requirements-gpu.txt`。然后运行一轮：
+
+```bash
+python tools/learning_cycle.py --out runs/cycle01 --device cuda --train-device cuda --games 100 --workers 4 --epochs 5 --pairs 50
+```
+
+纯CPU机器将两个device参数都改为cpu。详细的分步命令、参数、停止/恢复及数据目标见 [自训练指南](docs/learning.md)。仓库附6盘真实小样例，可直接测试训练和导出；正式生产仍应使用足够的数据和评测预算。新模型输出为独立候选，不自动覆盖发布的SP1。
+
 ## 模型与研究
 
 默认使用 **NBT3 ABJ6 → SP1**，即2026-11-30对jqe时使用的原模型。PT/ONNX位于 `models/sp1/`，身份见 [PUBLISHED_NETWORK.json](PUBLISHED_NETWORK.json)。当前便携引擎由网页/摆棋源码构建，与历史比赛程序的版本边界见 [材料说明](docs/artifacts.md)。
@@ -32,9 +43,9 @@ NVIDIA显卡用户可启用CUDA或TensorRT，详见 [安装与GPU指南](docs/ru
 - [发布范围](docs/publication.md)
 - [贡献方式](CONTRIBUTING.md)
 
-##局限
+## 局限
 
-受限于算力，网络仅用小部份自弈数据训练。部分测试和设计尚未估消融实验，尚无法估计部分设计的作用有多大
+受限于算力，网络仅用小部分自弈数据训练。部分设计尚未做充分消融实验，其作用仍需独立评测。
 ## 许可与致谢
 
 原创代码、文档和发布模型默认采用 **GPL-3.0-or-later**，已有MIT源码及第三方组件保留原许可。见 [LICENSE](LICENSE)、[授权范围](LICENSING.md) 和 [第三方说明](THIRD_PARTY_NOTICES.md)。

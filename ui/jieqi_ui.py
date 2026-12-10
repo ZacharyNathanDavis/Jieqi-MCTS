@@ -14,7 +14,10 @@ import sys
 sys.path.insert(0,str(ROOT))
 from runtime.engine import EngineProcess, identity, runtime_dir
 DATA=runtime_dir()
-MODEL_NAME='NBT3 ABJ6 → SP1 · 对砍 jqe 网络'
+MODEL_BUNDLE=os.environ.get('JIEQI_MODEL_BUNDLE')
+MODEL_IDENTITY=identity(MODEL_BUNDLE)
+MODEL_SHORT=MODEL_IDENTITY['id'] if MODEL_BUNDLE else 'ABJ6 → SP1'
+MODEL_NAME=MODEL_SHORT if MODEL_BUNDLE else 'NBT3 ABJ6 → SP1 · 对砍 jqe 网络'
 app=Flask(__name__,static_folder='static',template_folder='templates')
 GLYPHS=dict(R='车',N='马',C='炮',B='相',A='仕',K='帅',P='兵',r='車',n='馬',c='砲',b='象',a='士',k='将',p='卒',X='暗',x='暗')
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -43,7 +46,7 @@ class GameSession:
                 moves=list(self.moves),records=copy.deepcopy(self.records),cursor=self.cursor,result=self.result,
                 busy=self.busy,job=self.job,error=self.error,engine_ready=ready,analysis=copy.deepcopy(self.analysis),analysis_running=self.analysis_running,
                 last_engine=copy.deepcopy(self.last_engine),movetime_ms=self.movetime_ms,revision=self.revision,
-                backend=self.engine.device if ready else None,network=MODEL_NAME,network_short='ABJ6 → SP1',game_id=self.game_id,setup=copy.deepcopy(self.setup),base_side=self.base_side,
+                backend=self.engine.device if ready else None,network=MODEL_NAME,network_short=MODEL_SHORT,game_id=self.game_id,setup=copy.deepcopy(self.setup),base_side=self.base_side,
                 rules='暗子首步按原位走法，揭开后按真身走；5 次重复裁决，80 半回合无吃子判和')
     def state(self):
         with self.state_lock:return copy.deepcopy(self.snapshot)
@@ -78,7 +81,7 @@ class GameSession:
         if self.seed is None:return
         folder=DATA/'local_games';folder.mkdir(exist_ok=True);path=folder/(self.game_id+'.json')
         data=dict(seed=self.seed,human=self.human,mode=self.mode,moves=self.moves,cursor=self.cursor,records=self.records,game_id=self.game_id,setup=self.setup,base_side=self.base_side,
-            network=MODEL_NAME,model_sha256=identity()['network_sha256'])
+            network=MODEL_NAME,model_sha256=MODEL_IDENTITY['network_sha256'])
         text=json.dumps(data,ensure_ascii=False,indent=2)
         temp=path.with_suffix('.tmp');temp.write_text(text,encoding='utf-8');os.replace(temp,path)
         temp=DATA/'resume.tmp';temp.write_text(text,encoding='utf-8');os.replace(temp,UI/'resume.json')
@@ -87,7 +90,7 @@ class GameSession:
         if human not in ('red','black') or mode not in ('play','analysis'):raise ValueError('请选择有效的执棋方与模式')
         if self.engine and (not self.engine.process or self.engine.process.poll() is not None):self.engine.close();self.engine=None
         if not self.engine:
-            self.engine=EngineProcess()
+            self.engine=EngineProcess(bundle=MODEL_BUNDLE)
             try:self.engine.start()
             except Exception:self.engine.close();self.engine=None;raise
         self.human,self.mode=human,mode;self.movetime_ms=max(250,min(10000,int(body.get('movetime_ms',1000))))
@@ -215,7 +218,7 @@ class GameSession:
             ns=pools.get(color)
             if not isinstance(ns,list) or len(ns)!=6 or any(type(n) is not int or not 0<=n<=5 for n in ns):raise ValueError('每方需填写六类暗子的库存数量')
         if not self.engine or not self.engine.process or self.engine.process.poll() is not None:
-            self.engine=EngineProcess()
+            self.engine=EngineProcess(bundle=MODEL_BUNDLE)
             try:self.engine.start()
             except Exception:self.engine.close();self.engine=None;raise
         setup=dict(cells=cells,side=side,pools=pools);seed=secrets.randbits(63)
@@ -228,7 +231,7 @@ class GameSession:
 
     def _restore(self,body):
         saved=json.loads((DATA/'resume.json').read_text(encoding='utf-8'))
-        self.engine=EngineProcess()
+        self.engine=EngineProcess(bundle=MODEL_BUNDLE)
         try:self.engine.start()
         except Exception:self.engine.close();self.engine=None;raise
         self.seed=int(saved['seed']);self.human=saved['human'];self.mode=saved['mode']

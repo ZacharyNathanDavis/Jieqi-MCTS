@@ -2,6 +2,10 @@
 
 ## 网络与训练
 
+- learning/与tools/selfplay.py、train.py、export_model.py、evaluate.py：公开SP1完整自训练主流程，包含终局回放、整局划分、数据游标/优化器续训和候选bundle。
+- tools/learning_cycle.py：一轮采集、审计、训练、导出与评测的串行入口；tools/run_control.py提供状态和安全停止。
+- examples/selfplay_smoke/与tests/：真实小样例、数据完整性与标签合同测试。
+
 - search/tools/jieqi_nbt3_network.py：当前NBT3主干配置。
 - search/tools/jieqi_nbt_transformer.py：公开关系bias、基础注意力/归一化实现。
 - maintenance/20261202_nbt3_readout/model.py：动作/价值读出基础。
@@ -26,4 +30,4 @@
 - 其余选入maintenance报告：训练因果、旧局面、条件价值、机会探测、紧界、复核/并行及融合负结果。
 - PUBLIC_REPOSITORY_MANIFEST.json：当前收录文件和SHA；docs/publication-redactions.json记录个人路径替换。
 
-native/src与运行入口按本次验收独立可运行；历史研究源码可能仍依赖外部数据/材料。实验结论应结合对应版本与原报告读取。
+native/src与公开SP1自训练流程独立可运行；旧ABJ/CNN实验可能仍依赖外部教师模型与原始数据，补齐的旧模块来源见historical-dependencies.json。实验结论应结合对应版本与原报告读取。

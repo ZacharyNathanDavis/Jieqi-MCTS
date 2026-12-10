@@ -17,3 +17,5 @@ SP1比赛预算1000ms、模拟保护上限10000000、深度16、batch32、root_r
 
 公开可运行目标为native/src与CMakeLists.txt，使用发布SP1网络。runtime/engine.py校验模型、规则和引擎SHA，并选择CPU/CUDA/TensorRT；Windows构建记录在bin/windows-x64/build.json，源码来源及便携修改在native/source_provenance.json。
 网页存档、重放种子和用户棋局留在.runtime；设备计划缓存不进入Git。
+
+公开自训练链路使用同一便携引擎与发布NBT3结构。每盘先记录行棋方观察、完整合法动作和真实根访问数，再由独立无网络裁判从发牌种子完整重放。训练/验证按整局种子划分；P目标是归一化访问数，V默认是行棋方终局分数。训练checkpoint保留AdamW、RNG及batch游标；导出bundle记录新模型SHA，通过实际输入数值对照后才用于候选评测或网页。学习循环只产出候选，不改发布SP1或冻结基线。

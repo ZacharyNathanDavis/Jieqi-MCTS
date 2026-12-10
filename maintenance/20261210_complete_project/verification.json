@@ -1,0 +1,134 @@
+{
+  "schema": "jieqi_complete_project_verification_v1",
+  "date": "2026-12-10",
+  "status": "PASS",
+  "platform": "Windows x64",
+  "gpu": "NVIDIA GeForce RTX 3060 12 GiB",
+  "torch": "2.6.0+cu124",
+  "onnxruntime": "1.20.2",
+  "cuda_cycle": {
+    "games": 6,
+    "rows": 489,
+    "workers": 2,
+    "movetime_ms": 1000,
+    "simulation_ceiling": 8,
+    "training": {
+      "state": "COMPLETE",
+      "epoch": 1,
+      "epochs": 1,
+      "step": 4,
+      "total_steps": 4,
+      "batch_cursor": 0,
+      "updated": "2026-12-10T10:24:39Z",
+      "device": "cuda",
+      "precision": "bf16",
+      "best_validation": 0.4659041376220062
+    },
+    "export": {
+      "status": "PASS",
+      "provider": "CPUExecutionProvider",
+      "changed_inputs": [
+        {
+          "batch": 1,
+          "value_max_abs": 1.7881393432617188e-07,
+          "policy_logits_max_abs": 1.33514404296875e-05
+        },
+        {
+          "batch": 3,
+          "value_max_abs": 2.682209014892578e-07,
+          "policy_logits_max_abs": 2.288818359375e-05
+        },
+        {
+          "batch": 9,
+          "value_max_abs": 2.086162567138672e-07,
+          "policy_logits_max_abs": 2.09808349609375e-05
+        }
+      ]
+    },
+    "evaluation_games": 2,
+    "candidate_web": {
+      "status": "PASS",
+      "operations": [
+        "human move",
+        "candidate reply",
+        "undo",
+        "continuous analysis update/stop",
+        "setup",
+        "invalid setup retained",
+        "hidden truth not serialized"
+      ]
+    }
+  },
+  "cpu_cycle": {
+    "status": "PASS",
+    "checks": [
+      {
+        "command": [
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests"
+        ],
+        "exit_code": 0,
+        "seconds": 1.016
+      },
+      {
+        "command": [
+          "tools/learning_cycle.py",
+          "--out",
+          "<repository>\\.runtime\\complete_project\\cpu_cycle_validation\\cycle",
+          "--device",
+          "cpu",
+          "--train-device",
+          "cpu",
+          "--games",
+          "6",
+          "--workers",
+          "2",
+          "--epochs",
+          "1",
+          "--pairs",
+          "1",
+          "--simulations",
+          "8",
+          "--seed",
+          "100",
+          "--batch-size",
+          "64",
+          "--microbatch",
+          "8"
+        ],
+        "exit_code": 0,
+        "seconds": 70.828
+      },
+      {
+        "command": [
+          "tools/smoke_test.py",
+          "--device",
+          "cpu",
+          "--bundle",
+          "<repository>\\.runtime\\complete_project\\cpu_cycle_validation\\cycle\\candidate\\bundle.json"
+        ],
+        "exit_code": 0,
+        "seconds": 7.562
+      }
+    ],
+    "small_engineering_run": true,
+    "strength_claim": false,
+    "automatic_promotion": false
+  },
+  "resume_exact": {
+    "resume_step": 8,
+    "uninterrupted_step": 8,
+    "max_weight_difference": 0.0,
+    "identical": true
+  },
+  "contract_tests": 10,
+  "existing_nbt3_tests": 6,
+  "independent_full_game_replay": true,
+  "low_budget_engineering_data_not_strength_test": true,
+  "published_sp1_weights_unchanged": true,
+  "production_promoted": false,
+  "linux_tested": false
+}

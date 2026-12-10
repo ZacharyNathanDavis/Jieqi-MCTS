@@ -62,8 +62,12 @@ python tools/verify.py --device cpu --runtime-only
 
 命令行协议入口：`python tools/engine.py --device cpu`，支持uci/isready及jqcapabilities等研究命令。
 
+使用自己训练的候选可运行 `python tools/play.py --bundle runs/candidate01/bundle.json --device cuda`。启动器验证候选SHA，界面显示候选身份；只有相同模型的存档会自动恢复。原发布SP1文件不改。
+
 ## 验收
 
 `python tools/verify.py --device cpu`执行SP1身份、PT/ONNX changed-input对照、既有网络测试、网页后端工程smoke。
 轻量环境无PyTorch时用`--runtime-only`；GPU环境可用`--device cuda --runtime-only`或`tensorrt`验证实际provider。
 smoke只做短操作与停止，不做训练、不跑自弈或对砍，也不是棋力/吞吐基准。
+
+完整学习链路另用 `python tools/verify_learning.py --out runs/verify01 --device cpu` 验收。它明确生成6盘低模拟工程样例、训练1轮、导出、执行1个换色配对并检查候选网页，因此需要一定时间；这是工程验证，不作棋力结论。

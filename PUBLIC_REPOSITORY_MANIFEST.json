@@ -4,7 +4,7 @@
   "reference_layout": "Yuan-Bai/jieqi-lab; repository shape only, not code copied",
   "not_full_workspace_backup": true,
   "weights_included": true,
-  "training_data_included": false,
+  "training_data_included": true,
   "published_network": {
     "id": "NBT3_ABJ_epoch06_SP_epoch01_vs_jqe_20261130",
     "architecture": "jieqi_nbt3_256x128_4x3_ff256_v1",
@@ -37,21 +37,21 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 451,
-      "sha256": "0837ae54bd2145f17d32bdc1162685cc7c4dc2b9b50dea3ef229bc0509233c4e",
+      "bytes": 457,
+      "sha256": "887579e54d75e829f05ede5c90abb5c91ded75f05eecc53f5ad4cbfe69725faa",
       "copied_from_original": false,
       "initial_transfer_sha256": "1663b3cf5a09a61e5f8092acfa6dc57f64a2d7a2d90cded4831e12512685ad74",
       "git_text_normalized": true,
-      "git_blob_sha1": "70402948fd798e0fa88a4630a146829b250d95ad"
+      "git_blob_sha1": "9edcb2376901b304d4b0eadb5cbd82da8f260363"
     },
     {
       "path": "AGENTS.md",
-      "bytes": 1228,
-      "sha256": "5697315f769b36f094ef313e43359f4e09d7bed1dfec4c468c97546aefd6f346",
+      "bytes": 1484,
+      "sha256": "052d0d161d8443c872aeb167b20d5540260121ef856ee5ea2978d5067f3489e3",
       "copied_from_original": false,
       "initial_transfer_sha256": "97dd865efdfb3e9fe7c70381140986e871fbf3d2c18eb04e30b7372028dac48b",
       "git_text_normalized": true,
-      "git_blob_sha1": "1bcede323b6544c14fe52f6c479a364662f9cf57"
+      "git_blob_sha1": "65184ab3bdbc12c98a8b9a744a48718f8603cd73"
     },
     {
       "path": "BASELINE.json",
@@ -106,17 +106,17 @@
     {
       "path": "LICENSE_SCOPE.json",
       "copied_from_original": false,
-      "bytes": 247976,
-      "sha256": "9d990fb8287b54c26e971b5d915e572f74594940c6fb81383c912c6b2475ce0f",
-      "git_blob_sha1": "b62b610329418e77eedf627202f67e759f13c23b",
+      "bytes": 253692,
+      "sha256": "e7d25408042cfb95cc897300c148320196f1e268b39dd96d9656f7072b0bef8a",
+      "git_blob_sha1": "9db64b4ae887006c38e62bbc868c3fa99a230121",
       "git_text_normalized": true
     },
     {
       "path": "LICENSING.md",
       "copied_from_original": false,
-      "bytes": 3210,
-      "sha256": "95d7c82d3bdbfc425831f44ade20cbfc01b9925e595318fa3a5d6ecc09891598",
-      "git_blob_sha1": "d94ef701ee9d8be9c746fb2e59a05128edc6b4e1",
+      "bytes": 3480,
+      "sha256": "99c8a750dcc11559dd4d3dc7842d369fedc6b55be512260f6247a402e41a7d52",
+      "git_blob_sha1": "d7821fe79681ba630bc695d1ba1ee3987f55680f",
       "git_text_normalized": true
     },
     {
@@ -139,12 +139,12 @@
     },
     {
       "path": "README.md",
-      "bytes": 2266,
-      "sha256": "2411b73b129469d3097365c8d81cecb5c8202eb76638e9c75d7f201632e03c50",
+      "bytes": 3175,
+      "sha256": "2c5a95f32cde5c399f350261a43e5777bebcd45d596ad4cdbdbc39ba85cbd386",
       "copied_from_original": false,
       "initial_transfer_sha256": "20ce3b61c9bc90ad1c6f5685a2039f83e784d589a521e9d8ae462a755a53e8e5",
       "git_text_normalized": true,
-      "git_blob_sha1": "4590ac47c80d8a6dd968d2227fb1d7049858ee44"
+      "git_blob_sha1": "69bbb49aa998786dbaa71bcffc9e7e7afa7d48ce"
     },
     {
       "path": "SP1_SEARCH.json",
@@ -198,13 +198,69 @@
       "git_text_normalized": false
     },
     {
+      "path": "cloud/__init__.py",
+      "copied_from_original": false,
+      "bytes": 76,
+      "sha256": "8a027c07461560505a3103590a57e1f7d04eb164bc189aeb4f1706a5222e4a79",
+      "git_blob_sha1": "1aac33d61fd4f1b5a9f922f7d7009d7d1e62f121",
+      "git_text_normalized": true
+    },
+    {
+      "path": "cloud/abj_cpu/__init__.py",
+      "copied_from_original": false,
+      "bytes": 51,
+      "sha256": "2fc654f6a4389b1af64f7f64d769899ff30cd8c68dac46d1acf0c5a9360d6925",
+      "git_blob_sha1": "2db413c676dd41f956ec6f031ba328e8fd309270",
+      "git_text_normalized": true
+    },
+    {
+      "path": "cloud/abj_cpu/patch_affinity.py",
+      "copied_from_original": false,
+      "bytes": 5523,
+      "sha256": "c8ee997322017e6a0779958ec4bd35b12f2250cab0084ee49392ad5641f164c1",
+      "git_blob_sha1": "0f17a5afa3b06f86c44bb9e97b9e7a70a221c67a",
+      "git_text_normalized": true
+    },
+    {
+      "path": "cloud/selftrain/__init__.py",
+      "copied_from_original": false,
+      "bytes": 89,
+      "sha256": "620d3ad680a2acf0f794af49894deb294337e2c816197b251e79c6201e50c5ee",
+      "git_blob_sha1": "b9051dc127b808abc49aa75740a5308a47894e06",
+      "git_text_normalized": true
+    },
+    {
+      "path": "cloud/selftrain/common.py",
+      "copied_from_original": false,
+      "bytes": 10040,
+      "sha256": "63d6f5cfb8c8ca78f960a9a2c67e341e60f6dd4df5a95f3b8c0e0237f4713d6e",
+      "git_blob_sha1": "b97d87c64bc9ce22a1c50d176c7e44d74a7024e3",
+      "git_text_normalized": true
+    },
+    {
+      "path": "cloud/selftrain/replay.py",
+      "copied_from_original": false,
+      "bytes": 8866,
+      "sha256": "a07d638a4777e358a26c453896cae66946539636f8e3603198c535e6cd3cfa7b",
+      "git_blob_sha1": "a7d9a016662e6b39baffc922bbb2b067537a585d",
+      "git_text_normalized": true
+    },
+    {
+      "path": "cloud/selftrain/train.py",
+      "copied_from_original": false,
+      "bytes": 9650,
+      "sha256": "ce38e98e7fb1a07e77e0622cdd140d188a4dc9b96835932e510df73296f5149d",
+      "git_blob_sha1": "97ac8bbf625f1e5bdf1778840260099ade070896",
+      "git_text_normalized": true
+    },
+    {
       "path": "configs/research.json",
-      "bytes": 579,
-      "sha256": "d3393ac88988d4a19c66680cfdf2ac7f3095b6833acc17048e29b6eaf8c36005",
+      "bytes": 739,
+      "sha256": "b327fa6d26dee31580057f63b2710392a000fc2e03cc40db0e678b3150740c66",
       "copied_from_original": false,
       "initial_transfer_sha256": "d3393ac88988d4a19c66680cfdf2ac7f3095b6833acc17048e29b6eaf8c36005",
       "git_text_normalized": true,
-      "git_blob_sha1": "4abf1f9888afcc4a911ae26bbf57d48ad82b77f9"
+      "git_blob_sha1": "cf2e5bd5e1d97aa6b861c7f2576b4c1c047d547a"
     },
     {
       "path": "configs/rulespec.yaml",
@@ -216,39 +272,55 @@
     },
     {
       "path": "docs/README.md",
-      "bytes": 939,
-      "sha256": "186bd87bbba70290b7ecf75bbcb0a07f92e4d027c6d63db99bfe0e311500f662",
+      "bytes": 1083,
+      "sha256": "8b4ceeae9048c175a6af1a0ae084f3e2868b72cb30c817ec46c967bc2a0ee9b6",
       "copied_from_original": false,
       "initial_transfer_sha256": "7c99446e318d0fe7d43966f7a467a0ba6eac6741bc77cd1048ff465f4125c357",
       "git_text_normalized": true,
-      "git_blob_sha1": "3589aa82a975d33ec23a1140683758e49baeaaca"
+      "git_blob_sha1": "3ae7bfda091a0af75492214103c6c5b8b5978fb8"
     },
     {
       "path": "docs/architecture.md",
-      "bytes": 1826,
-      "sha256": "7258a21a7888c5fb8be8465bd4f4c5fd0abf23ee12c3297465f45b639f52593d",
+      "bytes": 2341,
+      "sha256": "98e76032424b584c614b651168e6d14c544feaed9db087e729c875f0fe006e99",
       "copied_from_original": false,
       "initial_transfer_sha256": "43764fceac53de7c5f936d347c173be3fe1a6c0fd07e26e58af26ad127179695",
       "git_text_normalized": true,
-      "git_blob_sha1": "455bc6ce8c32c43ed2914a2379971ac43040b71b"
+      "git_blob_sha1": "9e4088bef2d2dfa302f17fec6622b9d3e68718f3"
     },
     {
       "path": "docs/artifacts.md",
-      "bytes": 1177,
-      "sha256": "5382d0b846cb648f6054d6ed1ea655bab5ee047f59853b66761f1e80eb58c908",
+      "bytes": 1430,
+      "sha256": "9e592e7eb96b8da92191f7751f8a12eb52ba9fb1f0fb48ba13861e67ca466ea5",
       "copied_from_original": false,
       "initial_transfer_sha256": "fb017ce55de5b735e224d5cdcd3094d2c7cb9fc9f44e04d945e166e58346bd3e",
       "git_text_normalized": true,
-      "git_blob_sha1": "b48b1245b1275f567a3a6b9ed6bf35b554910369"
+      "git_blob_sha1": "1c3606780bc37f4e2d541091b8c3d3d146d34982"
     },
     {
       "path": "docs/code-map.md",
-      "bytes": 2049,
-      "sha256": "5923f701eb9aedb5432a04fdb1f4f7e31e3e422cb3ed04d64dd26ded800b0bc7",
+      "bytes": 2554,
+      "sha256": "30b89bdf31e61d6729d8f727f0c45b4c16f941314919f3e957cb4ebdca10fb7e",
       "copied_from_original": false,
       "initial_transfer_sha256": "c78b47f9770610ffaffd3e172a5c8900e57b94af80c9db1d8641add450489587",
       "git_text_normalized": true,
-      "git_blob_sha1": "8bac18687765cefa47bc776c0504dc8a90adc5be"
+      "git_blob_sha1": "9684f0131033444f34e88cd2d123cee488c35d79"
+    },
+    {
+      "path": "docs/historical-dependencies.json",
+      "copied_from_original": false,
+      "bytes": 2126,
+      "sha256": "570638216d7e40dcb8bcd91f715bd8dae996e0101e112a4feb0553d221c4242e",
+      "git_blob_sha1": "f5e24cf07dc89f92b508e5e5d44a47953357e5e5",
+      "git_text_normalized": true
+    },
+    {
+      "path": "docs/learning.md",
+      "copied_from_original": false,
+      "bytes": 4283,
+      "sha256": "88968ed1ddb011d40b1222bbfba05f132f23cc32e0318765b4798d52e84f4420",
+      "git_blob_sha1": "0c048dacbe771c0c0273309532b1ce02ae899a53",
+      "git_text_normalized": true
     },
     {
       "path": "docs/publication-redactions.json",
@@ -260,12 +332,12 @@
     },
     {
       "path": "docs/publication.md",
-      "bytes": 1528,
-      "sha256": "7be0bf542c213a36491d91507d084080ff71903ae2a6767478141540181ab6f4",
+      "bytes": 1743,
+      "sha256": "63c4e3ae8741585553bb56ab9ec3aaad9c521e949748673d2f9bd334aa3246d9",
       "copied_from_original": false,
       "initial_transfer_sha256": "f174210a70cfd96edae2f195e33ad1823073d38055d03e8e52047f4a6856a5cb",
       "git_text_normalized": true,
-      "git_blob_sha1": "d79d65fdbdb72d1ecf447259a892eb8c7a28b088"
+      "git_blob_sha1": "6da125bda355cd379eee6c0ae24f198fc95849d3"
     },
     {
       "path": "docs/quickstart.md",
@@ -278,19 +350,155 @@
     },
     {
       "path": "docs/research-status.md",
-      "bytes": 1004,
-      "sha256": "c9faf01f1f7b4746a2fb7d1589ac4ac6d0ffad681485a14d09fbbf46f9a33906",
+      "bytes": 1314,
+      "sha256": "a5ac87165b128f6d8154bf0a881c59ff1cfa9cd632b2aedf7a72fd915a3ba284",
       "copied_from_original": false,
       "initial_transfer_sha256": "997fff39f53bd78d35ce776a2975e37916b9a17c703ee17795f3026443883c84",
       "git_text_normalized": true,
-      "git_blob_sha1": "e7d2a7f64e2bee50cb6a076fc4d793a32433ecfb"
+      "git_blob_sha1": "2c568fc7e0f48b9cc168f05a67717d5e880071ba"
     },
     {
       "path": "docs/runtime.md",
       "copied_from_original": false,
-      "bytes": 3960,
-      "sha256": "fd0ad6ef4e7a72b88c92389d36e59506195660bab4b78013821a39a29b965554",
-      "git_blob_sha1": "2b09e4d36f7c56724bd5b42808afca556912a7e9",
+      "bytes": 4485,
+      "sha256": "3845f650ada5cf2f18ebb45a1c4a27bbe542409621af4492f770c04d3ac613fd",
+      "git_blob_sha1": "736972b3f75bd7926aab0985fd138892bdf1ec90",
+      "git_text_normalized": true
+    },
+    {
+      "path": "examples/selfplay_smoke/README.md",
+      "copied_from_original": false,
+      "bytes": 735,
+      "sha256": "aea369d67585e3a02dabd4b9b8c812029db3f3296c28365b4b7adee41295197e",
+      "git_blob_sha1": "91d9abcf1c0ec46554030b2d1bdddf2ad205ac13",
+      "git_text_normalized": true
+    },
+    {
+      "path": "examples/selfplay_smoke/dataset.json",
+      "copied_from_original": false,
+      "bytes": 1853,
+      "sha256": "956a11d4866a580f5cbc0a43927e23d764d44bf11d3abdc10e93c347cced51d9",
+      "git_blob_sha1": "829647a1f304ff1ef9a6198db0b3b40229406531",
+      "git_text_normalized": true
+    },
+    {
+      "path": "examples/selfplay_smoke/games/game_000000.json.gz",
+      "copied_from_original": false,
+      "bytes": 4401,
+      "sha256": "09c604188529307dbac322ed4158689ad7f9cb0bf927d82b4e88ac89bec71dd6",
+      "git_blob_sha1": "365edb6de93eb6d6162620392d211af1422d862a",
+      "git_text_normalized": false
+    },
+    {
+      "path": "examples/selfplay_smoke/games/game_000001.json.gz",
+      "copied_from_original": false,
+      "bytes": 6147,
+      "sha256": "e83a892299f84f2bf2eb828fccb157516a5b83e13e9ea3987e8b43dd3e6a6284",
+      "git_blob_sha1": "961760c469e728454c67c1daa54e0326f61af2e4",
+      "git_text_normalized": false
+    },
+    {
+      "path": "examples/selfplay_smoke/games/game_000002.json.gz",
+      "copied_from_original": false,
+      "bytes": 9701,
+      "sha256": "83c737d8178138d3182ccae9927f23016ffb0fac221f6ff357ddad12486a06ec",
+      "git_blob_sha1": "dbf7f39878ac67f85d8f816faea93257daa9c29f",
+      "git_text_normalized": false
+    },
+    {
+      "path": "examples/selfplay_smoke/games/game_000003.json.gz",
+      "copied_from_original": false,
+      "bytes": 4148,
+      "sha256": "875f03ea3025cf659b688a5203cbaf8cd33b07883a0b2371c108f55654590179",
+      "git_blob_sha1": "95d1d3ded8f443da9b5ea1ab3560f65d6cf83df5",
+      "git_text_normalized": false
+    },
+    {
+      "path": "examples/selfplay_smoke/games/game_000004.json.gz",
+      "copied_from_original": false,
+      "bytes": 6953,
+      "sha256": "399bf3121c6a39df48757ef2dc1835f40afecfd339ef40f62cad5c10476203e7",
+      "git_blob_sha1": "15b19e6625a4dba8167a7b0319e3631ee60b8b37",
+      "git_text_normalized": false
+    },
+    {
+      "path": "examples/selfplay_smoke/games/game_000005.json.gz",
+      "copied_from_original": false,
+      "bytes": 9678,
+      "sha256": "ba77a552d80639c84effcc47aa327416ef9db41d41d40e481364fbc53e141ffc",
+      "git_blob_sha1": "e6ebe51b105075cc15d2462702b8122b22f0889c",
+      "git_text_normalized": false
+    },
+    {
+      "path": "examples/selfplay_smoke/plan.json",
+      "copied_from_original": false,
+      "bytes": 675,
+      "sha256": "aac0097d459175e451ac16a86a056d5b1478f7e5715d284fbe19c0ecc68b1bdf",
+      "git_blob_sha1": "8495e8e3692316e7a38a984a0b820d8faeb31c17",
+      "git_text_normalized": true
+    },
+    {
+      "path": "learning/__init__.py",
+      "copied_from_original": false,
+      "bytes": 76,
+      "sha256": "7830605ac9f78855163ca4b8b01b3dee88f5ef99068ceb0bccbdc47171ac5d29",
+      "git_blob_sha1": "80c26c7c7503b698a85b147ff980d0e827a8b8ae",
+      "git_text_normalized": true
+    },
+    {
+      "path": "learning/arena.py",
+      "copied_from_original": false,
+      "bytes": 6362,
+      "sha256": "e7e32aeac0dfc3bc9819b7eb0e146df04a7a1ccfa7cda3df2cdb7a052bd9e3db",
+      "git_blob_sha1": "0ece8d41b64f5f85b47f182d2b17b7a197e65165",
+      "git_text_normalized": true
+    },
+    {
+      "path": "learning/common.py",
+      "copied_from_original": false,
+      "bytes": 3748,
+      "sha256": "f0181d1fbda2edf2049c884b13d57dc69dfb3b156dda9536b4116cbf9453637b",
+      "git_blob_sha1": "89fb07136a13eac759dc9fa1b101c8b2d82cf14e",
+      "git_text_normalized": true
+    },
+    {
+      "path": "learning/export.py",
+      "copied_from_original": false,
+      "bytes": 3900,
+      "sha256": "41546a33fe305d9b1106802b59bfdcce2b9bd05f80bf497099412afaeaffa711",
+      "git_blob_sha1": "51fbe601cac9691cc314b5258aeeaae43cd61383",
+      "git_text_normalized": true
+    },
+    {
+      "path": "learning/pipeline.py",
+      "copied_from_original": false,
+      "bytes": 4603,
+      "sha256": "b23806cc65c88f57be75a40ae3ac801d1af9b1cae14e4aa994bb00cbd6bbb8bd",
+      "git_blob_sha1": "a8d6b423c78f52a7e117c8637fe83be70844ba7d",
+      "git_text_normalized": true
+    },
+    {
+      "path": "learning/records.py",
+      "copied_from_original": false,
+      "bytes": 5490,
+      "sha256": "653d2c5e1274c351c7a8187979408968c41a66380b02559bc347d2d606e0d649",
+      "git_blob_sha1": "4e497f7dad0f5f9b9a0a12b184ffc12de077ee93",
+      "git_text_normalized": true
+    },
+    {
+      "path": "learning/selfplay.py",
+      "copied_from_original": false,
+      "bytes": 11303,
+      "sha256": "75cc0629e786e2ecd7c18159e15cc4390e25bd5e840b8776ceb62ec9041de168",
+      "git_blob_sha1": "5f6fb38e206dfd0fca23628cc167254f4be0b373",
+      "git_text_normalized": true
+    },
+    {
+      "path": "learning/train.py",
+      "copied_from_original": false,
+      "bytes": 11311,
+      "sha256": "a5240cebd3fe2ceaf4981bdf8d89393a0a43cd4d54b3aec36c08e03612df0721",
+      "git_blob_sha1": "1272dfc5bf05e803073774b92a4b67f7ae1df52c",
       "git_text_normalized": true
     },
     {
@@ -834,6 +1042,14 @@
       "git_blob_sha1": "4c845b9853c268a059bd8850fa588acff2b4d047"
     },
     {
+      "path": "maintenance/20261201_abj_native_compact/rolling_archive.py",
+      "copied_from_original": false,
+      "bytes": 5800,
+      "sha256": "ce40d2a6f2789518691359c1f288d227da394e33b813d58e5ea462a7795eac92",
+      "git_blob_sha1": "21abcf7ac45f9449f79450d6ef2153907c9fe570",
+      "git_text_normalized": true
+    },
+    {
       "path": "maintenance/20261201_abj_native_compact/rolling_control.py",
       "bytes": 23087,
       "sha256": "1ed89b65a8f2fcce075892f09e9f12f495703e54d314bcfdcb27f359bbd5361b",
@@ -841,6 +1057,14 @@
       "initial_transfer_sha256": "1ed89b65a8f2fcce075892f09e9f12f495703e54d314bcfdcb27f359bbd5361b",
       "git_text_normalized": true,
       "git_blob_sha1": "4f4c06ae8c8037ab2d94b969ac0fb7d09acfd441"
+    },
+    {
+      "path": "maintenance/20261201_abj_native_compact/rolling_io.py",
+      "copied_from_original": false,
+      "bytes": 2825,
+      "sha256": "22768604ca93114fa513429e96ccd05afb4f7198e3a64ed5bd9e1679524b2dc2",
+      "git_blob_sha1": "c5904b1b48d1b12bc4c72d48ca8bdcd21adc16e0",
+      "git_text_normalized": true
     },
     {
       "path": "maintenance/20261201_abj_native_compact/root_label_sources.py",
@@ -1471,6 +1695,22 @@
       "initial_transfer_sha256": "7af2e6c97af51603c7fc4a778405085a61df16a1c4b4507f92c266d751b6dcaf",
       "git_text_normalized": true,
       "git_blob_sha1": "6209d257f7374b888e35ecd6fff81cd85bef77e5"
+    },
+    {
+      "path": "maintenance/20261210_complete_project/README.md",
+      "copied_from_original": false,
+      "bytes": 1752,
+      "sha256": "57bfc5d2438f7a4abbc3e61617128a14b22022630bb98853de38f9d50a208c54",
+      "git_blob_sha1": "2a3d35dfdadd64210ee7312c7912e504c2a207f6",
+      "git_text_normalized": true
+    },
+    {
+      "path": "maintenance/20261210_complete_project/verification.json",
+      "copied_from_original": false,
+      "bytes": 3184,
+      "sha256": "47c2659b2fac44cfe4f9700fd6fa8d5ec1eda5bf5232b346b9dd598a08cad661",
+      "git_blob_sha1": "f71ff500c4b9c85752c7d47d356a3ad0ce46f85c",
+      "git_text_normalized": true
     },
     {
       "path": "maintenance/20261210_public_runtime/README.md",
@@ -8533,9 +8773,9 @@
     {
       "path": "requirements-gpu.txt",
       "copied_from_original": false,
-      "bytes": 149,
-      "sha256": "9ade545c4b480f7b0bf9febae165d046bd1f23b667081550e2b87360b784ce3c",
-      "git_blob_sha1": "6f7023dee77ac300c119b25cba51172becbf3c34",
+      "bytes": 195,
+      "sha256": "4adaede7014d8c1decabb25274aa710dc84a397dfb4c4e21eb939d9cb6f31c26",
+      "git_blob_sha1": "34f2b07ef19b2e3c5c33278eb07620da44a3a1bd",
       "git_text_normalized": true
     },
     {
@@ -8544,6 +8784,14 @@
       "bytes": 143,
       "sha256": "807991e9343333e4b214df5cc07ad686ccfa22abdea13cf06c29f30f7072bd6d",
       "git_blob_sha1": "7ec4d5fd5e5b5a569e288456d0b9ab672ec69d3b",
+      "git_text_normalized": true
+    },
+    {
+      "path": "requirements-research.txt",
+      "copied_from_original": false,
+      "bytes": 149,
+      "sha256": "ae80d532daa926bf559c8496260b1acbfe45c2794e28bf8d0d0ac508c7ff4092",
+      "git_blob_sha1": "c913fb8ed25c890340889973339617cc169f83ec",
       "git_text_normalized": true
     },
     {
@@ -8575,9 +8823,9 @@
     {
       "path": "runtime/engine.py",
       "copied_from_original": false,
-      "bytes": 8645,
-      "sha256": "02dfbb1e2846c4aa579a1dfd4499a11ce95ddaeb459d8f113d8f27a2a8752c54",
-      "git_blob_sha1": "bac030ad20b91ed62db681a57f1c1448b46b059a",
+      "bytes": 9206,
+      "sha256": "fa3cf0fe6f02e29e71bc8c7a327e52465607604b974bad82f3e01e2584e9c352",
+      "git_blob_sha1": "f5ffbcb557593850eec66c233fb6ced8aa8f5b66",
       "git_text_normalized": true
     },
     {
@@ -9984,6 +10232,22 @@
       "git_text_normalized": true
     },
     {
+      "path": "tests/test_learning_contracts.py",
+      "copied_from_original": false,
+      "bytes": 3533,
+      "sha256": "3fecf5f2424072fd42f7e101c751ad0606c29d89731d67d321253a03c22931f2",
+      "git_blob_sha1": "8fd5f5a4779422c70505dd2b6032589e130495d4",
+      "git_text_normalized": true
+    },
+    {
+      "path": "tools/audit_dataset.py",
+      "copied_from_original": false,
+      "bytes": 1062,
+      "sha256": "80d718e8e2b018d2dd3a32559b04fafbc40201d0089732c8c120ee2020b52e72",
+      "git_blob_sha1": "32bc1ad379b186f840c3d1aa7355f3bc9d1864ed",
+      "git_text_normalized": true
+    },
+    {
       "path": "tools/build_engine.py",
       "copied_from_original": false,
       "bytes": 2099,
@@ -10018,9 +10282,25 @@
     {
       "path": "tools/engine.py",
       "copied_from_original": false,
-      "bytes": 610,
-      "sha256": "069b66018709b019aa976ce61df55833a597d309d166e623f1c49be4bbc5980c",
-      "git_blob_sha1": "af5c422c9a6abbb72ad05c7b8d480145638bcd59",
+      "bytes": 663,
+      "sha256": "6d96ef1ea9889db04d0d3dcc6ddeb67b78d9bde7f833f55cd2e068974c6cefd5",
+      "git_blob_sha1": "769ccf5e5c669263722faaa228cdb50a669d3a94",
+      "git_text_normalized": true
+    },
+    {
+      "path": "tools/evaluate.py",
+      "copied_from_original": false,
+      "bytes": 235,
+      "sha256": "05d246d4f7c431c2d562d9adde22328d23b6675e636f3ed08e280b60364aa68b",
+      "git_blob_sha1": "c784eb63cc584fe9c5095b9b62973271daa6b268",
+      "git_text_normalized": true
+    },
+    {
+      "path": "tools/export_model.py",
+      "copied_from_original": false,
+      "bytes": 229,
+      "sha256": "c6ae69ab73640332dc5718b3118f2b423d265b74f6f351c9af640a6d44a3b45d",
+      "git_blob_sha1": "4b5d8a78f5afd75be0bf1add92e3de7e0841773a",
       "git_text_normalized": true
     },
     {
@@ -10033,19 +10313,51 @@
       "git_blob_sha1": "9327a0db79e5a59e36782b5483092bda6ba0856b"
     },
     {
+      "path": "tools/learning_cycle.py",
+      "copied_from_original": false,
+      "bytes": 239,
+      "sha256": "d400b6860f92711111ed5d3efc80aa57dff9544c9f22bbd31abacb6e592cdbc7",
+      "git_blob_sha1": "278f01054e5b506f4ca845529f4d668c2e5d4044",
+      "git_text_normalized": true
+    },
+    {
       "path": "tools/play.py",
       "copied_from_original": false,
-      "bytes": 1028,
-      "sha256": "965e9fd8dbfd7d13730fa99f7d303f6cf253f34ed235963b08dae247dbbf8cfd",
-      "git_blob_sha1": "96c83fd9ab9755e59610eac8b2720295688da3ed",
+      "bytes": 1421,
+      "sha256": "5f86a9c8250ac6ff78ed3e7b6fb56186d18cdbec99053aec58482b60efd2172d",
+      "git_blob_sha1": "dfa2bbdaadf51ec48e7898d8044b3de22d0c328b",
+      "git_text_normalized": true
+    },
+    {
+      "path": "tools/run_control.py",
+      "copied_from_original": false,
+      "bytes": 1117,
+      "sha256": "fc108128134f25e7fbbb344370caa0c7ba713e490541754fdeb1194ce1b408c6",
+      "git_blob_sha1": "7695efe91799e6d8c637f30a5c3f02551df638f7",
+      "git_text_normalized": true
+    },
+    {
+      "path": "tools/selfplay.py",
+      "copied_from_original": false,
+      "bytes": 230,
+      "sha256": "823c6fc279e2ba1d1f666b1dac0bc542e3f39d24eb4bd76227ee86b5601aa101",
+      "git_blob_sha1": "c78ebb0f00c7538ec1db87abc0793dbda1df79e8",
       "git_text_normalized": true
     },
     {
       "path": "tools/smoke_test.py",
       "copied_from_original": false,
-      "bytes": 3923,
-      "sha256": "dc2b9f37831d2658f7e44038a3274aca5960a87c94d125f50132dc46f48c686f",
-      "git_blob_sha1": "52a770e03d11c0782c120bfcbc01e91be234e054",
+      "bytes": 4286,
+      "sha256": "4ec7f0013a58964440bfae0d47d6d34dc3c2722b5dcef013b4cc604ba2f29e0b",
+      "git_blob_sha1": "cc171de93fb0800b9dfc056363de076005c40a52",
+      "git_text_normalized": true
+    },
+    {
+      "path": "tools/train.py",
+      "copied_from_original": false,
+      "bytes": 232,
+      "sha256": "0ffd8acd0b6a90359a9607c5c5b3b1a733dc0b90d680c70cd96e1677aea6b103",
+      "git_blob_sha1": "2db8fa5c4c94e91f39c5a995c75ea4691f4f2cb6",
       "git_text_normalized": true
     },
     {
@@ -10054,6 +10366,14 @@
       "bytes": 1337,
       "sha256": "0949752b1cf1f7b71191116dbc3b4efe609b9e7144dc2f75c518f4e1794934d8",
       "git_blob_sha1": "5a98e8cb0e61cf080b06a269f6a9109118bb2e0a",
+      "git_text_normalized": true
+    },
+    {
+      "path": "tools/verify_learning.py",
+      "copied_from_original": false,
+      "bytes": 1774,
+      "sha256": "9e967dc4f32a92a07bb20eab5dde6359451bf0eb38784bb2a91384dcda141af8",
+      "git_blob_sha1": "cc1bbc6345d430cca57df7953e735d157a8790ee",
       "git_text_normalized": true
     },
     {
@@ -10067,21 +10387,21 @@
     },
     {
       "path": "ui/jieqi_ui.py",
-      "bytes": 17981,
-      "sha256": "d52cbec638e0bf10156d98989263fe43a3e5782305e6ace24fb0b6303ebea6b0",
+      "bytes": 18229,
+      "sha256": "edcd123235abcbce70935e1e5de454e01faea52a016423ed6ea3a3e6ec6cd943",
       "copied_from_original": true,
       "initial_transfer_sha256": "76e2840ffea407cbde7375b419cd9122294c8f2684a76e062b01bab5e4e03625",
       "git_text_normalized": true,
-      "git_blob_sha1": "6706090e7012d2562bca461c8bf717747d917411"
+      "git_blob_sha1": "60dfb0b95c00330fe6146ea3b5e94b30c146aef4"
     },
     {
       "path": "ui/static/app.js",
-      "bytes": 17762,
-      "sha256": "b864beccf779726907c32d21a3fb6e21aba4612feac35c98b42d659f8a49b36c",
+      "bytes": 18025,
+      "sha256": "0da52c842cd9e2a02c69d71ef0fd82a4bb8a3ba827d8e8b94f03dd3f8f4b6526",
       "copied_from_original": true,
       "initial_transfer_sha256": "ae57673452c9faa0970bbd2e31497a5e2e3518dad9715cc8e2add10b410bac52",
       "git_text_normalized": true,
-      "git_blob_sha1": "c506e9ffdf656d1f12435dc941cbf8818011bb2e"
+      "git_blob_sha1": "03c835a5124b104bc2d6273b26bd22afd464d7b8"
     },
     {
       "path": "ui/static/captures.js",
@@ -10152,6 +10472,11 @@
     {
       "date": "2026-12-10",
       "description": "Public-content audit: remove obsolete phone upload archive and restore workflow; redact personal path prefixes in 16 historical public copies with provenance; simplify introduction and credits; preserve weights, executable, runtime and raw game bytes."
+    },
+    {
+      "date": "2026-12-10",
+      "description": "Complete portable SP1 self-play, independent referee audit, exact optimizer/cursor resume, real-data training, checked ONNX export, color-swapped arena and candidate UI; CPU and CUDA end-to-end tested. Restore omitted historical import helpers and include six terminal example games.",
+      "production_promoted": false
     }
   ],
   "runtime": {
@@ -10160,5 +10485,6 @@
     "source": "native/src",
     "default_model": "SP1",
     "linux_tested": false
-  }
+  },
+  "training_data_scope": "Six newly generated low-budget terminal self-play engineering games (489 rows) only; original training corpus is not published."
 }

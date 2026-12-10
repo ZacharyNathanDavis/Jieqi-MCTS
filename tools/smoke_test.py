@@ -4,10 +4,12 @@ import argparse,json,os,sys,tempfile,time
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--device',choices=['cpu','cuda','tensorrt'],default='cpu');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--device',choices=['cpu','cuda','tensorrt'],default='cpu');p.add_argument('--bundle',type=Path);a=p.parse_args()
     started=time.monotonic()
     with tempfile.TemporaryDirectory(prefix='jieqi-ui-smoke-') as td:
         os.environ['JIEQI_DATA_DIR']=td;os.environ['JIEQI_DEVICE']=a.device
+        if a.bundle:os.environ['JIEQI_MODEL_BUNDLE']=str(a.bundle.resolve())
+        else:os.environ.pop('JIEQI_MODEL_BUNDLE',None)
         from ui.jieqi_ui import app,SESSION
         client=app.test_client()
         def state():
@@ -30,7 +32,11 @@ def main():
         try:
             assert client.get('/').status_code==200
             s=post('/api/new-game',dict(human='red',mode='play',movetime_ms=250))
-            assert s['engine_ready'] and s['legal'] and s['network_short']=='ABJ6 → SP1'
+            assert s['engine_ready'] and s['legal']
+            if a.bundle:
+                from runtime.engine import identity
+                assert s['network_short']==identity(a.bundle)['id']
+            else:assert s['network_short']=='ABJ6 → SP1'
             print(json.dumps(dict(stage='engine_ready',device=SESSION.engine.device,
                 provider_evidence=[line for line in SESSION.engine.startup if 'cuda_ep=' in line or 'tensorrt_ep=' in line],
                 startup_tail=SESSION.engine.startup[-6:])),flush=True)
@@ -60,7 +66,7 @@ def main():
             deadline=time.monotonic()+20
             while state()['busy'] and time.monotonic()<deadline:time.sleep(.05)
             assert state()['error'] and state()['setup']==s['setup']
-            print(json.dumps(dict(status='PASS',device=a.device,model='SP1',
+            print(json.dumps(dict(status='PASS',device=a.device,model='candidate' if a.bundle else 'SP1',
                 checks=['new game','human move','network reply','undo','continuous analysis update/stop','custom setup','invalid setup preserves game','public state hides seed/truth'],
                 seconds=round(time.monotonic()-started,2),training_updates=0,new_arena_games=0),indent=2))
         finally:

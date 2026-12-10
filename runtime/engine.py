@@ -9,7 +9,14 @@ def runtime_dir():
     path=Path(os.environ.get('JIEQI_DATA_DIR',ROOT/'.runtime')).resolve()
     path.mkdir(parents=True,exist_ok=True);return path
 
-def identity():return json.loads((ROOT/'PUBLISHED_NETWORK.json').read_text(encoding='utf-8'))
+def identity(bundle=None):
+    path=Path(bundle).resolve() if bundle else ROOT/'PUBLISHED_NETWORK.json'
+    meta=json.loads(path.read_text(encoding='utf-8'))
+    if bundle:
+        if meta.get('schema')!='jieqi_model_bundle_v1':raise ValueError('Unsupported model bundle')
+        for key in ('onnx','checkpoint'):
+            meta[key]=str((path.parent/meta[key]).resolve())
+    return meta
 
 def dll_paths():
     import onnxruntime
@@ -26,7 +33,7 @@ def dll_paths():
     if extra:paths.append(Path(extra))
     return [str(p) for p in paths if p.is_dir()]
 
-def launch_config(device='auto',sims=10000000,movetime=1000):
+def launch_config(device='auto',sims=10000000,movetime=1000,bundle=None):
     if device not in {'auto','cpu','cuda','tensorrt'}:raise ValueError('Unknown device '+device)
     import onnxruntime as ort
     providers=ort.get_available_providers()
@@ -39,7 +46,7 @@ def launch_config(device='auto',sims=10000000,movetime=1000):
         raise RuntimeError('CUDA requested but this ONNX Runtime has no CUDA provider. Install requirements-gpu.txt.')
     if device=='tensorrt' and 'TensorrtExecutionProvider' not in providers:
         raise RuntimeError('TensorRT requested but this ONNX Runtime has no TensorRT provider. Install requirements-gpu.txt and TensorRT 10 libraries.')
-    meta=identity();model=ROOT/meta['onnx'];rules=ROOT/'configs/rulespec.yaml'
+    meta=identity(bundle);model=ROOT/meta['onnx'];rules=ROOT/'configs/rulespec.yaml'
     for path,sha in [(model,meta['network_sha256']),(rules,meta['rulespec_sha256'])]:
         if digest(path)!=sha:raise RuntimeError('Model/rules checksum mismatch: '+str(path))
     platform='windows-x64' if os.name=='nt' else 'linux-x64'
@@ -96,12 +103,17 @@ def launch_config(device='auto',sims=10000000,movetime=1000):
     return args,env,device
 
 class EngineProcess:
-    def __init__(self,device=None):
+    def __init__(self,device=None,bundle=None,referee=False):
         self.requested_device=device or os.environ.get('JIEQI_DEVICE','auto')
+        self.bundle=bundle
+        self.referee=referee
         self.process=None;self.lines=queue.Queue();self.tail=[];self.startup=[];self.device=None
         self.stop_file=runtime_dir()/f'analysis_{os.getpid()}_{id(self)}.stop'
     def start(self):
-        args,env,self.device=launch_config(self.requested_device)
+        args,env,self.device=launch_config(self.requested_device,bundle=self.bundle)
+        if self.referee:
+            args=[args[0],'--truth-only','--rulespec',str(ROOT/'configs/rulespec.yaml')]
+            self.device='cpu'
         env['JIEQI_UI_STOP_FILE']=str(self.stop_file)
         self.process=subprocess.Popen(args,cwd=ROOT,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',bufsize=1,
