@@ -6,6 +6,7 @@
 - [源码阅读地图](code-map.md)
 - [权重/数据/依赖](artifacts.md)
 - [贡献方式](../CONTRIBUTING.md)
+- [GPL授权范围与第三方例外](../LICENSING.md)
 - [24项问题](../maintenance/20261208_network_search_handoff/问题清单与联网研究交接.md)
 - [联网研究总稿](../maintenance/20261209_broad_online_review/README.md)
 
