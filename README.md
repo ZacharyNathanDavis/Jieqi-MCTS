@@ -1,19 +1,25 @@
 # 揭棋网络与搜索研究
 
 一个用于研究揭棋神经网络、信息集Graph/Chance搜索与训练目标的代码仓库。
-包含当前研究实现、CPU网络检查入口、关键实验报告和待解决问题。研究暂缓，当前快照日期为2026-12-10。
+包含当前研究实现、GPU/CPU网络检查入口、关键实验报告和待解决问题。研究暂缓，当前快照日期为2026-12-10。
 
 ## 快速开始
 
 ```bash
 python -m pip install -r requirements.txt
 python tools/inspect_model.py
+# 强制GPU；CUDA不可用时明确报错
+python tools/inspect_model.py --device cuda
+# 仅用CPU检查
+python tools/inspect_model.py --device cpu
 python -m unittest discover -s search/tests -p test_nbt3_network.py
 ```
 
-上述入口使用CPU加载仓库自带的**NBT3 ABJ第6轮→自对弈第1轮（SP1）**训练权重，即2026-11-30对砍jqe使用的网络。
+上述入口自动选择CUDA GPU，CUDA不可用时用CPU，加载同一份**NBT3 ABJ第6轮→自对弈第1轮（SP1）**训练权重，即2026-11-30对砍jqe使用的网络。输出会注明实际设备。
 精确身份见[PUBLISHED_NETWORK.json](PUBLISHED_NETWORK.json)：ONNX `2dd2295d…`、PT `5d05aa1e…`。
-无需训练数据或GPU，不进行训练。完整对弈仍需原生引擎和运行库，见[运行边界](docs/quickstart.md)。
+不需要训练数据，也不进行训练；GPU模式需安装支持CUDA的PyTorch和NVIDIA驱动。
+此入口是PyTorch FP32前向检查。原对砍使用CPU图搜索＋GPU TensorRT FP16/CUDA Graph，不能将此检查称作完整对砍后端。
+完整对弈仍需原生引擎和运行库，见[运行边界](docs/quickstart.md)。
 
 ## 目录
 
